@@ -94,6 +94,13 @@ services:
       rabbitmq:
         condition: service_healthy
     networks: [crm_network]
+    # La API escribe su registro por la consola y Docker lo guarda sin límite por defecto: sin
+    # rotación acaba llenando el disco del servidor.
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
     # La comprobación viene en la imagen; no se repite aquí para no tener dos definiciones
     # que puedan discrepar.
     deploy:

@@ -2634,3 +2634,21 @@ Lo prueban:
   Las dos fallaban.
 - `task-failed-save.spec.ts`: un estado rechazado avisa una vez, con el motivo, y se deshace.
   Fallaba.
+
+---
+
+## 44. La API no escribía su registro en ninguna parte
+
+`UseSerilog` sustituye al registro de .NET y lee la sección `Serilog`, que no existía en ningún
+fichero versionado. Serilog sin destino no falla: arranca y calla. La sección `Logging` de
+`appsettings.json` parecía configurarlo y no la leía nadie. Medido: dos arranques completos, cero
+líneas. Un fallo de la siembra o una petición con error 500 no dejaban rastro.
+
+Ahora `appsettings.json` manda el registro a la consola, que es lo que recogen `docker logs` y
+Kubernetes. ASP.NET, los comandos SQL y las llamadas HTTP salientes se quedan en `Warning`: en
+`Information` escriben URLs completas, y la de SignalR lleva el token de sesión.
+
+En `docker-compose.prod.yml`, el registro de la API rota (5 ficheros de 20 MB), porque Docker no
+pone límite por defecto.
+
+Lo prueba `ConfiguredLoggingTests`: un error llega a la consola, y las URLs no.
