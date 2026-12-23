@@ -91,7 +91,7 @@ export class ProjectDetailModalComponent implements OnInit {
     };
     // El PATCH responde 200 sin cuerpo. Antes se usaba esa respuesta como el proyecto guardado:
     // llegaba `null`, el reducer leía `null.id` y la lista de proyectos se rompía al guardar.
-    this.api.patch<void>(`/projects/${this.project().id}`, changes).subscribe({
+    this.api.patch<void>(`/projects/${this.project().id}`, changes, { silent: true }).subscribe({
       next: () => {
         const updated: Project = { ...this.project(), ...changes, tagIds: this.tagIds() };
         this.store.dispatch(projectUpdated({ item: updated }));
@@ -99,10 +99,10 @@ export class ProjectDetailModalComponent implements OnInit {
         this.loading.set(false);
         this.toast.success($localize`Proyecto actualizado`, `"${updated.name}" se ha actualizado correctamente`);
       },
-      error: () => {
+      error: response => {
         this.error.set($localize`Error al actualizar el proyecto`);
         this.loading.set(false);
-        this.toast.error('Error', 'No se pudo actualizar el proyecto');
+        this.toast.error($localize`Error al actualizar el proyecto`, errorMessage(response, ''));
       },
     });
   }

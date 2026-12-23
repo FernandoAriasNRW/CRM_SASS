@@ -142,7 +142,7 @@ export class ProjectsComponent implements OnInit {
       // Desde fuera —una mención en un comentario— se llega a un proyecto con ?project=: se abre su
       // ficha.
       if (params['project']) {
-        this.api.get<Project>(`/projects/${params['project']}`).subscribe({
+        this.api.get<Project>(`/projects/${params['project']}`, undefined, { silent: true }).subscribe({
           next: project => this.openDetailModal(project),
           error: () => this.toast.error($localize`No se encontró el proyecto`),
         });

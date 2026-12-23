@@ -21,6 +21,9 @@ export interface Export {
   attempts: number;
 }
 
+/** Quien exporta cuenta el fallo, sea al pedir, al esperar o al descargar: sin esto salía dos veces. */
+const SILENT = { silent: true } as const;
+
 /**
  * Pide exportaciones, las vigila hasta que terminan y descarga el fichero.
  *
@@ -65,7 +68,7 @@ export class ExportsService {
   async requestExport(reportId: string, format: string): Promise<void> {
     try {
       const job = await firstValueFrom(
-        this.api.post<Export>(`/reports/${reportId}/export?format=${format}`, {}));
+        this.api.post<Export>(`/reports/${reportId}/export?format=${format}`, {}, SILENT));
 
       this.mark(reportId, job.status);
       this.toast.info($localize`Preparando el informe. Te avisamos cuando esté.`);
@@ -108,7 +111,7 @@ export class ExportsService {
     const deadline = Date.now() + ExportsService.MAX_WAIT_MS;
 
     while (Date.now() < deadline) {
-      const latest = await firstValueFrom(this.api.get<Export>(`/exports/${exportId}`));
+      const latest = await firstValueFrom(this.api.get<Export>(`/exports/${exportId}`, undefined, SILENT));
 
       if (latest.status === 'Ready' || latest.status === 'Failed') return latest;
 
@@ -127,7 +130,7 @@ export class ExportsService {
    */
   private async download(job: Export): Promise<void> {
     const response = await firstValueFrom(
-      this.api.downloadFile(`/exports/${job.id}/download`));
+      this.api.downloadFile(`/exports/${job.id}/download`, SILENT));
 
     const body = response.body;
     if (!body) {

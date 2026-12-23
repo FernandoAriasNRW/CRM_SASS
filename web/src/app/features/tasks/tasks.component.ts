@@ -345,7 +345,7 @@ export class TasksComponent implements OnInit {
       // Desde fuera —un documento que la tiene adjunta— se llega a una tarea con ?task=: se abre
       // su ficha encima del tablero.
       if (params['task']) {
-        this.api.get<TaskItem>(`/tasks/${params['task']}`).subscribe({
+        this.api.get<TaskItem>(`/tasks/${params['task']}`, undefined, { silent: true }).subscribe({
           next: task => this.openDetail(task),
           error: () => this.toast.error($localize`No se encontró la tarea`),
         });
@@ -618,8 +618,8 @@ export class TasksComponent implements OnInit {
       tasks.map(t => t.id === task.id ? { ...t, status: targetKey } : t)
     );
 
-    this.api.post(`/tasks/${task.id}/move`, { newStatus: targetKey }).subscribe({
-      error: () => {
+    this.api.post(`/tasks/${task.id}/move`, { newStatus: targetKey }, { silent: true }).subscribe({
+      error: response => {
         // Devolver la tarjeta a su columna. Se mueve entre los mismos arrays que usa el
         // cdkDropList, no sólo en la señal, o el tablero quedaría descuadrado respecto a
         // lo que se ve.
@@ -634,11 +634,16 @@ export class TasksComponent implements OnInit {
         );
 
         this.toast.error($localize`No se pudo mover la tarea`,
-          `«${task.title}» sigue en ${previousStatus}.`);
+          this.whyItStayed(task.title, previousStatus, response));
       },
     });
   }
 
+  /** Dónde se ha quedado la tarea y, si el servidor lo dice, por qué. */
+  private whyItStayed(title: string, status: string, response: unknown): string {
+    const stays = $localize`«${title}:title:» sigue en ${taskStatusLabel(status)}:status:.`;
+    return `${stays} ${errorMessage(response, '')}`.trim();
+  }
 
   /**
    * Guarda lo editado en una celda de la lista.

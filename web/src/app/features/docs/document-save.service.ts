@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, debounceTime } from 'rxjs';
 import { ToastService } from '../../shared/services/toast.service';
 import { DocsService } from './docs.service';
+import { errorMessage } from '../../shared/utils/error-message';
 
 /** Un cambio de página por mandar: el contenido entero, no un diferencial. */
 export interface PageChange {
@@ -122,7 +123,7 @@ export class DocumentSaveService {
       next: () => this.savedAt.set(new Date()),
       error: (err) => {
         this.state.set('error');
-        this.toast.error($localize`No se pudo renombrar el documento`);
+        this.toast.error($localize`No se pudo renombrar el documento`, errorMessage(err, ''));
         console.error('No se pudo renombrar el documento', err);
       }
     });

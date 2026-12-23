@@ -1,5 +1,6 @@
 import { Component, inject, input, output, signal, OnInit, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { finalize, type Observable } from 'rxjs';
 import { ApiService } from '../../core/api.service';
 import { ToastService } from '../../shared/services/toast.service';
 import { BadgeComponent, type BadgeVariant } from '../../shared/ui/badge.component';
@@ -59,6 +60,14 @@ export class TaskDetailPanelComponent implements OnInit {
   readonly updated = output<TaskItem>();
   /** Archivada, a la papelera o restaurada: la lista se recarga y la ficha se cierra. */
   readonly lifecycleChanged = output<LifecycleChange>();
+
+  /**
+   * Los cambios mandados que aún no han respondido, y si se pidió cerrar mientras tanto. Cerrar
+   * destruye la ficha, y lo que emite después se pierde: el cambio quedaba guardado y el tablero no
+   * lo reflejaba hasta recargar.
+   */
+  private pendingSaves = 0;
+  private closeRequested = false;
 
   private readonly api = inject(ApiService);
   private readonly toast = inject(ToastService);
@@ -141,10 +150,10 @@ export class TaskDetailPanelComponent implements OnInit {
 
     const interval = Math.max(1, Math.floor(this.chosenInterval || 1));
 
-    this.api.put(`/tasks/${this.task().id}/recurrence`, {
+    this.track(this.api.put(`/tasks/${this.task().id}/recurrence`, {
       frequency: this.chosenFrequency,
       interval: interval,
-    }, SILENT).subscribe({
+    }, SILENT)).subscribe({
       next: () => {
         // Se relee para mostrar la próxima ocurrencia que calculó el servidor, en lugar de
         // adivinarla aquí y arriesgarse a pintar una fecha distinta de la guardada.
@@ -157,7 +166,7 @@ export class TaskDetailPanelComponent implements OnInit {
   }
 
   clearRecurrence(): void {
-    this.api.delete(`/tasks/${this.task().id}/recurrence`, SILENT).subscribe({
+    this.track(this.api.delete(`/tasks/${this.task().id}/recurrence`, SILENT)).subscribe({
       next: () => {
         this.recurrence.set(null);
         this.chosenFrequency = '';
@@ -169,7 +178,7 @@ export class TaskDetailPanelComponent implements OnInit {
   }
 
   private reloadRecurrence(): void {
-    this.api.get<TaskItem>(`/tasks/${this.task().id}`).subscribe({
+    this.track(this.api.get<TaskItem>(`/tasks/${this.task().id}`)).subscribe({
       next: task => {
         this.recurrence.set(task.recurrence ?? null);
         this.updated.emit({ ...this.task(), recurrence: task.recurrence ?? null });
@@ -202,7 +211,7 @@ export class TaskDetailPanelComponent implements OnInit {
     const text = this.newChecklistItemText.trim();
     if (!text) return;
 
-    this.api.post<ChecklistItem>(`/tasks/${this.task().id}/checklist`, { text }, SILENT).subscribe({
+    this.track(this.api.post<ChecklistItem>(`/tasks/${this.task().id}/checklist`, { text }, SILENT)).subscribe({
       next: item => {
         this.checklist.update(current => [...current, item]);
         this.newChecklistItemText = '';
@@ -222,7 +231,7 @@ export class TaskDetailPanelComponent implements OnInit {
     this.checklist.update(current => current.map(p => p.id === item.id ? { ...p, isDone: updated } : p));
     this.toastChecklist();
 
-    this.api.patch(`/tasks/${this.task().id}/checklist/${item.id}`, { isDone: updated }, SILENT).subscribe({
+    this.track(this.api.patch(`/tasks/${this.task().id}/checklist/${item.id}`, { isDone: updated }, SILENT)).subscribe({
       error: response => {
         this.checklist.update(current => current.map(p => p.id === item.id ? { ...p, isDone: !updated } : p));
         this.toastChecklist();
@@ -232,7 +241,7 @@ export class TaskDetailPanelComponent implements OnInit {
   }
 
   removeChecklistItem(item: ChecklistItem): void {
-    this.api.delete(`/tasks/${this.task().id}/checklist/${item.id}`, SILENT).subscribe({
+    this.track(this.api.delete(`/tasks/${this.task().id}/checklist/${item.id}`, SILENT)).subscribe({
       next: () => {
         this.checklist.update(current => current.filter(p => p.id !== item.id));
         this.toastChecklist();
@@ -270,7 +279,7 @@ export class TaskDetailPanelComponent implements OnInit {
     const who = this.chosenUser;
     if (!who) return;
 
-    this.api.post(`/tasks/${this.task().id}/assignees`, { userId: who }, SILENT).subscribe({
+    this.track(this.api.post(`/tasks/${this.task().id}/assignees`, { userId: who }, SILENT)).subscribe({
       next: () => {
         this.assignees.update(current => [...current, who]);
         this.chosenUser = '';
@@ -289,7 +298,7 @@ export class TaskDetailPanelComponent implements OnInit {
    * es el que quedó guardado.
    */
   removeAssignee(userId: string): void {
-    this.api.delete(`/tasks/${this.task().id}/assignees/${userId}`, SILENT).subscribe({
+    this.track(this.api.delete(`/tasks/${this.task().id}/assignees/${userId}`, SILENT)).subscribe({
       next: () => {
         this.assignees.update(current => current.filter(u => u !== userId));
 
@@ -306,7 +315,7 @@ export class TaskDetailPanelComponent implements OnInit {
 
   /** Vuelve a leer la tarea para saber a quién promovió el servidor. */
   private reloadAssignees(): void {
-    this.api.get<TaskItem>(`/tasks/${this.task().id}`).subscribe({
+    this.track(this.api.get<TaskItem>(`/tasks/${this.task().id}`)).subscribe({
       next: task => {
         this.assignees.set(task.assignees ?? []);
         this.principal.set(task.assigneeId ?? '');
@@ -364,7 +373,7 @@ export class TaskDetailPanelComponent implements OnInit {
     const chosen = this.chosenBlocker;
     if (!chosen) return;
 
-    this.api.post(`/tasks/${this.task().id}/dependencies`, { dependsOnTaskId: chosen }, SILENT).subscribe({
+    this.track(this.api.post(`/tasks/${this.task().id}/dependencies`, { dependsOnTaskId: chosen }, SILENT)).subscribe({
       next: () => {
         this.chosenBlocker = '';
         this.blockerCandidates.set([]);
@@ -380,7 +389,7 @@ export class TaskDetailPanelComponent implements OnInit {
   }
 
   removeBlocker(blocker: TaskDependencyRef): void {
-    this.api.delete(`/tasks/${this.task().id}/dependencies/${blocker.id}`, SILENT).subscribe({
+    this.track(this.api.delete(`/tasks/${this.task().id}/dependencies/${blocker.id}`, SILENT)).subscribe({
       next: () => {
         this.dependencies.update(d => ({ ...d, blockedBy: d.blockedBy.filter(t => t.id !== blocker.id) }));
         this.blockerCandidates.set([]);
@@ -435,7 +444,7 @@ export class TaskDetailPanelComponent implements OnInit {
 
     // Hereda proyecto y responsable del padre: el servidor exige que la subtarea sea del mismo
     // proyecto, y pedirlo otra vez en un alta rápida sobra.
-    this.api.post<TaskItem>('/tasks', {
+    this.track(this.api.post<TaskItem>('/tasks', {
       title: title,
       description: '',
       projectId: parent.projectId,
@@ -443,7 +452,7 @@ export class TaskDetailPanelComponent implements OnInit {
       estimatedHours: 1,
       dueDate: parent.dueDate,
       parentTaskId: parent.id,
-    }, SILENT).subscribe({
+    }, SILENT)).subscribe({
       next: created => {
         this.subtasks.update(current => [...current, created]);
         this.newSubtaskTitle = '';
@@ -469,7 +478,7 @@ export class TaskDetailPanelComponent implements OnInit {
 
     this.subtasks.update(current => current.map(s => s.id === sub.id ? { ...s, status: updated } : s));
 
-    this.api.patch(`/tasks/${sub.id}`, { status: updated }, SILENT).subscribe({
+    this.track(this.api.patch(`/tasks/${sub.id}`, { status: updated }, SILENT)).subscribe({
       next: () => this.toastProgress(),
       error: response => {
         this.subtasks.update(current => current.map(s => s.id === sub.id ? { ...s, status: previous } : s));
@@ -492,7 +501,7 @@ export class TaskDetailPanelComponent implements OnInit {
     this.saving.set(true);
     const payload: Record<string, unknown> = {};
     payload[field] = value;
-    this.api.patch(`/tasks/${this.task().id}`, payload, SILENT).subscribe({
+    this.track(this.api.patch(`/tasks/${this.task().id}`, payload, SILENT)).subscribe({
       next: () => {
         this.saving.set(false);
         this.updated.emit({ ...this.task(), title: this.title, description: this.description, status: this.status, priority: this.priority, dueDate: this.dueDate, estimatedHours: this.estimatedHours, tagIds: this.tagIds() });
@@ -530,7 +539,7 @@ export class TaskDetailPanelComponent implements OnInit {
     this.priority = newPriority;
     this.saving.set(true);
 
-    this.api.patch(`/tasks/${this.task().id}`, { priority: newPriority }, SILENT).subscribe({
+    this.track(this.api.patch(`/tasks/${this.task().id}`, { priority: newPriority }, SILENT)).subscribe({
       next: () => {
         this.saving.set(false);
         this.updated.emit({ ...this.task(), priority: newPriority });
@@ -546,7 +555,7 @@ export class TaskDetailPanelComponent implements OnInit {
 
   changeStatus(newStatus: string): void {
     this.status = newStatus;
-    this.api.post(`/tasks/${this.task().id}/move`, { newStatus }, SILENT).subscribe({
+    this.track(this.api.post(`/tasks/${this.task().id}/move`, { newStatus }, SILENT)).subscribe({
       next: () => {
         this.updated.emit({ ...this.task(), status: newStatus });
         this.toast.success($localize`Estado actualizado`, $localize`La tarea ahora está en ${this.statusLabel(newStatus)}:status:`);
@@ -559,7 +568,24 @@ export class TaskDetailPanelComponent implements OnInit {
     });
   }
 
+  /** Cuenta la petición como en vuelo y, si se pidió cerrar, cierra cuando responde la última. */
+  private track<T>(request: Observable<T>): Observable<T> {
+    this.pendingSaves++;
+    return request.pipe(finalize(() => {
+      this.pendingSaves--;
+      if (this.closeRequested && this.pendingSaves === 0) this.closed.emit();
+    }));
+  }
 
-
-  close(): void { this.closed.emit(); }
+  /**
+   * Con un cambio en vuelo, la ficha espera a su respuesta para cerrarse. Pedirlo otra vez la
+   * cierra al momento, por si el servidor no contesta.
+   */
+  close(): void {
+    if (this.pendingSaves > 0 && !this.closeRequested) {
+      this.closeRequested = true;
+      return;
+    }
+    this.closed.emit();
+  }
 }

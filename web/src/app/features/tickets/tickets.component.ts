@@ -24,6 +24,7 @@ import { ClickableDirective } from '../../shared/directives/clickable.directive'
 import { ToastService } from '../../shared/services/toast.service';
 import { EmptyInlineComponent } from '../../shared/ui/empty-state.component';
 import { ViewTabsComponent, type BuiltInView } from '../../shared/ui/view-tabs/view-tabs.component';
+import { errorMessage } from '../../shared/utils/error-message';
 
 interface Column {
   key: string;
@@ -166,7 +167,7 @@ export class TicketsComponent implements OnInit {
       // Desde fuera —una mención en un comentario— se llega a un ticket con ?ticket=: se abre su
       // ficha encima del tablero.
       if (params['ticket']) {
-        this.api.get<Ticket>(`/tickets/${params['ticket']}`).subscribe({
+        this.api.get<Ticket>(`/tickets/${params['ticket']}`, undefined, { silent: true }).subscribe({
           next: ticket => this.openDetail(ticket),
           error: () => this.toast.error($localize`No se encontró el ticket`),
         });
@@ -413,8 +414,8 @@ export class TicketsComponent implements OnInit {
       tickets.map(t => t.id === ticket.id ? { ...t, status: targetKey } : t)
     );
 
-    this.api.patch(`/tickets/${ticket.id}`, { status: targetKey }).subscribe({
-      error: () => {
+    this.api.patch(`/tickets/${ticket.id}`, { status: targetKey }, { silent: true }).subscribe({
+      error: response => {
         // Entre los mismos arrays que usa cdkDropList, no sólo en la señal, o el tablero
         // quedaría descuadrado respecto a lo que se ve.
         transferArrayItem(
@@ -428,8 +429,14 @@ export class TicketsComponent implements OnInit {
         );
 
         this.toast.error($localize`No se pudo mover el ticket`,
-          `«${ticket.title}» sigue en ${previousStatus}.`);
+          this.whyItStayed(ticket.title, previousStatus, response));
       },
     });
+  }
+
+  /** Dónde se ha quedado el ticket y, si el servidor lo dice, por qué. */
+  private whyItStayed(title: string, status: string, response: unknown): string {
+    const stays = $localize`«${title}:title:» sigue en ${statusLabel(status)}:status:.`;
+    return `${stays} ${errorMessage(response, '')}`.trim();
   }
 }

@@ -24,6 +24,9 @@ export interface TaskWithDocument {
  * documento. Los dos componentes que lo usan —la ficha de la tarea y el documento— hablan con los
  * mismos endpoints, y así no hay dos formas de escribir la misma ruta.
  */
+/** Adjuntar y quitar cuentan su propio fallo: sin esto, cada uno salía dos veces. */
+const SILENT = { silent: true } as const;
+
 @Injectable({ providedIn: 'root' })
 export class AttachedDocumentsService {
   private readonly api = inject(ApiService);
@@ -33,11 +36,11 @@ export class AttachedDocumentsService {
   }
 
   attach(taskId: string, documentId: string): Observable<AttachedDocument> {
-    return this.api.post<AttachedDocument>(`/tasks/${taskId}/documents`, { documentId });
+    return this.api.post<AttachedDocument>(`/tasks/${taskId}/documents`, { documentId }, SILENT);
   }
 
   detach(taskId: string, documentId: string): Observable<void> {
-    return this.api.delete<void>(`/tasks/${taskId}/documents/${documentId}`);
+    return this.api.delete<void>(`/tasks/${taskId}/documents/${documentId}`, SILENT);
   }
 
   tasksWithDocument(documentId: string): Observable<TaskWithDocument[]> {
