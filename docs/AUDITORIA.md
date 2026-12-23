@@ -2669,3 +2669,11 @@ Lo prueban, y fallaban antes:
 - `callers-explain-errors.spec.ts`: cada petición de Documentos, adjuntos y exportaciones se
   reserva contar su fallo.
 - `task-failed-save.spec.ts`: cerrar con un cambio en vuelo no lo pierde.
+
+**Dos pruebas intermitentes, que el CI tapaba con los reintentos**, reproducidas retrasando los
+temporizadores:
+- `comment-mentions.spec.ts` señalaba un fallo de verdad. Al elegir una mención, el cursor se
+  colocaba con un `setTimeout`, y quien seguía escribiendo se adelantaba: «mira» quedaba partido en
+  «ra … mi». Ahora el texto y el cursor se ponen en el momento.
+- `docs.spec.ts`, al comentar un texto: ProseMirror no atiende a la selección durante 50 ms después
+  de tomar el foco, y la prueba seleccionaba dentro de ese margen. Ahora lo reintenta.
