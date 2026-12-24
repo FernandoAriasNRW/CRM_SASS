@@ -379,3 +379,68 @@ test('a document is archived from the list and restored from the trash', async (
   await page.getByRole('button', { name: 'Restaurar' }).click();
   await expect.poll(() => requests).toContain('restore');
 });
+
+/** Un documento con dos páginas y un servidor que recuerda lo que se le guarda. */
+async function openTwoPages(page: Page) {
+  const pages = ['Primera', 'Segunda'].map((title, order) => ({
+    id: `00000000-0000-0000-0000-0000000000a${order + 1}`,
+    documentId: DOCUMENTS[0].id, parentPageId: null, title, content: `<p>Contenido de ${title}.</p>`, order,
+  }));
+
+  await openDocs(page);
+  await page.route(/\/api\/v1\/docs\/[^/]+\/pages$/, r =>
+    r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(pages) }));
+  await page.route(/\/api\/v1\/docs\/pages\/[^/]+\/annotations/, r =>
+    r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+  await page.route(/\/api\/v1\/docs\/pages\/[^/]+$/, r => {
+    const saved = pages.find(p => r.request().url().endsWith(p.id))!;
+    Object.assign(saved, JSON.parse(r.request().postData() ?? '{}'));
+    return r.fulfill({ status: 200, body: '' });
+  });
+
+  await page.getByText('Manual de arquitectura').first().click();
+  await expect(page.locator('.ProseMirror')).toContainText('Contenido de Primera.', { timeout: 15_000 });
+  return pages;
+}
+
+/** Escribe al final de la página abierta, cuando el editor ya atiende al teclado. */
+async function typeAtEnd(page: Page, text: string) {
+  await page.waitForTimeout(150);
+  await page.locator('.ProseMirror').click();
+  await page.keyboard.press('Control+End');
+  await page.keyboard.type(text);
+}
+
+/**
+ * El fallo más grave de la auditoría de diciembre de 2026: ir a otra página y volver enseñaba el
+ * texto de antes de editar, y la siguiente tecla lo guardaba encima del bueno.
+ */
+test('going to another page and back keeps what was written', async ({ page }) => {
+  const pages = await openTwoPages(page);
+  // En el borde izquierdo: los botones de mover tapan el resto del título al pasar por encima.
+  const openFromTree = (name: string) =>
+    page.getByRole('button', { name, exact: true }).first().click({ position: { x: 5, y: 5 } });
+
+  await typeAtEnd(page, ' IMPORTANTE');
+  await expect.poll(() => pages[0].content).toContain('IMPORTANTE');
+
+  await openFromTree('Segunda');
+  await expect(page.locator('.ProseMirror')).toContainText('Contenido de Segunda.');
+  await openFromTree('Primera');
+  await expect(page.locator('.ProseMirror')).toContainText('IMPORTANTE');
+
+  await typeAtEnd(page, 'z');
+  await expect.poll(() => pages[0].content).toContain('IMPORTANTEz');
+  expect(pages[1].content).toBe('<p>Contenido de Segunda.</p>');
+});
+
+/** El guardado espera un segundo desde la última tecla; salir antes tiraba lo escrito. */
+test('leaving right after typing still saves', async ({ page }) => {
+  const pages = await openTwoPages(page);
+
+  await typeAtEnd(page, ' del último segundo');
+  await page.getByRole('link', { name: 'Tareas' }).first().click();
+
+  await expect(page).toHaveURL(/\/tasks/);
+  await expect.poll(() => pages[0].content).toContain('del último segundo');
+});

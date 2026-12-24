@@ -1,6 +1,4 @@
-import { DestroyRef, Injectable, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subject, debounceTime } from 'rxjs';
+import { Injectable, OnDestroy, inject, signal } from '@angular/core';
 import { ToastService } from '../../shared/services/toast.service';
 import { DocsService } from './docs.service';
 import { errorMessage } from '../../shared/utils/error-message';
@@ -26,7 +24,7 @@ export type SaveState = 'idle' | 'pending' | 'saving' | 'saved' | 'error';
  * las 10:42» de la anterior.
  */
 @Injectable()
-export class DocumentSaveService {
+export class DocumentSaveService implements OnDestroy {
   private readonly docsService = inject(DocsService);
   private readonly toast = inject(ToastService);
 
@@ -43,23 +41,30 @@ export class DocumentSaveService {
   /** Cuándo se guardó por última vez de verdad, para poder decir la hora en vez de «ahora». */
   readonly savedAt = signal<Date | null>(null);
 
-  private readonly pageChanges$ = new Subject<PageChange>();
+  /** Lo escrito que aún espera a que se deje de teclear, y su reloj. */
+  private waiting: PageChange | null = null;
+  private pageTimer: ReturnType<typeof setTimeout> | undefined;
 
   /** El título del documento se guarda aparte, y con su propio respiro entre teclas. */
-  private readonly documentTitles$ = new Subject<{ documentId: string; title: string }>();
+  private waitingTitle: { documentId: string; title: string } | null = null;
+  private titleTimer: ReturnType<typeof setTimeout> | undefined;
 
-  /** Lo último que no se pudo guardar, para poder reintentarlo sin perderlo. */
-  private pendingRetry: PageChange | null = null;
+  /**
+   * Lo que se está mandando y lo que va detrás.
+   *
+   * De una en una: dos guardados de la misma página a la vez pueden llegar cambiados de orden, y
+   * se quedaría el texto viejo.
+   */
+  private sending: PageChange | null = null;
+  private readonly queue: PageChange[] = [];
 
-  constructor() {
-    const destroyRef = inject(DestroyRef);
+  /**
+   * Lo último que no se pudo guardar **de cada página**. Con un solo hueco, guardar bien otra
+   * página borraba el fallo de la primera y su texto se perdía sin avisar.
+   */
+  private readonly failed = new Map<string, PageChange>();
 
-    this.pageChanges$.pipe(debounceTime(1000), takeUntilDestroyed(destroyRef))
-      .subscribe(change => this.save(change));
-
-    this.documentTitles$.pipe(debounceTime(700), takeUntilDestroyed(destroyRef))
-      .subscribe(({ documentId, title }) => this.saveDocumentTitle(documentId, title));
-  }
+  private idleWaiters: (() => void)[] = [];
 
   /**
    * Apunta un cambio de página para mandarlo cuando se deje de escribir.
@@ -68,17 +73,99 @@ export class DocumentSaveService {
    * entero, y durante ese segundo la cabecera decía «guardado» aunque hubiera cambios sin mandar.
    */
   queuePage(change: PageChange): void {
+    // Un solo reloj para todas las páginas: si lo que esperaba era de otra, sale ya. Antes el
+    // cambio nuevo lo sustituía y no se mandaba nunca.
+    if (this.waiting && this.waiting.pageId !== change.pageId) this.flushPage();
+
     this.state.set('pending');
-    this.pageChanges$.next(change);
+    this.waiting = change;
+    clearTimeout(this.pageTimer);
+    this.pageTimer = setTimeout(() => this.flushPage(), 1000);
   }
 
   queueDocumentTitle(documentId: string, title: string): void {
-    this.documentTitles$.next({ documentId, title });
+    if (this.waitingTitle && this.waitingTitle.documentId !== documentId) this.flushTitle();
+
+    this.waitingTitle = { documentId, title };
+    clearTimeout(this.titleTimer);
+    this.titleTimer = setTimeout(() => this.flushTitle(), 700);
   }
 
-  /** Reintenta lo último que no se pudo guardar. */
+  /** Manda ya lo que estuviera esperando: al cambiar de página, al salir o al soltar el editor. */
+  flush(): void {
+    this.flushPage();
+    this.flushTitle();
+  }
+
+  /**
+   * Espera a que no quede nada por mandar. Hay que hacerlo antes de volver a pedir las páginas: si
+   * la lectura adelanta al guardado, devuelve el texto anterior.
+   */
+  whenIdle(): Promise<void> {
+    this.flush();
+    if (!this.sending) return Promise.resolve();
+    return new Promise(resolve => this.idleWaiters.push(resolve));
+  }
+
+  /** Lo escrito en una página que el servidor todavía no tiene, si lo hay. */
+  unsaved(pageId: string): PageChange | null {
+    if (this.waiting?.pageId === pageId) return this.waiting;
+    return this.queue.filter(change => change.pageId === pageId).at(-1)
+      ?? (this.sending?.pageId === pageId ? this.sending : null)
+      ?? this.failed.get(pageId)
+      ?? null;
+  }
+
+  /** Si cerrar la pestaña ahora perdería algo. */
+  hasUnsaved(): boolean {
+    return !!(this.waiting || this.waitingTitle || this.sending || this.failed.size);
+  }
+
+  /** Si hay algo que ya se intentó guardar y no se pudo. */
+  hasFailed(): boolean {
+    return this.failed.size > 0;
+  }
+
+  /** Reintenta todo lo que no se pudo guardar. */
   retry(): void {
-    if (this.pendingRetry) this.save(this.pendingRetry);
+    for (const change of [...this.failed.values()]) {
+      // Si después se ha escrito más, lo que va de camino ya lo incluye: mandar lo viejo detrás lo
+      // dejaría encima de lo nuevo.
+      if (this.unsaved(change.pageId) === change) this.enqueue(change);
+    }
+  }
+
+  /** Olvida lo pendiente de una página que se ha borrado: ya no hay dónde guardarlo. */
+  discard(pageId: string): void {
+    if (this.waiting?.pageId === pageId) {
+      clearTimeout(this.pageTimer);
+      this.waiting = null;
+    }
+    if (this.failed.delete(pageId) && !this.failed.size && this.state() === 'error') this.state.set('idle');
+  }
+
+  /** Al salir de Documentos: lo del último segundo se manda en vez de tirarse. */
+  ngOnDestroy(): void {
+    this.flush();
+  }
+
+  private flushPage(): void {
+    clearTimeout(this.pageTimer);
+    const change = this.waiting;
+    this.waiting = null;
+    if (change) this.enqueue(change);
+  }
+
+  private flushTitle(): void {
+    clearTimeout(this.titleTimer);
+    const change = this.waitingTitle;
+    this.waitingTitle = null;
+    if (change) this.saveDocumentTitle(change.documentId, change.title);
+  }
+
+  private enqueue(change: PageChange): void {
+    this.queue.push(change);
+    if (!this.sending) this.sendNext();
   }
 
   /**
@@ -88,29 +175,44 @@ export class DocumentSaveService {
    * queda apartado para reintentarlo. Perder el texto de alguien porque caducó una sesión es el
    * peor fallo que puede tener un editor, y era el que tenía.
    */
-  private save(change: PageChange): void {
+  private sendNext(): void {
+    const change = this.queue.shift();
+    if (!change) {
+      this.idleWaiters.forEach(resolve => resolve());
+      this.idleWaiters = [];
+      return;
+    }
+
+    this.sending = change;
     this.state.set('saving');
 
     this.docsService.updatePage(change.pageId, { title: change.title, content: change.content }).subscribe({
       next: () => {
-        this.pendingRetry = null;
+        this.failed.delete(change.pageId);
         this.savedAt.set(new Date());
-        this.state.set('saved');
+        this.finish();
       },
       error: (err) => {
         // Se guarda lo que falló, no lo que hay ahora en el editor: si alguien cambia de página
         // tras el fallo, el reintento tiene que mandar el texto que no llegó, no el de la página
         // nueva.
-        this.pendingRetry = change;
-        this.state.set('error');
+        this.failed.set(change.pageId, change);
 
         this.toast.error(
           $localize`No se pudo guardar`,
           $localize`Los cambios siguen en pantalla. Vuelve a intentarlo desde la cabecera.`);
 
         console.error('No se pudo guardar la página', err);
+        this.finish();
       }
     });
+  }
+
+  /** Cierra un envío. «Guardado» sólo se dice cuando no queda nada pendiente ni fallido. */
+  private finish(): void {
+    this.sending = null;
+    this.state.set(this.failed.size ? 'error' : this.waiting ? 'pending' : 'saved');
+    this.sendNext();
   }
 
   private saveDocumentTitle(documentId: string, title: string): void {

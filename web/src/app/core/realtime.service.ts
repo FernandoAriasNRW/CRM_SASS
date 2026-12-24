@@ -24,7 +24,7 @@ export class RealtimeService {
     if (this.hub?.state === signalR.HubConnectionState.Connected) return;
 
     this.hub = new signalR.HubConnectionBuilder()
-      .withUrl('http://localhost:8080/hubs/notifications', {
+      .withUrl('/hubs/notifications', {
         accessTokenFactory: () => this.authStore.getAccessToken() ?? '',
       })
       .withAutomaticReconnect()
@@ -45,7 +45,7 @@ export class RealtimeService {
     if (this.boardHub?.state === signalR.HubConnectionState.Connected) return;
 
     this.boardHub = new signalR.HubConnectionBuilder()
-      .withUrl('http://localhost:8080/hubs/board', {
+      .withUrl('/hubs/board', {
         accessTokenFactory: () => this.authStore.getAccessToken() ?? '',
       })
       .withAutomaticReconnect()
@@ -64,7 +64,7 @@ export class RealtimeService {
     if (this.ticketsHub?.state === signalR.HubConnectionState.Connected) return;
 
     this.ticketsHub = new signalR.HubConnectionBuilder()
-      .withUrl('http://localhost:8080/hubs/tickets', {
+      .withUrl('/hubs/tickets', {
         accessTokenFactory: () => this.authStore.getAccessToken() ?? '',
       })
       .withAutomaticReconnect()
@@ -80,7 +80,7 @@ export class RealtimeService {
   connectChat(): void {
     if (this.chatHub?.state === signalR.HubConnectionState.Connected) return;
     this.chatHub = new signalR.HubConnectionBuilder()
-      .withUrl('http://localhost:8080/hubs/chat', {
+      .withUrl('/hubs/chat', {
         accessTokenFactory: () => this.authStore.getAccessToken() ?? '',
       })
       .withAutomaticReconnect()

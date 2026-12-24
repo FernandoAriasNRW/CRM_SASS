@@ -24,6 +24,10 @@ public sealed class CrmApiFactory : WebApplicationFactory<Program>, IAsyncLifeti
         .WithPassword("crm-test-password")
         .Build();
 
+    /// <summary>Ejecuta un script con el cliente <c>mysql</c>, como se haría a mano en el servidor.</summary>
+    public Task<DotNet.Testcontainers.Containers.ExecResult> RunSqlScriptAsync(string script) =>
+        _mysql.ExecScriptAsync(script);
+
     public string ConnectionString => _mysql.GetConnectionString();
 
     /// <summary>Lo que recibiría el servidor de fuera de cada webhook. Ver <see cref="WebhookReceiver"/>.</summary>
