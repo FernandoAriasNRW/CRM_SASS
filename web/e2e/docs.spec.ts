@@ -321,10 +321,17 @@ async function openPageWithText(page: Page) {
 test('selecting text and pressing comment anchors an inline comment', async ({ page }) => {
   const annotations = await openPageWithText(page);
 
-  await page.getByText('El despliegue se hace los martes.').click();
-  await page.keyboard.press('Home');
-  await page.keyboard.press('Shift+End');
-  await page.getByRole('button', { name: 'Comentar', exact: true }).click();
+  // Al abrir la página el editor toma el foco, y durante 50 ms ProseMirror no atiende a los cambios
+  // de selección. En una máquina lenta la prueba seleccionaba dentro de ese margen y el menú no
+  // salía nunca. Se vuelve a seleccionar hasta que sale, que es lo que haría una persona.
+  const comment = page.getByRole('button', { name: 'Comentar', exact: true });
+  await expect(async () => {
+    await page.getByText('El despliegue se hace los martes.').click();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Shift+End');
+    await expect(comment).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 20_000 });
+  await comment.click();
 
   await expect.poll(() => annotations.length).toBe(1);
   expect(annotations[0].quotedText).toBe('El despliegue se hace los martes.');

@@ -10459,6 +10459,18 @@ Pending</target>
           <context context-type="linenumber">228</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="1557095161597369033" datatype="html">
+        <source>«<x id="title" equiv-text="title"/>» sigue en <x id="status" equiv-text="taskStatusLabel(status)"/>.</source>
+        <target state="final">“<x id="title" equiv-text="title"/>” is still in <x id="status" equiv-text="taskStatusLabel(status)"/>.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/tasks/tasks.component.ts</context>
+          <context context-type="linenumber">644</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/tickets/tickets.component.ts</context>
+          <context context-type="linenumber">439</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -163,12 +163,13 @@ export class CommentsComponent implements OnInit {
 
     this.closeSuggestions();
 
-    // El cursor, justo detrás de lo insertado, cuando el cuadro ya tiene el texto nuevo.
+    // El cursor, justo detrás de lo insertado. El texto se pone aquí y no se espera a que lo ponga
+    // `ngModel`, que lo hace más tarde: quien seguía escribiendo se adelantaba al cursor y lo
+    // tecleado acababa desordenado («ra … mi» en vez de «mira …»).
     const caret = trigger.start + inserted.length;
-    setTimeout(() => {
-      box.focus();
-      box.setSelectionRange(caret, caret);
-    });
+    box.value = next;
+    box.focus();
+    box.setSelectionRange(caret, caret);
   }
 
   closeSuggestions(): void {

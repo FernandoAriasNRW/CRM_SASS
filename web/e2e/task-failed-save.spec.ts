@@ -25,8 +25,8 @@ const json = (body: unknown, status = 200) => ({
   status, contentType: 'application/json', body: JSON.stringify(body),
 });
 
-async function openTask(page: Page) {
-  await page.route(/\/api\/v1\//, r => {
+async function openTask(page: Page, { reject = true, delayMs = 0 } = {}) {
+  await page.route(/\/api\/v1\//, async r => {
     const url = r.request().url();
     const method = r.request().method();
 
@@ -38,6 +38,10 @@ async function openTask(page: Page) {
     if (/\/tags/.test(url)) return r.fulfill(json([]));
     if (/\/comments/.test(url)) return r.fulfill(json([]));
     if (/\/custom-fields/.test(url)) return r.fulfill(json([]));
+    if (/\/tasks\/t1\/move/.test(url) && !reject) {
+      await new Promise(resolve => setTimeout(resolve, delayMs));
+      return r.fulfill({ status: 204, body: '' });
+    }
     if (/\/tasks\/t1\/move/.test(url) && method === 'POST')
       return r.fulfill(json({ detail: 'La tarea está bloqueada por otra' }, 400));
     if (/\/tasks\/t1\/checklist/.test(url)) return r.fulfill(json([]));
@@ -74,4 +78,18 @@ test('a status change the server rejects is reported once and undone', async ({ 
   await expect(toast.filter({ hasText: 'No se pudo cambiar el estado' })).toContainText('La tarea está bloqueada por otra');
   await expect(toast).toHaveCount(1);
   await expect(status).toHaveValue('To Do');
+});
+
+test('closing before a change is answered does not lose it from the board', async ({ page }) => {
+  await openTask(page, { reject: false, delayMs: 1500 });
+
+  // Se cierra con el cambio aún en vuelo: la ficha espera a la respuesta. Antes se cerraba al
+  // momento, la respuesta llegaba a una ficha que ya no existía, y el tablero no se enteraba.
+  const status = page.getByLabel('Estado', { exact: true });
+  await status.selectOption('Done');
+  await page.keyboard.press('Escape');
+  await expect(status).toBeHidden({ timeout: 5_000 });
+
+  await page.getByText('Preparar la demo').first().click();
+  await expect(status).toHaveValue('Done');
 });

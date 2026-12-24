@@ -70,11 +70,12 @@ export class ApiService {
    * para poder leer el nombre del fichero de la cabecera `Content-Disposition`: sin él, el
    * navegador guarda el fichero con el identificador de la exportación por nombre.
    */
-  downloadFile(path: string): Observable<HttpResponse<Blob>> {
+  downloadFile(path: string, options?: CallOptions): Observable<HttpResponse<Blob>> {
     return this.http.get(`${this.baseUrl}${path}`, {
       responseType: 'blob',
       observe: 'response',
-      withCredentials: true
+      withCredentials: true,
+      ...this.context(options)
     });
   }
 

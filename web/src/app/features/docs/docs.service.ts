@@ -95,6 +95,12 @@ export interface ImportDocumentRequest {
   type?: number;
 }
 
+/**
+ * Para las peticiones cuyo fallo cuenta quien las llama: sin esto, el interceptor avisaba también, y
+ * cada fallo salía dos veces.
+ */
+const SILENT = { silent: true } as const;
+
 @Injectable({
   providedIn: 'root'
 })
@@ -113,7 +119,7 @@ export class DocsService {
 
   /** Archivar, desarchivar o sacar de la papelera. Mandar a la papelera es borrar. */
   changeArchiveState(id: string, action: 'archive' | 'unarchive' | 'restore'): Observable<void> {
-    return this.api.post<void>(`${this.endpoint}/${id}/${action}`, {});
+    return this.api.post<void>(`${this.endpoint}/${id}/${action}`, {}, SILENT);
   }
 
   createDocument(req: CreateDocumentRequest): Observable<string> {
@@ -125,19 +131,19 @@ export class DocsService {
   }
 
   createPage(documentId: string, req: CreatePageRequest): Observable<string> {
-    return this.api.post<string>(`${this.endpoint}/${documentId}/pages`, req);
+    return this.api.post<string>(`${this.endpoint}/${documentId}/pages`, req, SILENT);
   }
 
   updatePage(pageId: string, req: UpdatePageRequest): Observable<void> {
-    return this.api.put<void>(`${this.endpoint}/pages/${pageId}`, req);
+    return this.api.put<void>(`${this.endpoint}/pages/${pageId}`, req, SILENT);
   }
 
   renameDocument(documentId: string, req: RenameDocumentRequest): Observable<void> {
-    return this.api.put<void>(`${this.endpoint}/${documentId}`, req);
+    return this.api.put<void>(`${this.endpoint}/${documentId}`, req, SILENT);
   }
 
   movePage(pageId: string, req: MovePageRequest): Observable<void> {
-    return this.api.put<void>(`${this.endpoint}/pages/${pageId}/move`, req);
+    return this.api.put<void>(`${this.endpoint}/pages/${pageId}/move`, req, SILENT);
   }
 
   /**
@@ -148,15 +154,15 @@ export class DocsService {
    * hacía esto bien para los informes; aquí sólo se reutiliza.
    */
   exportHtml(documentId: string): Observable<HttpResponse<Blob>> {
-    return this.api.downloadFile(`${this.endpoint}/${documentId}/export`);
+    return this.api.downloadFile(`${this.endpoint}/${documentId}/export`, SILENT);
   }
 
   deleteDocument(documentId: string): Observable<void> {
-    return this.api.delete<void>(`${this.endpoint}/${documentId}`);
+    return this.api.delete<void>(`${this.endpoint}/${documentId}`, SILENT);
   }
 
   deletePage(documentId: string, pageId: string): Observable<void> {
-    return this.api.delete<void>(`${this.endpoint}/pages/${pageId}`);
+    return this.api.delete<void>(`${this.endpoint}/pages/${pageId}`, SILENT);
   }
 
   saveAsTemplate(documentId: string, req: SaveAsTemplateRequest): Observable<string> {
@@ -178,7 +184,7 @@ export class DocsService {
     const body = new FormData();
     body.append('file', file, file.name);
 
-    return this.api.post<{ url: string }>(`${this.endpoint}/upload`, body).pipe(
+    return this.api.post<{ url: string }>(`${this.endpoint}/upload`, body, SILENT).pipe(
       // La dirección se completa aquí, donde entra el dato, y no en cada sitio que la use: lo que
       // se guarda dentro del documento tiene que poder abrirse desde cualquier parte.
       map(response => ({ url: this.api.fileUrl(response.url) })));
@@ -189,16 +195,16 @@ export class DocsService {
   }
 
   createAnnotation(pageId: string, quotedText: string): Observable<string> {
-    return this.api.post<string>(`${this.endpoint}/pages/${pageId}/annotations`, { quotedText: quotedText })
+    return this.api.post<string>(`${this.endpoint}/pages/${pageId}/annotations`, { quotedText: quotedText }, SILENT)
       .pipe(map(cleanId));
   }
 
   resolveAnnotation(anotacionId: string, isResolved: boolean): Observable<void> {
-    return this.api.put<void>(`${this.endpoint}/annotations/${anotacionId}/resolve`, { isResolved: isResolved });
+    return this.api.put<void>(`${this.endpoint}/annotations/${anotacionId}/resolve`, { isResolved: isResolved }, SILENT);
   }
 
   deleteAnnotation(anotacionId: string): Observable<void> {
-    return this.api.delete<void>(`${this.endpoint}/annotations/${anotacionId}`);
+    return this.api.delete<void>(`${this.endpoint}/annotations/${anotacionId}`, SILENT);
   }
 
   getTemplateUsages(): Observable<TemplateUsageDto[]> {

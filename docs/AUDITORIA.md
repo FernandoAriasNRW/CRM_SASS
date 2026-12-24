@@ -907,12 +907,6 @@ que lleva «8b» en el título. Lo único que sigue siendo propio de un disparad
   `.claude/worktrees/`. No se tocan sin preguntar: alguno puede tener trabajo sin subir.
 - **64 avisos de lint** en el frontend (eran 167; ver §41 y §42). Quedan los tipos `any` (53),
   cinco inyecciones por constructor y cinco nombres de salidas (`close`, `onX`).
-- **Avisos de error propios que pueden salir dos veces.** La ficha de tareas lo tenía en sus 18
-  llamadas (§43). Quedan unos veinte `toast.error` en otras pantallas —Documentos, exportaciones,
-  tablero de tareas— cuya petición no pide al interceptor que calle. No todos van detrás de una
-  petición: hay que mirarlos uno a uno.
-- **La ficha de tareas no espera a los cambios en vuelo para cerrarse**, como ya hace la de tickets
-  (§43).
 - **`html2pdf` supera en 282 kB el presupuesto por fichero.** Es la propia librería y se carga
   solo al exportar un documento a PDF; subir el presupuesto general escondería engordes futuros.
   El resto de presupuestos se cumple desde §30.
@@ -2652,3 +2646,34 @@ En `docker-compose.prod.yml`, el registro de la API rota (5 ficheros de 20 MB), 
 pone límite por defecto.
 
 Lo prueba `ConfiguredLoggingTests`: un error llega a la consola, y las URLs no.
+
+---
+
+## 45. Un fallo, un aviso, también fuera de la ficha de tareas
+
+Quedaban de §43 unos veinte avisos propios cuya petición no le decía al interceptor que callara.
+Mirados uno a uno, salían dos veces en Documentos (páginas, comentarios en línea, subidas, título,
+papelera y exportación), los documentos adjuntos a una tarea, las exportaciones de informes, la
+edición de un proyecto, los enlaces a una ficha que no existe y al soltar una tarjeta en los
+tableros de tareas y de tickets.
+
+Ahora avisa solo la pantalla, que sabe qué se intentaba. Como el del interceptor era el que daba el
+motivo del servidor, los avisos propios que no lo decían lo dicen ahora. En los tableros, además, el
+estado al que vuelve la tarjeta sale con su nombre y no con la clave interna, y se traduce.
+
+**La ficha de tareas espera a los cambios en vuelo para cerrarse**, como la de tickets (§43): el
+estado, la prioridad, los responsables, la lista de comprobación, las subtareas, las dependencias y
+la repetición. Pedir cerrar otra vez la cierra al momento.
+
+Lo prueban, y fallaban antes:
+- `callers-explain-errors.spec.ts`: cada petición de Documentos, adjuntos y exportaciones se
+  reserva contar su fallo.
+- `task-failed-save.spec.ts`: cerrar con un cambio en vuelo no lo pierde.
+
+**Dos pruebas intermitentes, que el CI tapaba con los reintentos**, reproducidas retrasando los
+temporizadores:
+- `comment-mentions.spec.ts` señalaba un fallo de verdad. Al elegir una mención, el cursor se
+  colocaba con un `setTimeout`, y quien seguía escribiendo se adelantaba: «mira» quedaba partido en
+  «ra … mi». Ahora el texto y el cursor se ponen en el momento.
+- `docs.spec.ts`, al comentar un texto: ProseMirror no atiende a la selección durante 50 ms después
+  de tomar el foco, y la prueba seleccionaba dentro de ese margen. Ahora lo reintenta.

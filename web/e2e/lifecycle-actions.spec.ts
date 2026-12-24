@@ -137,7 +137,8 @@ test('from the trash the only action is to restore', async ({ page }) => {
 
   await expect(page.getByRole('button', { name: 'Archivar' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Restaurar' }).click();
-  expect(calls.requests).toEqual(['restore']);
+  // La petición sale después del clic: comprobarla al momento fallaba de vez en cuando.
+  await expect.poll(() => calls.requests).toEqual(['restore']);
 });
 
 async function openCardInTrash(page: Page) {

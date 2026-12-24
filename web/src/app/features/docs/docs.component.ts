@@ -287,7 +287,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
       this.activeAnnotationId.set(anotacionId);
       this.loadAnnotations(page.id);
     } catch (err) {
-      this.toast.error($localize`No se pudo crear el comentario`);
+      this.toast.error($localize`No se pudo crear el comentario`, errorMessage(err, ''));
       console.error('No se pudo crear la anotación', err);
     }
   }
@@ -326,7 +326,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
     this.docsService.resolveAnnotation(annotation.id, !annotation.resolvedAtUtc).subscribe({
       next: () => this.loadAnnotations(page.id),
       error: (err) => {
-        this.toast.error($localize`No se pudo cambiar el estado del comentario`);
+        this.toast.error($localize`No se pudo cambiar el estado del comentario`, errorMessage(err, ''));
         console.error('No se pudo resolver la anotación', err);
       }
     });
@@ -348,7 +348,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
         this.loadAnnotations(page.id);
       },
       error: (err) => {
-        this.toast.error($localize`No se pudo quitar el comentario`);
+        this.toast.error($localize`No se pudo quitar el comentario`, errorMessage(err, ''));
         console.error('No se pudo borrar la anotación', err);
       }
     });
@@ -911,7 +911,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
         this.reloadPages(documentId, cleanId);
       },
       error: (err) => {
-        this.toast.error($localize`No se pudo crear la página`);
+        this.toast.error($localize`No se pudo crear la página`, errorMessage(err, ''));
         console.error('No se pudo crear la página', err);
       }
     });
@@ -941,7 +941,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
     }).subscribe({
       next: () => this.reloadPages(doc.id),
       error: (err) => {
-        this.toast.error($localize`No se pudo mover la página`, this.errorReason(err));
+        this.toast.error($localize`No se pudo mover la página`, errorMessage(err, ''));
         console.error('No se pudo mover la página', err);
       }
     });
@@ -964,7 +964,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
         this.reloadPages(doc.id);
       },
       error: (err) => {
-        this.toast.error($localize`No se pudo borrar la página`);
+        this.toast.error($localize`No se pudo borrar la página`, errorMessage(err, ''));
         console.error('No se pudo borrar la página', err);
       }
     });
@@ -986,12 +986,6 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
       },
       error: (err) => console.error('No se pudieron leer las páginas', err)
     });
-  }
-
-  /** El texto que manda el servidor cuando rechaza un movimiento, si viene en algo legible. */
-  private errorReason(err: unknown): string | undefined {
-    const body = (err as { error?: unknown })?.error;
-    return typeof body === 'string' && body.length < 200 ? body : undefined;
   }
 
   selectPage(page: PageDto) {
