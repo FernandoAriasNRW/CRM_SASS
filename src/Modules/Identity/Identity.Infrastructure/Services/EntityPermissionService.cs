@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Authorization;
+using BuildingBlocks.Application.Visibility;
 using Identity.Domain.Entities;
 using Identity.Domain.Permissions;
 using Identity.Infrastructure.Persistence;
@@ -6,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Identity.Infrastructure.Services;
 
-public sealed class EntityPermissionService(IdentityDbContext context) : IEntityPermissionService
+public sealed class EntityPermissionService(IdentityDbContext context, IVisibleEntities visibleEntities) : IEntityPermissionService
 {
     public async Task<bool> HasPermissionAsync(
         Guid tenantId, 
@@ -23,6 +24,12 @@ public sealed class EntityPermissionService(IdentityDbContext context) : IEntity
             return true;
 
         entityType = PermissionTypes.Normalize(entityType);
+
+        // Nadie hace nada con lo que no ve. Los niveles de abajo dicen qué se puede hacer con un
+        // tipo entero, y sin esto «los miembros editan tareas» alcanzaba a las que no pueden leer:
+        // bastaba con saber el identificador para compartirse una tarea ajena.
+        if (entityId != Guid.Empty && !await visibleEntities.CanSeeAsync(entityType, entityId, cancellationToken))
+            return false;
 
         // Check user-specific permission first
         var userPermission = await context.EntityPermissions

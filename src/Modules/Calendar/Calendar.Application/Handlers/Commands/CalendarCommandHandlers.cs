@@ -1,7 +1,9 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Authorization;
 using Calendar.Application.Abstractions;
 using BuildingBlocks.Domain;
 using Calendar.Application.Abstractions.Repositories;
+using Calendar.Application.Authorization;
 using Calendar.Application.Commands;
 using Calendar.Application.DTOs;
 using Calendar.Domain.Entities;
@@ -61,6 +63,7 @@ public sealed class CreateCalendarEventHandler(
 /// </summary>
 public sealed class UpdateCalendarEventHandler(
     ICalendarEventRepository repository,
+    IEntityPermissionService permissions,
     ICalendarUnitOfWork unitOfWork) : ICommandHandler<UpdateCalendarEventCommand, CalendarEventDto>
 {
     private readonly ICalendarEventRepository _repository = repository;
@@ -73,6 +76,8 @@ public sealed class UpdateCalendarEventHandler(
 
         if (calendarEvent is null)
             return Result<CalendarEventDto>.Failure("Evento no encontrado");
+
+        await permissions.EnsureCanManageAsync(calendarEvent, request.ActorId, ct);
 
         if (calendarEvent.IsDeleted)
             return Result<CalendarEventDto>.Failure("No se puede actualizar un evento eliminado");
@@ -101,6 +106,7 @@ public sealed class UpdateCalendarEventHandler(
 /// </summary>
 public sealed class RescheduleEventHandler(
     ICalendarEventRepository repository,
+    IEntityPermissionService permissions,
     ICalendarUnitOfWork unitOfWork) : ICommandHandler<RescheduleEventCommand, CalendarEventDto>
 {
     private readonly ICalendarEventRepository _repository = repository;
@@ -112,6 +118,8 @@ public sealed class RescheduleEventHandler(
 
         if (calendarEvent is null)
             return Result<CalendarEventDto>.Failure("Evento no encontrado");
+
+        await permissions.EnsureCanManageAsync(calendarEvent, request.ActorId, ct);
 
         var rescheduleResult = calendarEvent.Reschedule(request.NewStartTime, request.NewEndTime);
 
@@ -131,6 +139,7 @@ public sealed class RescheduleEventHandler(
 public sealed class MoveEventToTrashHandler(
     TimeProvider timeProvider,
     ICalendarEventRepository repository,
+    IEntityPermissionService permissions,
     ICalendarUnitOfWork unitOfWork) : ICommandHandler<MoveEventToTrashCommand, bool>
 {
     private readonly ICalendarEventRepository _repository = repository;
@@ -142,6 +151,8 @@ public sealed class MoveEventToTrashHandler(
 
         if (calendarEvent is null)
             return Result<bool>.Failure("Evento no encontrado");
+
+        await permissions.EnsureCanManageAsync(calendarEvent, request.DeletedBy, ct);
 
         if (calendarEvent.IsDeleted)
             return Result<bool>.Failure("El evento ya está en la papelera");
@@ -163,6 +174,7 @@ public sealed class MoveEventToTrashHandler(
 /// </summary>
 public sealed class RestoreEventHandler(
     ICalendarEventRepository repository,
+    IEntityPermissionService permissions,
     ICalendarUnitOfWork unitOfWork) : ICommandHandler<RestoreEventCommand, CalendarEventDto>
 {
     private readonly ICalendarEventRepository _repository = repository;
@@ -178,6 +190,8 @@ public sealed class RestoreEventHandler(
 
         if (calendarEvent is null)
             return Result<CalendarEventDto>.Failure("Evento no encontrado");
+
+        await permissions.EnsureCanManageAsync(calendarEvent, request.RestoredBy, ct);
 
         if (!calendarEvent.IsDeleted)
             return Result<CalendarEventDto>.Failure("El evento no está eliminado");
@@ -227,6 +241,7 @@ public sealed class PermanentDeleteEventHandler(
 public sealed class CancelEventHandler(
     TimeProvider timeProvider,
     ICalendarEventRepository repository,
+    IEntityPermissionService permissions,
     ICalendarUnitOfWork unitOfWork) : ICommandHandler<CancelEventCommand, CalendarEventDto>
 {
     public async Task<Result<CalendarEventDto>> Handle(CancelEventCommand request, CancellationToken ct)
@@ -235,6 +250,8 @@ public sealed class CancelEventHandler(
 
         if (calendarEvent is null)
             return Result<CalendarEventDto>.Failure("Evento no encontrado");
+
+        await permissions.EnsureCanManageAsync(calendarEvent, request.UserId, ct);
 
         var result = calendarEvent.Cancel(timeProvider.GetUtcNow().UtcDateTime, request.UserId, request.Reason);
         if (result.IsFailure)
@@ -249,6 +266,7 @@ public sealed class CancelEventHandler(
 
 public sealed class ReactivateEventHandler(
     ICalendarEventRepository repository,
+    IEntityPermissionService permissions,
     ICalendarUnitOfWork unitOfWork) : ICommandHandler<ReactivateEventCommand, CalendarEventDto>
 {
     public async Task<Result<CalendarEventDto>> Handle(ReactivateEventCommand request, CancellationToken ct)
@@ -257,6 +275,8 @@ public sealed class ReactivateEventHandler(
 
         if (calendarEvent is null)
             return Result<CalendarEventDto>.Failure("Evento no encontrado");
+
+        await permissions.EnsureCanManageAsync(calendarEvent, request.UserId, ct);
 
         var result = calendarEvent.Reactivate();
         if (result.IsFailure)
@@ -279,6 +299,7 @@ public sealed class ReactivateEventHandler(
 /// </summary>
 public sealed class LinkEventHandler(
     ICalendarEventRepository repository,
+    IEntityPermissionService permissions,
     ICalendarUnitOfWork unitOfWork) : ICommandHandler<LinkEventCommand, CalendarEventDto>
 {
     public async Task<Result<CalendarEventDto>> Handle(LinkEventCommand request, CancellationToken ct)
@@ -287,6 +308,8 @@ public sealed class LinkEventHandler(
 
         if (calendarEvent is null)
             return Result<CalendarEventDto>.Failure("Evento no encontrado");
+
+        await permissions.EnsureCanManageAsync(calendarEvent, request.ActorId, ct);
 
         var result = calendarEvent.Link(request.ProjectId, request.TaskId, request.TicketId);
         if (result.IsFailure)

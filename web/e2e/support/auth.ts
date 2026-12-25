@@ -78,7 +78,7 @@ const LOGIN_URL =/\/api\/v1\/auth\/login(\?|$)/;
  */
 export async function submitLogin(page: Page, email = 'admin@acme.com', password = 'admin123'): Promise<void> {
   await page.goto('/login');
-  await page.getByPlaceholder('admin@acme.com').fill(email);
+  await page.getByLabel('Correo').fill(email);
   await page.getByPlaceholder('••••••••').fill(password);
 
   // La espera se arma antes del clic para no perder una respuesta rápida.

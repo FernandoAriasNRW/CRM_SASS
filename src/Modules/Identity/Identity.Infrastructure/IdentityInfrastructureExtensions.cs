@@ -51,9 +51,13 @@ public static class IdentityInfrastructureExtensions
                            Identity.Infrastructure.Persistence.SharingRepository>();
         services.AddScoped<BuildingBlocks.Application.Abstractions.IEntityVisibility,
                            Identity.Infrastructure.Persistence.EntityVisibility>();
+    services.AddScoped<BuildingBlocks.Application.Visibility.IVisibilityGrants, VisibilityGrantsReader>();
         services.AddScoped<BuildingBlocks.Domain.IUnitOfWork, IdentityUnitOfWork>();
         services.AddScoped<IUserQueries, UserQueries>();
         services.AddScoped<IJwtService, JwtService>();
+
+        // Uno para toda la aplicación: la cuenta de intentos tiene que sobrevivir a la petición.
+        services.AddSingleton<ILoginAttemptLimiter, LoginAttemptLimiter>();
         services.AddScoped<BuildingBlocks.Application.Authorization.IEntityPermissionService, EntityPermissionService>();
         return services;
     }

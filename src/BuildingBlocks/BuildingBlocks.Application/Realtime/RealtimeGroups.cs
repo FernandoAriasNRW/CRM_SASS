@@ -22,7 +22,8 @@ public static class RealtimeGroups
     /// Todas las tareas de una organización. Es al que se une el tablero de tareas, sea cual sea su
     /// ámbito —mías, de un proyecto, de un equipo, de toda la organización—: la pantalla sólo
     /// actualiza las tarjetas que tiene delante, y así no hace falta un grupo por cada forma de
-    /// filtrar. Cualquiera de la organización puede ver sus tareas, así que no enseña nada de más.
+    /// filtrar. El aviso le llega también a quien no ve la tarea, y por eso sólo lleva su
+    /// identificador y su estado: ni el título ni nada que diga de qué trata.
     /// </summary>
     public static string Tasks(Guid tenantId) => $"tenant:{tenantId}:tasks";
 

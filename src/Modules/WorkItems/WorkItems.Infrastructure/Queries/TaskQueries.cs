@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using BuildingBlocks.Application;
 using BuildingBlocks.Domain;
 using Microsoft.EntityFrameworkCore;
@@ -249,7 +249,9 @@ public sealed class TaskQueries(TimeProvider timeProvider, WorkItemsDbContext co
 
   public async Task<IReadOnlyList<TaskDependencyEdgeDto>> GetDependencyGraphAsync(Guid tenantId, CancellationToken ct = default)
       => await context.TaskDependencies.AsNoTracking()
-          .Where(d => d.TenantId == tenantId)
+          .Where(d => d.TenantId == tenantId
+                      && context.Tasks.Any(t => t.Id == d.TaskId)
+                      && context.Tasks.Any(t => t.Id == d.DependsOnTaskId))
           .Select(d => new TaskDependencyEdgeDto(d.TaskId, d.DependsOnTaskId))
           .ToListAsync(ct);
 

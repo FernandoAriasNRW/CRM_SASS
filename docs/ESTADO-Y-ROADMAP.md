@@ -33,6 +33,9 @@ El aislamiento multi-tenant está blindado y verificado al arrancar (§5), y la 
 no es de MVP: tokens semánticos completos, accesibilidad auditada en 9 vistas, paleta de
 comandos, tableros que no mienten sobre lo que se guardó, y español e inglés.
 
+Dentro de cada organización la lectura está **cerrada por defecto**: cada persona ve lo suyo, lo
+asignado y lo compartido (`AUDITORIA.md` §48, con lo que queda pendiente).
+
 El frente que queda es de producto: **no compite todavía en features** con ClickUp o
 Monday (§3). Ahí es donde entra la Fase 4.
 

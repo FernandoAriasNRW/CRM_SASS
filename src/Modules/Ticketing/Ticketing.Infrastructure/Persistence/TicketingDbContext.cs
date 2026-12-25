@@ -1,16 +1,20 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Visibility;
+using BuildingBlocks.Domain;
 using BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Ticketing.Domain.Entities;
 
 namespace Ticketing.Infrastructure.Persistence;
 
-public sealed class TicketingDbContext(DbContextOptions<TicketingDbContext> options, IUserContext? userContext)
-    : TenantDbContext(options, userContext)
+public sealed class TicketingDbContext(DbContextOptions<TicketingDbContext> options, IUserContext? userContext, IVisibilityScope visibility)
+    : VisibilityDbContext(options, userContext, visibility)
 {
     public DbSet<Ticket> Tickets => Set<Ticket>();
     public DbSet<IntakeKey> IntakeKeys => Set<IntakeKey>();
     public DbSet<TicketAttachment> TicketAttachments => Set<TicketAttachment>();
+
+    private TypeVisibility TicketVisibility => VisibilityOf(EntityTypes.Ticket);
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -62,6 +66,17 @@ public sealed class TicketingDbContext(DbContextOptions<TicketingDbContext> opti
         });
 
         // Aislamiento por tenant, papelera y archivado, compuestos en un solo filtro.
-        ApplyTenantFilters(modelBuilder);
+        //
+        // Un ticket lo ve quien lo abrió, el agente que lo lleva, el equipo al que está asignado y con
+        // quien se comparte. Uno sin agente ni equipo sólo lo ve quien administra, que es quien lo
+        // reparte.
+        ApplyFilters(modelBuilder,
+            VisibleWhen<Ticket>(t => SeesEverything
+                || TicketVisibility.Shared.Contains(t.Id)
+                || (!TicketVisibility.IsClosed && !TicketVisibility.Denied.Contains(t.Id)
+                    && (t.CustomerId == ViewerId
+                        || t.AssignedAgentId == ViewerId
+                        || (t.TeamId != null && ViewerTeamIds.Contains(t.TeamId.Value))))),
+            VisibleWhen<TicketAttachment>(a => SeesEverything || Set<Ticket>().Any(t => t.Id == a.TicketId)));
     }
 }

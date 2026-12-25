@@ -75,7 +75,7 @@ test('choosing a project or a team asks the server for that board', async ({ pag
   await expect.poll(() => last(requests).searchParams.get('filter')).toBe('mine');
   expect(last(requests).searchParams.get('teamId')).toBeNull();
 
-  await page.getByRole('button', { name: 'Toda la organización' }).click();
+  await page.getByRole('button', { name: 'Todas', exact: true }).click();
   await expect.poll(() => last(requests).searchParams.get('filter')).toBeNull();
 });
 

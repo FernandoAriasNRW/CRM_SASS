@@ -116,10 +116,17 @@ public abstract class TenantDbContext(DbContextOptions options, IUserContext? us
     /// <c>TenantIsolationVerifier</c> comprueba al arrancar que ninguna se haya quedado
     /// fuera, de modo que olvidar esta llamada rompe el arranque en vez de filtrar datos.
     /// </summary>
-    protected void ApplyTenantFilters(ModelBuilder modelBuilder)
+    /// <param name="visibilityRules">
+    /// Quién ve cada fila, en las entidades que no ve toda la organización.
+    /// Ver <see cref="VisibilityDbContext"/>.
+    /// </param>
+    protected void ApplyTenantFilters(
+        ModelBuilder modelBuilder,
+        IReadOnlyDictionary<Type, System.Linq.Expressions.LambdaExpression>? visibilityRules = null)
         => TenantQueryFilter.ApplyGlobalFilters(
             modelBuilder,
             () => CurrentTenantId,
             () => IncludeDeleted,
-            () => IncludeArchived);
+            () => IncludeArchived,
+            visibilityRules);
 }

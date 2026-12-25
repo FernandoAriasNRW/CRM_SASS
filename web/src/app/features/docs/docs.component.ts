@@ -71,6 +71,7 @@ import { ImportDocumentModalComponent } from './modals/import-document-modal.com
 import { TemplatesDrawerComponent } from './templates-drawer.component';
 import { PageTreeComponent, PageMove } from './page-tree.component';
 import { UrlKind, PromptUrlModalComponent } from './modals/prompt-url-modal.component';
+import { ShareButtonComponent } from '../../shared/ui/share-button.component';
 import { ToastService } from '../../shared/services/toast.service';
 import { DocumentSaveService } from './document-save.service';
 import { DocumentExportService } from './document-export.service';
@@ -79,7 +80,7 @@ import { VISIBLE_TEMPLATES, AvailableTemplate, availableTemplates } from './temp
 @Component({
   selector: 'app-docs',
   standalone: true,
-  imports: [DocumentOutlineComponent, DocumentTasksComponent, 
+  imports: [ShareButtonComponent, DocumentOutlineComponent, DocumentTasksComponent, 
     SaveTemplateModalComponent, ImportDocumentModalComponent, TemplatesDrawerComponent,
     PageTreeComponent, PromptUrlModalComponent, DocumentCommentsComponent,
     ClickableDirective, CommonModule, FormsModule, NgIconComponent, TiptapEditorDirective, EmojiPickerComponent],

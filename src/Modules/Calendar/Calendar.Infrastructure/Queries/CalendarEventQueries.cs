@@ -18,9 +18,12 @@ public sealed class CalendarEventQueries(CalendarDbContext context) : ICalendarE
 
   public async Task<CalendarEventDto?> GetByIdAsync(Guid tenantId, Guid eventId, CancellationToken ct = default)
   {
+    // También si está en la papelera, pero con el resto de filtros puestos: `IgnoreQueryFilters`
+    // apagaría además quién puede verlo.
+    using var _ = _context.IncludeHidden(deleted: true);
+
     var evt = await _context.CalendarEvents
         .AsNoTracking()
-        .IgnoreQueryFilters() // Para permitir buscar incluso si está eliminado
         .FirstOrDefaultAsync(e => e.TenantId == tenantId && e.Id == eventId, ct);
 
     return evt is null ? null : MapToDto(evt);
@@ -75,9 +78,10 @@ public sealed class CalendarEventQueries(CalendarDbContext context) : ICalendarE
       PaginationRequest pagination,
       CancellationToken ct = default)
   {
+    using var _ = _context.IncludeHidden(deleted: true);
+
     var query = _context.CalendarEvents
         .AsNoTracking()
-        .IgnoreQueryFilters() // Ignorar filtro global para ver eliminados
         .Where(e => e.TenantId == tenantId && e.IsDeleted);
 
     var totalCount = await query.CountAsync(ct);

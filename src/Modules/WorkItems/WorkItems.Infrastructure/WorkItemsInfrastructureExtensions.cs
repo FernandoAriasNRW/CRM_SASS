@@ -27,7 +27,9 @@ public static class WorkItemsInfrastructureExtensions
         options.UseMySql(
             configuration.GetConnectionString("DefaultConnection"),
             Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.32-mysql"),
-            mysql => mysql.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
+            mysql => mysql
+                .UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
+                .TranslateParameterizedCollectionsToConstants()));
 
     // 1. Primero OutboxService
     services.AddScoped<IOutboxService, OutboxService>();

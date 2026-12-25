@@ -21,7 +21,8 @@ public static class DocsInfrastructureExtensions
             var provider = configuration["Database:Provider"] ?? "MySql";
             if (provider.Equals("MySql", StringComparison.OrdinalIgnoreCase))
             {
-                options.UseMySql(connectionString, ServerVersion.Parse("8.0.32-mysql"));
+                options.UseMySql(connectionString, ServerVersion.Parse("8.0.32-mysql"),
+            mysql => mysql.TranslateParameterizedCollectionsToConstants());
             }
         });
 

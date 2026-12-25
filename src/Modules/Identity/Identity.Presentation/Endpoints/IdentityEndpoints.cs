@@ -1,6 +1,7 @@
 using BuildingBlocks.Application.Abstractions;
 using Identity.Application.Favorites;
 using Identity.Application.Commands;
+using Identity.Application.Handlers.Commands;
 using Identity.Application.Queries;
 using Identity.Infrastructure;
 using MediatR;
@@ -39,10 +40,13 @@ public static class IdentityEndpoints
 
     authGroup.MapPost("/login", async (LoginCommand command, IMediator mediator, HttpContext context) =>
     {
-      var result = await mediator.Send(command);
+      var result = await mediator.Send(
+          command with { ClientAddress = context.Connection.RemoteIpAddress?.ToString() });
 
       if (!result.IsSuccess)
-        return Results.Unauthorized();
+        return result.Error == LoginCommandHandler.TooManyAttempts
+            ? Results.Problem(result.Error, statusCode: StatusCodes.Status429TooManyRequests)
+            : Results.Unauthorized();
 
       var cookieOptions = new CookieOptions
       {

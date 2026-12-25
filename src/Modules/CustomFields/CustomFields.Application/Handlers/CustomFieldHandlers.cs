@@ -157,11 +157,18 @@ public sealed class GetCustomFieldsQueryHandler(ICustomFieldRepository repositor
 /// llegaran las rellenas, un campo nuevo no aparecería nunca en el formulario y nadie podría
 /// rellenarlo.
 /// </summary>
-public sealed class GetCustomFieldValuesQueryHandler(ICustomFieldRepository repository)
+public sealed class GetCustomFieldValuesQueryHandler(
+    ICustomFieldRepository repository,
+    BuildingBlocks.Application.Visibility.IVisibleEntities visibleEntities)
     : IQueryHandler<GetCustomFieldValuesQuery, IReadOnlyList<CustomFieldValueDto>>
 {
   public async Task<Result<IReadOnlyList<CustomFieldValueDto>>> Handle(GetCustomFieldValuesQuery request, CancellationToken ct)
   {
+    // Los valores se piden por el identificador del elemento, y el tipo sólo elige los campos: se
+    // comprueba el tipo que dice la ruta, así que con otro tipo no se encuentra el elemento.
+    if (!await visibleEntities.CanSeeAsync(request.TargetEntity, request.EntityId, ct))
+      throw new UnauthorizedAccessException("No tienes acceso a este elemento.");
+
     var definitions = await repository.GetDefinitionsAsync(request.TenantId, request.TargetEntity, ct);
     var values = await repository.GetValuesAsync(request.TenantId, request.EntityId, ct);
 

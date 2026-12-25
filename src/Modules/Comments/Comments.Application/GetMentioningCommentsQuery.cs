@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Visibility;
 using BuildingBlocks.Domain;
 using Comments.Domain.Mentions;
 
@@ -21,7 +22,7 @@ public sealed record MentioningCommentDto(
     string Excerpt,
     DateTime CreatedAtUtc);
 
-public sealed class GetMentioningCommentsHandler(ICommentRepository repository)
+public sealed class GetMentioningCommentsHandler(ICommentRepository repository, IVisibleEntities visibleEntities)
     : IQueryHandler<GetMentioningCommentsQuery, IReadOnlyList<MentioningCommentDto>>
 {
     /// <summary>Cuántos se devuelven como mucho: es una lista para ojear, no un archivo.</summary>
@@ -34,7 +35,17 @@ public sealed class GetMentioningCommentsHandler(ICommentRepository repository)
     {
         var comments = await repository.GetMentioningAsync(request.TenantId, request.Type, request.EntityId, Max, ct);
 
+        // Sólo los de elementos que ve: el extracto es parte del hilo. Uno a uno, pero por elemento y
+        // no por comentario, y son cincuenta como mucho.
+        var visible = new HashSet<(string, Guid)>();
+        foreach (var (entityType, entityId) in comments.Select(c => (c.EntityType, c.EntityId)).Distinct())
+        {
+            if (await visibleEntities.CanSeeAsync(entityType, entityId, ct))
+                visible.Add((entityType, entityId));
+        }
+
         IReadOnlyList<MentioningCommentDto> result = comments
+            .Where(c => visible.Contains((c.EntityType, c.EntityId)))
             .Select(c =>
             {
                 var plain = CommentMentionReader.ToPlainText(c.Text);

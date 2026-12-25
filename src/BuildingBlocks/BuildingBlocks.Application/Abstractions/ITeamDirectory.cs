@@ -18,4 +18,10 @@ public interface ITeamDirectory
     /// filtrar por ella da cero resultados, que es lo que debe ver quien no tiene equipo.
     /// </summary>
     Task<IReadOnlyList<Guid>> GetTeamMateIdsAsync(Guid tenantId, Guid userId, CancellationToken ct = default);
+
+    /// <summary>
+    /// Los equipos a los que pertenece la persona. Síncrono porque se pregunta desde el filtro
+    /// global de los módulos (ver <see cref="Visibility.IVisibilityScope"/>).
+    /// </summary>
+    Guid[] GetTeamIds(Guid tenantId, Guid userId);
 }

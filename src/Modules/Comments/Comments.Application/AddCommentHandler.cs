@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Visibility;
 using BuildingBlocks.Domain;
 using Comments.Domain.Entities;
 
@@ -7,10 +8,13 @@ namespace Comments.Application;
 public sealed class AddCommentHandler(
     TimeProvider timeProvider,
     ICommentRepository repository,
+    IVisibleEntities visibleEntities,
     ICommentsUnitOfWork unitOfWork) : ICommandHandler<AddCommentCommand, CommentDto>
 {
     public async Task<Result<CommentDto>> Handle(AddCommentCommand request, CancellationToken ct)
     {
+        await visibleEntities.EnsureCanSeeAsync(request.EntityType, request.EntityId, ct);
+
         // Las dos reglas del anidamiento hablan de otra fila, así que no las puede comprobar el
         // agregado: que a lo que se responde exista y no sea ya una respuesta, y que esté en el
         // mismo hilo. Sin la segunda, una respuesta podría colgarse de otra entidad y aparecer

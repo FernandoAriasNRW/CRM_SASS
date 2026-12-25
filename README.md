@@ -249,5 +249,8 @@ La referencia completa está en Scalar, en el entorno de desarrollo.
 - Access token de 15 minutos, refresh token de 7 días. Se distinguen por el claim
   `token_type` y el middleware rechaza un refresh token usado como credencial de acceso.
 - Rate limiting global, y políticas estrictas en login y en el alta pública de tickets.
-- RBAC (`Admin` / `Member`) y ABAC para el cambio de estado de tareas.
+- Límite de intentos fallidos de acceso, por cuenta y por dirección.
+- RBAC (`Admin` / `Member` / `Guest`) y ABAC para el cambio de estado de tareas.
+- Lectura cerrada por defecto dentro de la organización: cada persona ve lo suyo, lo asignado y lo
+  compartido, y quien administra lo ve todo. La regla vive en el filtro global de cada módulo.
 - Errores en formato RFC 7807; en producción nunca se expone el detalle interno.

@@ -42,12 +42,12 @@ test('login can be completed with the keyboard only', async ({ page }) => {
     route.fulfill({ status: 401, contentType: 'application/json', body: '{}' }));
 
   await page.goto('/login');
-  await expect(page.getByPlaceholder('admin@acme.com')).toBeVisible();
+  await expect(page.getByLabel('Correo')).toBeVisible();
 
   // El primer Tab se dirige al body: tras goto, en headless el documento no tiene el
   // foco y la pulsación se perdería sin llegar a la página.
   await page.locator('body').press('Tab');
-  await expect(page.getByPlaceholder('admin@acme.com')).toBeFocused();
+  await expect(page.getByLabel('Correo')).toBeFocused();
   await page.keyboard.type('admin@acme.com');
 
   await page.keyboard.press('Tab');
@@ -64,7 +64,7 @@ test('focus is visible when navigating with the keyboard', async ({ page }) => {
   // Esperar a que el formulario exista antes de tabular. Sin esto la pulsación puede
   // llegar cuando Angular aún no ha montado la vista: no hay nada enfocable, el foco se
   // queda en el body y la prueba falla de forma intermitente según la carga de la máquina.
-  await expect(page.getByPlaceholder('admin@acme.com')).toBeVisible();
+  await expect(page.getByLabel('Correo')).toBeVisible();
   await page.locator('body').press('Tab');
 
   // Varias pantallas usan `focus:outline-none` confiando en un anillo propio. Si alguien

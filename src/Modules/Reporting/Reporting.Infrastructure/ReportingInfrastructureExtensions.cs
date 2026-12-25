@@ -17,7 +17,8 @@ public static class ReportingInfrastructureExtensions
     public static IServiceCollection AddReportingInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContext<ReportingDbContext>(options =>
-            options.UseMySql(configuration.GetConnectionString("DefaultConnection"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.32-mysql")));
+            options.UseMySql(configuration.GetConnectionString("DefaultConnection"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.32-mysql"),
+            mysql => mysql.TranslateParameterizedCollectionsToConstants()));
 
         services.AddScoped<IOutboxService, OutboxService>();
         services.AddScoped<IReportingUnitOfWork, ReportingModuleUnitOfWork>();

@@ -24,6 +24,11 @@ public sealed class EfTaskDependencyRepository(WorkItemsDbContext context) : ITa
     // Las aristas cuyas dos puntas están en el proyecto. Se filtra por las tareas del proyecto
     // en lugar de guardar el proyecto en la arista: duplicarlo obligaría a mantenerlo al día
     // cuando una tarea se mueve de proyecto.
+    //
+    // Sin la visibilidad de quien pide: un ciclo que pasa por una tarea que no ve sigue siendo un
+    // ciclo.
+    using var _ = context.AsSystem();
+
     var projectTasks = context.Tasks
         .Where(t => t.TenantId == tenantId && t.ProjectId == projectId)
         .Select(t => t.Id);

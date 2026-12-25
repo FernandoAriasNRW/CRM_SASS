@@ -26,7 +26,8 @@ public static class CalendarInfrastructureExtensions
   {
     // 1. DbContext
     services.AddDbContext<CalendarDbContext>(options =>
-        options.UseMySql(configuration.GetConnectionString("DefaultConnection"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.32-mysql")));
+        options.UseMySql(configuration.GetConnectionString("DefaultConnection"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.32-mysql"),
+            mysql => mysql.TranslateParameterizedCollectionsToConstants()));
 
     // 2. Primero OutboxService
     services.AddScoped<IOutboxService, OutboxService>();

@@ -110,8 +110,9 @@ public sealed class WorkNotificationsFlowTests(CrmApiFactory factory)
     {
         var admin = await AdminAsync();
         var (ana, anaId, _) = await MemberAsync(admin, "Ana");
-        var (luis, _, _) = await MemberAsync(admin, "Luis");
+        var (luis, luisId, _) = await MemberAsync(admin, "Luis");
         var task = await CreateTaskAsync(admin, anaId, "Tarea comentada");
+        (await admin.PutAsJsonAsync($"/api/v1/sharing/Task/{task}/{luisId}", new { Level = "View" })).EnsureSuccessStatusCode();
 
         (await luis.PostAsJsonAsync($"/api/v1/comments/Task/{task}", new { text = "Le echo un ojo mañana" })).EnsureSuccessStatusCode();
 

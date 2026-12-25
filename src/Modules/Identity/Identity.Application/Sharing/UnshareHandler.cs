@@ -17,11 +17,15 @@ public sealed class UnshareHandler(
     public async Task<Result<bool>> Handle(UnshareCommand request, CancellationToken ct)
     {
         var permissionType = PermissionTypes.FromEntityType(request.EntityType);
-        await SharingRules.EnsureAsync(
-            permissions, user, permissionType, request.EntityId, SharingRules.RequiredToUnshare, ct);
 
         var existing = await repository.FindAsync(
             request.TenantId, request.WithUserId, permissionType, request.EntityId, ct);
+
+        // Sin fila se comprueba igual: la respuesta no puede decir a cualquiera con quién está
+        // compartido algo.
+        await SharingRules.EnsureAsync(
+            permissions, user, permissionType, request.EntityId,
+            SharingRules.RequiredToUnshare(existing?.PermissionLevel ?? "View"), ct);
 
         // Dejar de compartir algo que ya no está compartido no es un error: es el estado que se
         // pedía. Devolver un fallo obligaría a la pantalla a distinguir dos casos idénticos.
