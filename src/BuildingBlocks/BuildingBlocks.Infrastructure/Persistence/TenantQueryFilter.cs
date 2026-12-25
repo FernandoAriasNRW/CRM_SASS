@@ -1,14 +1,15 @@
 using System.Linq.Expressions;
 using BuildingBlocks.Domain.Primitives;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Query;
 
 namespace BuildingBlocks.Infrastructure.Persistence;
 
 /// <summary>
-/// Aplica los filtros globales —aislamiento por tenant, papelera y archivado— a todas las
+/// Aplica los filtros globales —aislamiento por tenant, papelera, archivado y quién ve qué— a todas las
 /// entidades del modelo.
 ///
-/// Los tres se componen en una única expresión a propósito: EF Core reemplaza el filtro
+/// Se componen en una única expresión a propósito: EF Core reemplaza el filtro
 /// anterior en cada llamada a <c>HasQueryFilter</c>, de modo que declararlos por
 /// separado dejaría activo sólo el último y desactivaría el aislamiento en silencio.
 /// </summary>
@@ -28,11 +29,16 @@ public static class TenantQueryFilter
     /// contexto en cada consulta, así que el modelo cacheado sirve para las dos vistas.
     /// </param>
     /// <param name="includeArchivedAccessor">Deja pasar lo archivado.</param>
+    /// <param name="visibilityRules">
+    /// Por entidad, quién ve cada fila. Se compone con lo demás por el mismo motivo: puesta aparte,
+    /// quitaría el aislamiento por tenant.
+    /// </param>
     public static void ApplyGlobalFilters(
         ModelBuilder modelBuilder,
         Expression<Func<Guid>> tenantIdAccessor,
         Expression<Func<bool>> includeDeletedAccessor,
-        Expression<Func<bool>> includeArchivedAccessor)
+        Expression<Func<bool>> includeArchivedAccessor,
+        IReadOnlyDictionary<Type, LambdaExpression>? visibilityRules = null)
     {
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
@@ -80,6 +86,12 @@ public static class TenantQueryFilter
                         Expression.Constant(null, typeof(DateTime?))),
                     includeArchivedAccessor.Body);
 
+                body = body is null ? visible : Expression.AndAlso(body, visible);
+            }
+
+            if (visibilityRules?.GetValueOrDefault(clrType) is { } rule)
+            {
+                var visible = ReplacingExpressionVisitor.Replace(rule.Parameters[0], parameter, rule.Body);
                 body = body is null ? visible : Expression.AndAlso(body, visible);
             }
 

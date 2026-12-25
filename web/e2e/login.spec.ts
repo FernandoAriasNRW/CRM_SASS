@@ -32,7 +32,7 @@ test('invalid credentials report the error and do not navigate', async ({ page }
     route.fulfill({ status: 401, contentType: 'application/json', body: '{}' }));
 
   await page.goto('/login');
-  await page.getByPlaceholder('admin@acme.com').fill('quien@sea.com');
+  await page.getByLabel('Correo').fill('quien@sea.com');
   await page.getByPlaceholder('••••••••').fill('incorrecta');
   await page.getByRole('button', { name: /ingresar/i }).click();
 

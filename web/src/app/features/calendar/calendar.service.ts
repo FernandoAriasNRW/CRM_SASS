@@ -6,6 +6,8 @@ import { ApiService } from '../../core/api.service';
 /** Un evento del calendario, tal y como lo devuelve la API. */
 export interface CalendarEvent {
   id: string;
+  /** Quien lo organiza: con los administradores, los únicos que pueden cambiarlo. */
+  organizerId: string;
   title: string;
   description: string | null;
   type: string;

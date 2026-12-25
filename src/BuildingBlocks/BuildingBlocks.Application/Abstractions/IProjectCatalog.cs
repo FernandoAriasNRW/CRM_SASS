@@ -16,4 +16,11 @@ public interface IProjectCatalog
     /// proyecto archivado está cerrado, y colgarle trabajo nuevo lo escondería con él.
     /// </summary>
     Task<bool> ExistsAsync(Guid tenantId, Guid projectId, CancellationToken ct = default);
+
+    /// <summary>
+    /// Los proyectos que ve quien hace la petición, también los archivados y los de la papelera: sus
+    /// tareas no dejan de ser suyas por eso. Síncrono porque se pregunta desde el filtro global de
+    /// otros módulos (ver <see cref="Visibility.IVisibilityScope"/>).
+    /// </summary>
+    Guid[] GetVisibleIds(Guid tenantId);
 }

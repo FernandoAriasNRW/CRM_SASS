@@ -1,5 +1,6 @@
 using FluentValidation;
 using Identity.Application.Commands;
+using Identity.Domain.ValueObjects;
 
 namespace Identity.Application.Validators;
 
@@ -15,8 +16,8 @@ public sealed class UpdateUserCommandValidator : AbstractValidator<UpdateUserCom
             .When(x => !string.IsNullOrEmpty(x.Email));
 
         RuleFor(x => x.Role)
-            .Must(r => r == "Admin" || r == "Member" || string.IsNullOrEmpty(r))
-            .WithMessage("Rol debe ser Admin o Member")
+            .Must(r => UserRole.FromName<UserRole>(r!) is not null)
+            .WithMessage("Rol debe ser Admin, Member o Guest")
             .When(x => !string.IsNullOrEmpty(x.Role));
     }
 }

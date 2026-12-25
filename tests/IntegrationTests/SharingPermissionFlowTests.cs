@@ -93,9 +93,14 @@ public sealed class SharingPermissionFlowTests(CrmApiFactory factory)
     public async Task Whoever_can_edit_shares_up_to_edit_with_someone_of_the_organization()
     {
         var admin = await LoginAsync("admin@acme.com", "admin123");
-        var (member, _) = await MemberAsync(admin, "Editora");
+        var (member, memberId) = await MemberAsync(admin, "Editora");
         var (_, colleagueId) = await MemberAsync(admin, "Colega");
         var taskId = await ATaskAsync(admin);
+
+        (await member.PutAsJsonAsync($"/api/v1/sharing/Task/{taskId}/{colleagueId}", new { Level = "Edit" }))
+            .StatusCode.Should().Be(HttpStatusCode.Forbidden, "todavía no ve la tarea");
+        (await admin.PutAsJsonAsync($"/api/v1/sharing/Task/{taskId}/{memberId}", new { Level = "Edit" }))
+            .StatusCode.Should().Be(HttpStatusCode.NoContent);
 
         (await member.PutAsJsonAsync($"/api/v1/sharing/Task/{taskId}/{colleagueId}", new { Level = "Edit" }))
             .StatusCode.Should().Be(HttpStatusCode.NoContent);
@@ -108,8 +113,6 @@ public sealed class SharingPermissionFlowTests(CrmApiFactory factory)
             .StatusCode.Should().Be(HttpStatusCode.BadRequest, "con alguien que no está en la organización no");
 
         (await member.DeleteAsync($"/api/v1/sharing/Task/{taskId}/{colleagueId}"))
-            .StatusCode.Should().Be(HttpStatusCode.Forbidden, "dejar de compartir exige Full");
-        (await admin.DeleteAsync($"/api/v1/sharing/Task/{taskId}/{colleagueId}"))
-            .StatusCode.Should().Be(HttpStatusCode.NoContent);
+            .StatusCode.Should().Be(HttpStatusCode.NoContent, "quien puede compartir para editar puede retirarlo");
     }
 }

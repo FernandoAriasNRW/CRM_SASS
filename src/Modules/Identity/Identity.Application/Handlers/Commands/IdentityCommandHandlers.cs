@@ -15,8 +15,18 @@ namespace Identity.Application.Handlers.Commands;
 /// </summary>
 public sealed class LoginCommandHandler(
     IUserRepository userRepository,
-    IJwtService jwtService) : ICommandHandler<LoginCommand, LoginResult>
+    IJwtService jwtService,
+    ILoginAttemptLimiter attempts) : ICommandHandler<LoginCommand, LoginResult>
 {
+  public const string TooManyAttempts = "Demasiados intentos de inicio de sesión. Espera unos minutos y vuelve a probar.";
+
+  /// <summary>
+  /// Contra qué se comprueba la contraseña cuando la cuenta no existe. Sin esto esa respuesta
+  /// llegaba en 2 ms y la de una cuenta real en 300, y con un reloj se sabía qué correos existen.
+  /// </summary>
+  private static readonly Lazy<string> UnknownAccountHash =
+      new(() => PasswordHash.Create(DateTime.UnixEpoch, Guid.NewGuid().ToString()).Value);
+
   private readonly IUserRepository _userRepository = userRepository;
   private readonly IJwtService _jwtService = jwtService;
 
@@ -24,11 +34,19 @@ public sealed class LoginCommandHandler(
   {
     var user = await _userRepository.FindByEmailAsync(request.Email, cancellationToken);
 
-    if (user is null || user.PasswordHash is null)
+    // Por persona y no por lo tecleado: la base no distingue acentos, así que «àdmin@» y «admin@»
+    // son la misma cuenta y con el texto cada variante estrenaría sus intentos.
+    var account = user?.Id.ToString() ?? request.Email.Trim().ToLowerInvariant();
+    var address = request.ClientAddress ?? "unknown";
+
+    if (!attempts.TryBegin(account, address))
+      return Result<LoginResult>.Failure(TooManyAttempts);
+
+    var matches = PasswordHash.Verify(request.Password, user?.PasswordHash?.Value ?? UnknownAccountHash.Value);
+    if (user?.PasswordHash is null || !matches)
       return Result<LoginResult>.Failure("Credenciales inválidas");
 
-    if (!PasswordHash.Verify(request.Password, user.PasswordHash.Value))
-      return Result<LoginResult>.Failure("Credenciales inválidas");
+    attempts.Succeeded(account, address);
 
     var (accessToken, accessExpires, refreshToken, refreshExpires) = _jwtService.GenerateTokens(UserDto.FromEntity(user));
 

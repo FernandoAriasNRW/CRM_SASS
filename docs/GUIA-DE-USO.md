@@ -69,6 +69,30 @@ listas y se queda ahí. La papelera es «esto lo he borrado», y lleva implícit
 vacía. Algo que estaba archivado y se borra, al restaurarlo **sigue archivado**, que es donde su
 dueño lo había dejado.
 
+### Quién ve qué
+
+Dentro de la organización **cada persona ve lo suyo y lo que le comparten**. Quien administra lo ve
+todo.
+
+| | Lo ves si |
+|---|---|
+| Proyecto | Es tuyo o te lo comparten |
+| Tarea | La creaste, la llevas, ves su proyecto, llevas la tarea de la que cuelga o te la comparten |
+| Ticket | Lo abriste, lo llevas, es de tu equipo o te lo comparten |
+| Documento | Lo creaste, es de tu equipo, ves su proyecto, te lo comparten o es una plantilla |
+| Evento | Lo organizas, ves su proyecto o es un festivo |
+| Informe | Lo creaste o te llega programado |
+
+Los comentarios, los adjuntos y los campos personalizados siguen a aquello de lo que cuelgan. Los
+paneles, los informes y sus ficheros cuentan sólo lo que ves. Las personas, los equipos, las
+etiquetas, los espacios y los canales de chat los ve toda la organización.
+
+**Para enseñar algo a alguien, ábrelo y pulsa «Compartir».** Compartir un proyecto deja ver también
+sus tareas, sus documentos y sus eventos. Mencionar a una persona en un comentario no le da acceso.
+
+**Un ticket que llega de fuera sin equipo ni agente sólo lo ve quien administra**, hasta que lo
+asigna.
+
 ### La aplicación está en dos idiomas
 
 Español e inglés. El idioma se elige en el navegador y la dirección lo refleja: `/es/…` o
@@ -505,7 +529,7 @@ cruzar la medianoche: de 22:00 a 08:00 funciona como esperas.
 
 Sólo para administradores:
 
-- **Usuarios** — Alta, baja y cambio de papel.
+- **Usuarios** — Alta, baja y cambio de papel: administrador, miembro o invitado.
 - **Campos personalizados** — Ver [apartado 5](#5-campos-personalizados).
 - **Automatizaciones** — Ver [apartado 6](#6-automatizaciones).
 - **Webhooks** — Avisar a otro sistema cuando pasa algo aquí, firmado con HMAC-SHA256.
@@ -548,19 +572,6 @@ vez, y de momento se agrupa por uno.
 
 Sale como un guion. Necesita saber cuándo una tarea entró realmente en «En progreso», y hoy sólo
 se guarda su estado actual, no el historial de cambios.
-
-### Archivar, borrar y compartir todavía no tienen botón
-
-Las vistas de **Archivado**, **Papelera**, **Compartido conmigo** y **Privado** funcionan y
-enseñan lo que les toca, pero **en la pantalla no hay aún un botón para archivar algo, mandarlo
-a la papelera o compartirlo con alguien**. Todo eso existe en la API y está probado; lo que
-falta es el control en la interfaz.
-
-En la práctica: hoy verás esas cuatro vistas casi siempre vacías, no porque estén rotas, sino
-porque todavía no hay forma cómoda de llenarlas.
-
-La única excepción es **borrar**, que sí tiene botón donde ya lo tenía —y que hasta ahora decía
-haber borrado sin borrar nada—. Ahora manda a la papelera de verdad.
 
 ### El historial de automatizaciones no tiene pantalla
 

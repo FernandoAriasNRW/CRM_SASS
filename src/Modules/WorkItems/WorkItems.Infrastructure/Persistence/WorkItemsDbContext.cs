@@ -1,4 +1,6 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Visibility;
+using BuildingBlocks.Domain;
 using BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using WorkItems.Domain.Entities;
@@ -6,12 +8,14 @@ using WorkItems.Domain.ValueObjects;
 
 namespace WorkItems.Infrastructure.Persistence;
 
-public sealed class WorkItemsDbContext(DbContextOptions<WorkItemsDbContext> options, IUserContext? userContext)
-    : TenantDbContext(options, userContext)
+public sealed class WorkItemsDbContext(DbContextOptions<WorkItemsDbContext> options, IUserContext? userContext, IVisibilityScope visibility)
+    : VisibilityDbContext(options, userContext, visibility)
 {
   public DbSet<WorkTask> Tasks => Set<WorkTask>();
   public DbSet<TaskDependency> TaskDependencies => Set<TaskDependency>();
   public DbSet<AttachedDocument> AttachedDocuments => Set<AttachedDocument>();
+
+  private TypeVisibility TaskVisibility => VisibilityOf(EntityTypes.Task);
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
@@ -106,6 +110,10 @@ public sealed class WorkItemsDbContext(DbContextOptions<WorkItemsDbContext> opti
       c.Property(x => x.Position).IsRequired();
     });
 
+    // `ToView` y no `ToTable`: es otra mirada a una tabla que ya existe, y así las migraciones no
+    // intentan crearla.
+    modelBuilder.Entity<ParentTask>().HasNoKey().ToView("Tasks");
+
     // La unicidad la garantiza la base y no sólo el handler: dos peticiones simultáneas
     // pasarían las dos la comprobación previa y dejarían la arista duplicada.
     modelBuilder.Entity<TaskDependency>()
@@ -133,6 +141,24 @@ public sealed class WorkItemsDbContext(DbContextOptions<WorkItemsDbContext> opti
     });
 
     // Aislamiento por tenant y soft delete, compuestos en un solo filtro.
-    ApplyTenantFilters(modelBuilder);
+    //
+    // Una tarea la ve quien la creó, sus responsables, quien ve su proyecto, quien tiene la tarea de
+    // la que cuelga y con quien se comparte. Compartir una tarea comparte sus subtareas.
+    ApplyFilters(modelBuilder,
+        VisibleWhen<WorkTask>(t => SeesEverything
+            || TaskVisibility.Shared.Contains(t.Id)
+            || (!TaskVisibility.IsClosed && !TaskVisibility.Denied.Contains(t.Id)
+                && (t.CreatedById == ViewerId
+                    || t.AssigneeId == ViewerId
+                    || t.Assignees.Any(a => a.UserId == ViewerId)
+                    || VisibleProjectIds.Contains(t.ProjectId)
+                    || (t.ParentTaskId != null
+                        && (TaskVisibility.Shared.Contains(t.ParentTaskId.Value)
+                            || Set<ParentTask>().Any(p => p.Id == t.ParentTaskId
+                                && (p.CreatedById == ViewerId || p.AssigneeId == ViewerId))))))),
+
+        // Las dependencias no llevan regla porque impedir ciclos exige verlas todas; sus consultas
+        // sólo enseñan las que unen tareas visibles.
+        VisibleWhen<AttachedDocument>(a => SeesEverything || Set<WorkTask>().Any(t => t.Id == a.TaskId)));
   }
 }

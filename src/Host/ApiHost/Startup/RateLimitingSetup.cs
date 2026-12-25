@@ -6,9 +6,12 @@ using Ticketing.Presentation.Endpoints;
 namespace ApiHost.Startup;
 
 /// <summary>
-/// Rate limiting. La política global protege toda la API; las políticas nombradas blindan los
-/// puntos abusables sin autenticación previa: la entrada de tickets y el login (fuerza bruta de
-/// credenciales).
+/// Rate limiting. La política global protege toda la API y la nombrada, la entrada de tickets.
+///
+/// El inicio de sesión no está aquí: su límite cuenta fallos por persona, y eso sólo se sabe después
+/// de comprobar la contraseña. Lo lleva <c>LoginAttemptLimiter</c>. Había aquí una política «auth»
+/// que ningún endpoint usaba, y aplicada tal cual era peor: una ventana única para todos, con la que
+/// diez fallos de cualquiera dejaban fuera a la empresa entera.
 /// </summary>
 public static class RateLimitingSetup
 {
@@ -52,13 +55,6 @@ public static class RateLimitingSetup
                     Window = TimeSpan.FromMinutes(1),
                     QueueLimit = 0
                 });
-            });
-
-            options.AddFixedWindowLimiter("auth", limiterOptions =>
-            {
-                limiterOptions.PermitLimit = 10;
-                limiterOptions.Window = TimeSpan.FromMinutes(5);
-                limiterOptions.QueueLimit = 0;
             });
         });
 

@@ -14,4 +14,12 @@ internal sealed class ProjectCatalog(ProjectsDbContext context) : IProjectCatalo
 {
     public Task<bool> ExistsAsync(Guid tenantId, Guid projectId, CancellationToken ct = default)
         => context.Projects.AsNoTracking().AnyAsync(p => p.TenantId == tenantId && p.Id == projectId, ct);
+
+    public Guid[] GetVisibleIds(Guid tenantId)
+    {
+        using var _ = context.AsTenant(tenantId);
+        using var __ = context.IncludeHidden(deleted: true, archived: true);
+
+        return context.Projects.AsNoTracking().Select(p => p.Id).ToArray();
+    }
 }

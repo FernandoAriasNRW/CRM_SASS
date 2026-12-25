@@ -42,12 +42,6 @@ public sealed class RolePermissionsFlowTests(CrmApiFactory factory)
             Permissions = new[] { new { EntityType = entityType, EntityId = Guid.Empty, PermissionLevel = level } }
         });
 
-    private static async Task<Guid> ATaskAsync(HttpClient client)
-    {
-        var page = await client.GetFromJsonAsync<JsonElement>("/api/v1/tasks?pageSize=1");
-        return page.GetProperty("items").EnumerateArray().First().GetProperty("id").GetGuid();
-    }
-
     [Fact]
     public async Task Lowering_members_to_view_only_stops_them_editing_tasks()
     {
@@ -59,7 +53,17 @@ public sealed class RolePermissionsFlowTests(CrmApiFactory factory)
             .StatusCode.Should().Be(HttpStatusCode.Created);
 
         var member = await ClientAsync(email, Password);
-        var task = await ATaskAsync(admin);
+        // Suya: la de otro ni la vería.
+        var created = await member.PostAsJsonAsync("/api/v1/tasks", new
+        {
+            projectId = await TestProjects.CreateAsync(member),
+            title = "Tarea de la prueba de permisos",
+            description = "",
+            estimatedHours = 1m,
+            dueDate = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7)),
+        });
+        created.StatusCode.Should().Be(HttpStatusCode.Created, await created.Content.ReadAsStringAsync());
+        var task = (await created.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetGuid();
 
         try
         {
@@ -134,10 +138,7 @@ public sealed class RolePermissionsFlowTests(CrmApiFactory factory)
 
         Guid? project = null;
         if (type == "Project")
-        {
-            var page = await admin.GetFromJsonAsync<JsonElement>("/api/v1/projects?pageSize=1");
-            project = page.GetProperty("items").EnumerateArray().First().GetProperty("id").GetGuid();
-        }
+            project = await TestProjects.CreateAsync(member);
 
         Task<HttpResponseMessage> Write() => type switch
         {

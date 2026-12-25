@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Visibility;
 using BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Reporting.Domain.Entities;
@@ -9,8 +10,8 @@ namespace Reporting.Infrastructure.Persistence;
 /// DbContext del modulo Reporting. Hereda de TenantDbContext: el aislamiento por
 /// tenant y el soft delete se aplican solos a toda entidad marcada.
 /// </summary>
-public sealed class ReportingDbContext(DbContextOptions<ReportingDbContext> options, IUserContext? userContext)
-    : TenantDbContext(options, userContext)
+public sealed class ReportingDbContext(DbContextOptions<ReportingDbContext> options, IUserContext? userContext, IVisibilityScope visibility)
+    : VisibilityDbContext(options, userContext, visibility)
 {
   public DbSet<Report> Reports => Set<Report>();
   public DbSet<Dashboard> Dashboards => Set<Dashboard>();
@@ -33,6 +34,8 @@ public sealed class ReportingDbContext(DbContextOptions<ReportingDbContext> opti
   // Si en el futuro hacen falta proyecciones —para que el panel no consulte tres módulos en
   // caliente— hay que construirlas a conciencia: consumidores para todos los eventos que
   // cambian el estado, y un relleno inicial para lo que ya existe.
+
+  private TypeVisibility ReportVisibility => VisibilityOf("Report");
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
   {
@@ -74,7 +77,17 @@ public sealed class ReportingDbContext(DbContextOptions<ReportingDbContext> opti
         .HasDatabaseName("IX_ReportSchedules_TenantId_ReportId");
 
     // Aislamiento por tenant y soft delete, compuestos en un solo filtro.
-    ApplyTenantFilters(modelBuilder);
+    //
+    // Un informe lo ve su autor, quien lo recibe programado y a quien se le da permiso. Una
+    // exportación lleva los datos que ve quien la pidió, así que es sólo suya.
+    ApplyFilters(modelBuilder,
+        VisibleWhen<Report>(r => SeesEverything
+            || ReportVisibility.Shared.Contains(r.Id)
+            || (!ReportVisibility.IsClosed && !ReportVisibility.Denied.Contains(r.Id)
+                && (r.CreatedById == ViewerId
+                    || Set<ReportSchedule>().Any(s => s.ReportId == r.Id && s.RecipientId == ViewerId)))),
+        VisibleWhen<Export>(e => SeesEverything || e.RequestedById == ViewerId),
+        VisibleWhen<ExportContent>(c => SeesEverything || Set<Export>().Any(e => e.Id == c.ExportId)));
   }
 
 }

@@ -72,7 +72,8 @@ public sealed class EntityAuthorizationFlowTests(CrmApiFactory factory)
         var (member, memberId) = await MemberAsync(admin, "Vetada");
         await RestrictAsync(admin, memberId, "Document", documentId, "None");
 
-        (await AnnotateAsync(member, pageId)).StatusCode.Should().Be(HttpStatusCode.Forbidden);
+        (await AnnotateAsync(member, pageId)).StatusCode.Should().Be(HttpStatusCode.BadRequest,
+            "para quien no ve el documento, la página no existe");
     }
 
     [Fact]

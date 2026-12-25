@@ -12,6 +12,7 @@ namespace Calendar.Application.Commands;
 public sealed record LinkEventCommand(
     Guid TenantId,
     Guid EventId,
+    Guid ActorId,
     Guid? ProjectId,
     Guid? TaskId,
     Guid? TicketId

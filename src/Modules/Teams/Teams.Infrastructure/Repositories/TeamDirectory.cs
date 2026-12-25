@@ -28,4 +28,14 @@ internal sealed class TeamDirectory(TeamsDbContext context) : ITeamDirectory
 
         return teams.SelectMany(t => t.ActiveMemberIds).Distinct().ToList();
     }
+
+    public Guid[] GetTeamIds(Guid tenantId, Guid userId)
+    {
+        using var _ = context.AsTenant(tenantId);
+
+        return context.Teams.AsNoTracking()
+            .Where(t => t.Members.Any(m => m.UserId == userId && !m.IsDeleted))
+            .Select(t => t.Id)
+            .ToArray();
+    }
 }

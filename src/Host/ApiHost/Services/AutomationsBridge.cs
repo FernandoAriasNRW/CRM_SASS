@@ -17,7 +17,10 @@ namespace ApiHost.Services;
 /// exactamente lo que compone una aplicación modular. Meter la referencia dentro del módulo
 /// habría sido el primer paso para que dejaran de ser módulos.
 /// </summary>
-public sealed class TaskActionExecutor(IMediator mediator, AutomationNotifier notifier) : IActionExecutor
+public sealed class TaskActionExecutor(
+    IMediator mediator,
+    AutomationNotifier notifier,
+    BuildingBlocks.Application.Visibility.IVisibilityScope visibility) : IActionExecutor
 {
   public async Task RunAsync(
       Guid tenantId, Guid entityId, string actionType, string value, CancellationToken ct = default)
@@ -46,6 +49,10 @@ public sealed class TaskActionExecutor(IMediator mediator, AutomationNotifier no
             : null,
         DueDate: null,
         EstimatedHours: null);
+
+    // Con la visibilidad del sistema: si una acción asigna la tarea a otra persona, quien disparó la
+    // regla puede dejar de verla, y las acciones siguientes tienen que seguir encontrándola.
+    using var _ = visibility.AsSystem();
 
     var result = await mediator.Send(command, ct);
 

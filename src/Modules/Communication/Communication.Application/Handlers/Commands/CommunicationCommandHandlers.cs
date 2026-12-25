@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Authorization;
 using Communication.Application.Abstractions;
 using BuildingBlocks.Domain;
 using Communication.Application.Abstractions.Repositories;
@@ -173,6 +174,7 @@ public sealed class EditMessageHandler(
 public sealed class DeleteMessageHandler(
     TimeProvider timeProvider,
     IMessageRepository repository,
+    IEntityPermissionService permissions,
     ICommunicationUnitOfWork unitOfWork) : ICommandHandler<DeleteMessageCommand, bool>
 {
   private readonly IMessageRepository _repository = repository;
@@ -187,6 +189,10 @@ public sealed class DeleteMessageHandler(
 
     if (message.IsDeleted)
       return Result<bool>.Failure("El mensaje ya ha sido eliminado");
+
+    // Editar ya comprobaba el autor; borrar no, y cualquiera vaciaba el canal de los demás.
+    await permissions.EnsureOwnerOrManagerAsync(
+        request.TenantId, request.DeletedBy, message.SenderId, "Message", message.Id, cancellationToken);
 
     message.Delete(timeProvider.GetUtcNow().UtcDateTime, request.DeletedBy);
 

@@ -1,5 +1,6 @@
 using FluentValidation;
 using Identity.Application.Commands;
+using Identity.Domain.ValueObjects;
 
 namespace Identity.Application.Validators;
 
@@ -21,7 +22,9 @@ public sealed class CreateUserCommandValidator : AbstractValidator<CreateUserCom
 
         RuleFor(x => x.Role)
             .NotEmpty().WithMessage("Rol es requerido")
-            .Must(r => r == "Admin" || r == "Member")
-            .WithMessage("Rol debe ser Admin o Member");
+            // Contra el catálogo y no contra una lista escrita aquí: a la de antes le faltaba Guest,
+            // que la pantalla ofrece, y no se podía dar de alta ni corregir a ningún invitado.
+            .Must(r => UserRole.FromName<UserRole>(r) is not null)
+            .WithMessage("Rol debe ser Admin, Member o Guest");
     }
 }

@@ -36,11 +36,18 @@ public class IdentityTests
 
     #region Login Tests
 
+    private static ILoginAttemptLimiter AttemptsAllowed()
+    {
+        var attempts = Substitute.For<ILoginAttemptLimiter>();
+        attempts.TryBegin(Arg.Any<string>(), Arg.Any<string>()).Returns(true);
+        return attempts;
+    }
+
     [Fact]
     public async Task Login_WithValidCredentials_ReturnsTokens()
     {
         // Arrange
-        var handler = new LoginCommandHandler(_userRepositoryMock, _jwtServiceMock);
+        var handler = new LoginCommandHandler(_userRepositoryMock, _jwtServiceMock, AttemptsAllowed());
         var command = new LoginCommand("test@test.com", "password123");
 
         var passwordHash = PasswordHash.Create(DateTime.UtcNow, "password123");
@@ -64,7 +71,7 @@ public class IdentityTests
     public async Task Login_WithInvalidPassword_ReturnsFailure()
     {
         // Arrange
-        var handler = new LoginCommandHandler(_userRepositoryMock, _jwtServiceMock);
+        var handler = new LoginCommandHandler(_userRepositoryMock, _jwtServiceMock, AttemptsAllowed());
         var command = new LoginCommand("test@test.com", "wrongpassword");
 
         var passwordHash = PasswordHash.Create(DateTime.UtcNow, "password123");

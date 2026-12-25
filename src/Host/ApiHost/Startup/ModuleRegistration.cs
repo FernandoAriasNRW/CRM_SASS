@@ -129,6 +129,10 @@ public static class ModuleRegistration
         // proyectos. Vive en el host por lo mismo que las dos de arriba: cruza módulos.
         services.AddScoped<Calendar.DailyAgenda>();
 
+        // Si quien pide ve un elemento de otro módulo: lo preguntan los comentarios, los campos
+        // personalizados y los permisos.
+        services.AddScoped<BuildingBlocks.Application.Visibility.IVisibleEntities, Visibility.VisibleEntities>();
+
         // El motor de los informes a medida: traduce la definición neutra que construyó el usuario a
         // filas. Mismo sitio y mismo motivo que lo de arriba.
         services.AddScoped<Reporting.ReportEngine>();

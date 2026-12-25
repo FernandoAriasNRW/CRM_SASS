@@ -30,5 +30,11 @@ public sealed class EfTaskRepository(WorkItemsDbContext context) : ITaskReposito
   }
 
   public async Task<int> CountSubtasksAsync(Guid tenantId, Guid parentTaskId, CancellationToken ct = default)
-      => await context.Tasks.CountAsync(t => t.TenantId == tenantId && t.ParentTaskId == parentTaskId, ct);
+  {
+    // Es para una regla —una tarea con subtareas no puede ser subtarea—, así que cuentan todas,
+    // también las que no ve quien pide.
+    using var _ = context.AsSystem();
+
+    return await context.Tasks.CountAsync(t => t.TenantId == tenantId && t.ParentTaskId == parentTaskId, ct);
+  }
 }

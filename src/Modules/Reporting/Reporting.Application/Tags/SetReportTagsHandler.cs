@@ -1,12 +1,16 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Authorization;
 using BuildingBlocks.Domain;
 using Reporting.Application.Abstractions;
 using Reporting.Application.Abstractions.Repositories;
+using Reporting.Application.Authorization;
 
 namespace Reporting.Application.Tags;
 
 public sealed class SetReportTagsHandler(
     IReportRepository reports,
+    IUserContext user,
+    IEntityPermissionService permissions,
     IReportingUnitOfWork unitOfWork,
     ITagCatalog tagCatalog) : ICommandHandler<SetReportTagsCommand, bool>
 {
@@ -17,6 +21,8 @@ public sealed class SetReportTagsHandler(
         var report = await reports.GetByIdAsync(request.TenantId, request.ReportId, ct);
         if (report is null)
             return Result<bool>.Failure(ReportNotFound);
+
+        await permissions.EnsureCanManageAsync(report, user, ct);
 
         var tagIds = TagIdList.Normalize(request.TagIds);
         var error = await TagIdList.ValidateAsync(tagCatalog, request.TenantId, tagIds, ct);

@@ -237,7 +237,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">54,55</context>
+          <context context-type="linenumber">61,62</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/tasks/tasks.component.ts</context>
@@ -600,7 +600,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">441,442</context>
+          <context context-type="linenumber">442,443</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projects/project-detail-modal.component.html</context>
@@ -932,7 +932,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">439,440</context>
+          <context context-type="linenumber">440,441</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
@@ -1114,7 +1114,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">162,163</context>
+          <context context-type="linenumber">169,170</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/modals/import-document-modal.component.ts</context>
@@ -1161,7 +1161,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">170,171</context>
+          <context context-type="linenumber">178,179</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/profile/profile.component.html</context>
@@ -1204,7 +1204,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.html</context>
-          <context context-type="linenumber">157,158</context>
+          <context context-type="linenumber">159,160</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/document-tasks.component.ts</context>
@@ -1509,7 +1509,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">88,89</context>
+          <context context-type="linenumber">95,96</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/reports/reports.component.ts</context>
@@ -1925,8 +1925,8 @@ Pendiente</source>
           <context context-type="linenumber">186</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">112,113</context>
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">69,70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="59263784021573736" datatype="html">
@@ -1936,8 +1936,8 @@ Pendiente</source>
           <context context-type="linenumber">92,94</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">111,112</context>
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">68,69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8640238881320541056" datatype="html">
@@ -2057,7 +2057,7 @@ Pendiente</source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">106,107</context>
+          <context context-type="linenumber">113,114</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/modals/save-template-modal.component.ts</context>
@@ -2349,7 +2349,7 @@ Pendiente</source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">68,69</context>
+          <context context-type="linenumber">63,64</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/submenu-customizer.component.html</context>
@@ -2632,7 +2632,7 @@ Pendiente</source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">71,72</context>
+          <context context-type="linenumber">66,67</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/navigation-panel/menu-vocabulary.ts</context>
@@ -2651,7 +2651,7 @@ Pendiente</source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">252</context>
+          <context context-type="linenumber">265</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7903107589011690575" datatype="html">
@@ -2679,102 +2679,109 @@ Pendiente</source>
         <source>Recuperar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.html</context>
-          <context context-type="linenumber">71,72</context>
+          <context context-type="linenumber">72,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4220556629908322784" datatype="html">
         <source> Este mes no tiene eventos. Pulsa un día para crear uno. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.html</context>
-          <context context-type="linenumber">160,161</context>
+          <context context-type="linenumber">162,163</context>
         </context-group>
       </trans-unit>
       <trans-unit id="809093542329110362" datatype="html">
         <source>Lun</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">82</context>
+          <context context-type="linenumber">84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6438827956918137617" datatype="html">
         <source>Mar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">82</context>
+          <context context-type="linenumber">84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="132239003422683085" datatype="html">
         <source>Mié</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">82</context>
+          <context context-type="linenumber">84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8332932196794374287" datatype="html">
         <source>Jue</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="668959659844542446" datatype="html">
         <source>Vie</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8373295009149202297" datatype="html">
         <source>Sáb</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="725711008713274821" datatype="html">
         <source>Dom</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6186186029654671847" datatype="html">
+        <source>Ver el evento</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
+          <context context-type="linenumber">134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="902070586281448184" datatype="html">
         <source>Modificar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">128</context>
+          <context context-type="linenumber">139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="209968357504838440" datatype="html">
         <source>Enlazar con tarea, ticket o proyecto</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">129</context>
+          <context context-type="linenumber">140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4681309556697640440" datatype="html">
         <source>Deshacer la anulación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">131</context>
+          <context context-type="linenumber">142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7720570289901546447" datatype="html">
         <source>Cancelar el evento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">143</context>
         </context-group>
       </trans-unit>
       <trans-unit id="184055288226531069" datatype="html">
         <source>Enviar a la papelera</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">133</context>
+          <context context-type="linenumber">144</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">540,541</context>
+          <context context-type="linenumber">541,542</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/page-tree.component.ts</context>
@@ -2785,95 +2792,102 @@ Pendiente</source>
         <source>Crear nuevo evento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">139</context>
+          <context context-type="linenumber">150</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8953668578789861065" datatype="html">
         <source>Ver eventos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">140</context>
+          <context context-type="linenumber">151</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8464636900866407831" datatype="html">
         <source>Ver agenda del día</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">141</context>
+          <context context-type="linenumber">152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="718872497758685452" datatype="html">
         <source>Tareas para entregar hoy</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">142</context>
+          <context context-type="linenumber">153</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5262163685480483617" datatype="html">
         <source>Tickets del día</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">143</context>
+          <context context-type="linenumber">154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2968078721888778354" datatype="html">
         <source>Proyectos a finalizar hoy</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">144</context>
+          <context context-type="linenumber">155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6741067624647576049" datatype="html">
         <source>Ajustes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">145</context>
+          <context context-type="linenumber">156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7853752115201481027" datatype="html">
         <source>Enviar a la papelera los eventos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">146</context>
+          <context context-type="linenumber">157</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1800598825835636784" datatype="html">
         <source>Evento anulado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">370</context>
+          <context context-type="linenumber">381</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5254060703446476395" datatype="html">
         <source>Evento reactivado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">376</context>
+          <context context-type="linenumber">387</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2380814172631866466" datatype="html">
         <source>En la papelera</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">384</context>
+          <context context-type="linenumber">395</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">410</context>
+          <context context-type="linenumber">422</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6183108371086298930" datatype="html">
         <source>Nada que enviar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">398</context>
+          <context context-type="linenumber">410</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8584626505856151020" datatype="html">
+        <source>Este día no tiene eventos que puedas borrar.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
+          <context context-type="linenumber">410</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1169453340205974113" datatype="html">
         <source>Evento recuperado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
-          <context context-type="linenumber">427</context>
+          <context context-type="linenumber">439</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5041800446022304878" datatype="html">
@@ -2891,11 +2905,11 @@ Pendiente</source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">664</context>
+          <context context-type="linenumber">665</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">665</context>
+          <context context-type="linenumber">666</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/extensions/editor-commands.ts</context>
@@ -2938,68 +2952,75 @@ Pendiente</source>
           <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5239708694946884860" datatype="html">
+        <source> Sólo quien organiza el evento o un administrador puede modificarlo. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
+          <context context-type="linenumber">54,55</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1701224484578422690" datatype="html">
         <source>El título necesita al menos 3 caracteres.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">64,65</context>
+          <context context-type="linenumber">71,72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="323759764195407110" datatype="html">
         <source>Empieza</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">70,71</context>
+          <context context-type="linenumber">77,78</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2494569077305823573" datatype="html">
         <source>Termina</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">76,77</context>
+          <context context-type="linenumber">83,84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4929128828185379320" datatype="html">
         <source>Tiene que terminar después de empezar.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">81,82</context>
+          <context context-type="linenumber">88,89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4541209356441692141" datatype="html">
         <source>Dónde</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">98,99</context>
+          <context context-type="linenumber">105,106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7578100985936373503" datatype="html">
         <source>Enlazar con</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">115,116</context>
+          <context context-type="linenumber">122,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6463899696901206081" datatype="html">
         <source> Escribe para buscar una tarea, un ticket o un proyecto. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">119</context>
+          <context context-type="linenumber">126</context>
         </context-group>
       </trans-unit>
       <trans-unit id="476379910919387856" datatype="html">
         <source>Quitar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">128,129</context>
+          <context context-type="linenumber">135,136</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/tickets/ticket-detail-panel.component.html</context>
           <context context-type="linenumber">160,161</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">95,96</context>
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">52,53</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/submenu-customizer.component.html</context>
@@ -3010,36 +3031,47 @@ Pendiente</source>
         <source>Buscar…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">137</context>
+          <context context-type="linenumber">144</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">429,430</context>
+          <context context-type="linenumber">430,431</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/data-table/data-table.component.ts</context>
           <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2196761948183611795" datatype="html">
+        <source>Evento</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
+          <context context-type="linenumber">264</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/webhooks/webhooks.component.html</context>
+          <context context-type="linenumber">217,218</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6524126258216133372" datatype="html">
         <source>Modificar evento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">252</context>
+          <context context-type="linenumber">265</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7678138894707121061" datatype="html">
         <source>Evento modificado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">324</context>
+          <context context-type="linenumber">337</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9105545273739284325" datatype="html">
         <source>Evento creado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
-          <context context-type="linenumber">324</context>
+          <context context-type="linenumber">337</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3228025428429513828" datatype="html">
@@ -3471,57 +3503,57 @@ Pendiente</source>
         <source>Guardar como plantilla</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">94,95</context>
+          <context context-type="linenumber">95,96</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">513,514</context>
+          <context context-type="linenumber">514,515</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7066821535554359061" datatype="html">
         <source> Exportar HTML </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">100,101</context>
+          <context context-type="linenumber">101,102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8124095536805773781" datatype="html">
         <source> Exportar PDF </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">105,106</context>
+          <context context-type="linenumber">106,107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7880558917557187184" datatype="html">
         <source>Otra persona ha cambiado la página «<x id="INTERPOLATION" equiv-text="{{ mine.title }}"/>» mientras escribías. Lo tuyo todavía no está guardado.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">118,119</context>
+          <context context-type="linenumber">119,120</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8607627208153351760" datatype="html">
         <source>Guardar lo mío en una página nueva</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">121,122</context>
+          <context context-type="linenumber">122,123</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8455560412177481386" datatype="html">
         <source>Sustituir por lo mío</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">124,125</context>
+          <context context-type="linenumber">125,126</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5055898310912492901" datatype="html">
         <source>Título del documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">156,157</context>
+          <context context-type="linenumber">157,158</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">158,159</context>
+          <context context-type="linenumber">159,160</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/modals/import-document-modal.component.ts</context>
@@ -3532,14 +3564,14 @@ Pendiente</source>
         <source> Índice </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">186</context>
+          <context context-type="linenumber">187</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3855353884246003882" datatype="html">
         <source>Comentarios</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">199,200</context>
+          <context context-type="linenumber">200,201</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/projects/project-detail-modal.component.html</context>
@@ -3554,14 +3586,14 @@ Pendiente</source>
         <source> Tareas </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">218</context>
+          <context context-type="linenumber">219</context>
         </context-group>
       </trans-unit>
       <trans-unit id="357912206619907479" datatype="html">
         <source>Todos los documentos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">251,252</context>
+          <context context-type="linenumber">252,253</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/navigation-panel/menu-vocabulary.ts</context>
@@ -3572,7 +3604,7 @@ Pendiente</source>
         <source>Mis documentos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">252,253</context>
+          <context context-type="linenumber">253,254</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/navigation-panel/menu-vocabulary.ts</context>
@@ -3583,7 +3615,7 @@ Pendiente</source>
         <source>Compartidos conmigo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">253,254</context>
+          <context context-type="linenumber">254,255</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/navigation-panel/menu-vocabulary.ts</context>
@@ -3594,7 +3626,7 @@ Pendiente</source>
         <source>Privados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">254,255</context>
+          <context context-type="linenumber">255,256</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/navigation-panel/menu-vocabulary.ts</context>
@@ -3605,7 +3637,7 @@ Pendiente</source>
         <source>Actas de reunión</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">255,256</context>
+          <context context-type="linenumber">256,257</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/navigation-panel/menu-vocabulary.ts</context>
@@ -3616,7 +3648,7 @@ Pendiente</source>
         <source>Mis plantillas</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">256,257</context>
+          <context context-type="linenumber">257,258</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/templates-drawer.component.ts</context>
@@ -3631,7 +3663,7 @@ Pendiente</source>
         <source>Archivados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">257,258</context>
+          <context context-type="linenumber">258,259</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/navigation-panel/menu-vocabulary.ts</context>
@@ -3642,11 +3674,11 @@ Pendiente</source>
         <source>Importar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">269,270</context>
+          <context context-type="linenumber">270,271</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">312,313</context>
+          <context context-type="linenumber">313,314</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/modals/import-document-modal.component.ts</context>
@@ -3657,32 +3689,32 @@ Pendiente</source>
         <source>Nuevo documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">278,279</context>
+          <context context-type="linenumber">279,280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="773626985542889304" datatype="html">
         <source>Más opciones de documento nuevo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">282,283</context>
+          <context context-type="linenumber">283,284</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9060315961358518131" datatype="html">
         <source>Doc</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">298,299</context>
+          <context context-type="linenumber">299,300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9108179050199310445" datatype="html">
         <source>Wiki</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">305,306</context>
+          <context context-type="linenumber">306,307</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">398,399</context>
+          <context context-type="linenumber">399,400</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/templates.ts</context>
@@ -3693,21 +3725,21 @@ Pendiente</source>
         <source> Plantillas </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">318</context>
+          <context context-type="linenumber">319</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8193575699088472774" datatype="html">
         <source>Ver todas las plantillas</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">332,333</context>
+          <context context-type="linenumber">333,334</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3637488852320492756" datatype="html">
         <source>Plantillas</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">350,352</context>
+          <context context-type="linenumber">351,353</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/templates-drawer.component.ts</context>
@@ -3718,7 +3750,7 @@ Pendiente</source>
         <source>Ver más</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">356,357</context>
+          <context context-type="linenumber">357,358</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/home/home.component.html</context>
@@ -3729,21 +3761,21 @@ Pendiente</source>
         <source>Filtrar por tipo de documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">392,393</context>
+          <context context-type="linenumber">393,394</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5656265501179877938" datatype="html">
         <source>Filtrar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">396,397</context>
+          <context context-type="linenumber">397,398</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9182328466579883447" datatype="html">
         <source>Documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">397,398</context>
+          <context context-type="linenumber">398,399</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/extensions/mention.ts</context>
@@ -3758,7 +3790,7 @@ Pendiente</source>
         <source>Acta de reunión</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">399,400</context>
+          <context context-type="linenumber">400,401</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/templates.ts</context>
@@ -3769,175 +3801,175 @@ Pendiente</source>
         <source>Plantilla</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">400,401</context>
+          <context context-type="linenumber">401,402</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3843853901321994702" datatype="html">
         <source>Ordenar documentos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">408,409</context>
+          <context context-type="linenumber">409,410</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6556215974372782904" datatype="html">
         <source>Ordenar: actualización</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">412,413</context>
+          <context context-type="linenumber">413,414</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7488594571834280382" datatype="html">
         <source>Ordenar: nombre</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">413,414</context>
+          <context context-type="linenumber">414,415</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2710602111886090707" datatype="html">
         <source>Ordenar: tipo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">414,415</context>
+          <context context-type="linenumber">415,416</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7821918242287871676" datatype="html">
         <source>Etiquetas: <x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;text-muted-foreground&quot;&gt;"/>—<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">419,420</context>
+          <context context-type="linenumber">420,421</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8887144634091745639" datatype="html">
         <source>Ubicación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">440,441</context>
+          <context context-type="linenumber">441,442</context>
         </context-group>
       </trans-unit>
       <trans-unit id="59252392519280698" datatype="html">
         <source>Actualizado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">442,443</context>
+          <context context-type="linenumber">443,444</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8856171444954038674" datatype="html">
         <source>Marcar como favorito</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">456,457</context>
+          <context context-type="linenumber">457,458</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1207738347707828993" datatype="html">
         <source>Acciones del documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">498,499</context>
+          <context context-type="linenumber">499,500</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2390245933811334922" datatype="html">
         <source>Abrir</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">509,510</context>
+          <context context-type="linenumber">510,511</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7321991329220023298" datatype="html">
         <source>Restaurar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">521,522</context>
+          <context context-type="linenumber">522,523</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">45,46</context>
+          <context context-type="linenumber">43,44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1422753847993609635" datatype="html">
         <source>Desarchivar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">527,528</context>
+          <context context-type="linenumber">528,529</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">50,51</context>
+          <context context-type="linenumber">48,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9077577477688980439" datatype="html">
         <source>Archivar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">533,534</context>
+          <context context-type="linenumber">534,535</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">59,60</context>
+          <context context-type="linenumber">54,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6423278459497515329" datatype="html">
         <source>No documents found</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">554,555</context>
+          <context context-type="linenumber">555,556</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2690081715253314445" datatype="html">
         <source>Crea un documento o elige una plantilla para empezar.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">555,556</context>
+          <context context-type="linenumber">556,557</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5643279874372398237" datatype="html">
         <source>Negrita</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">610</context>
+          <context context-type="linenumber">611</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">611</context>
+          <context context-type="linenumber">612</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7488168830821315560" datatype="html">
         <source>Cursiva</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">619</context>
+          <context context-type="linenumber">620</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">620</context>
+          <context context-type="linenumber">621</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3786204884836909766" datatype="html">
         <source>Tachado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">628</context>
+          <context context-type="linenumber">629</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">629</context>
+          <context context-type="linenumber">630</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6763830301269104119" datatype="html">
         <source>Código en línea</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">636,637</context>
+          <context context-type="linenumber">637,638</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">637,638</context>
+          <context context-type="linenumber">638,639</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8826894001182151222" datatype="html">
         <source>Título 1</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">647,648</context>
+          <context context-type="linenumber">648,649</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/extensions/editor-commands.ts</context>
@@ -3948,7 +3980,7 @@ Pendiente</source>
         <source>Título 2</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">655,656</context>
+          <context context-type="linenumber">656,657</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/extensions/editor-commands.ts</context>
@@ -3959,11 +3991,11 @@ Pendiente</source>
         <source>Enlazar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">679</context>
+          <context context-type="linenumber">680</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">680</context>
+          <context context-type="linenumber">681</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/modals/prompt-url-modal.component.ts</context>
@@ -3974,96 +4006,96 @@ Pendiente</source>
         <source>Quitar el enlace</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">687,688</context>
+          <context context-type="linenumber">688,689</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">688,689</context>
+          <context context-type="linenumber">689,690</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8052680568603491579" datatype="html">
         <source>Comentar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">696,697</context>
+          <context context-type="linenumber">697,698</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">697,698</context>
+          <context context-type="linenumber">698,699</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5501033578225807804" datatype="html">
         <source>Quitar el formato</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">704,705</context>
+          <context context-type="linenumber">705,706</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.html</context>
-          <context context-type="linenumber">705,706</context>
+          <context context-type="linenumber">706,707</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2446589817058114129" datatype="html">
         <source>No se pudo subir el fichero</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">259</context>
+          <context context-type="linenumber">260</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5208525926701256982" datatype="html">
         <source>«<x id="PH" equiv-text="file.name"/>» no llegó al servidor.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">260</context>
+          <context context-type="linenumber">261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2628556760851951567" datatype="html">
         <source>No se pudo crear el comentario</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">297</context>
+          <context context-type="linenumber">298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="215376949794144614" datatype="html">
         <source>El texto comentado ya no está en la página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">320</context>
+          <context context-type="linenumber">321</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3978952260472288956" datatype="html">
         <source>No se pudo cambiar el estado del comentario</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">336</context>
+          <context context-type="linenumber">337</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9156513657614284282" datatype="html">
         <source>No se pudo quitar el comentario</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">358</context>
+          <context context-type="linenumber">359</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5716669141364218435" datatype="html">
         <source>Encabezado…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">616</context>
+          <context context-type="linenumber">617</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4485468787556077788" datatype="html">
         <source>Escribe / para los comandos, o empieza a escribir…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">618</context>
+          <context context-type="linenumber">619</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8307013293442796509" datatype="html">
         <source>Favoritos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">670</context>
+          <context context-type="linenumber">671</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/navigation-panel/menu-vocabulary.ts</context>
@@ -4074,50 +4106,50 @@ Pendiente</source>
         <source>Marca un documento con la estrella para verlo aquí.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">671</context>
+          <context context-type="linenumber">672</context>
         </context-group>
       </trans-unit>
       <trans-unit id="742558317880526807" datatype="html">
         <source>Páginas recientes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">680</context>
+          <context context-type="linenumber">681</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8713395620325435170" datatype="html">
         <source>Hay cambios que no se pudieron guardar. Si sales ahora, se pierden. ¿Salir de todas formas?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">747</context>
+          <context context-type="linenumber">748</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8470167714752910061" datatype="html">
         <source>Untitled Wiki</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">799</context>
+          <context context-type="linenumber">800</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6426244299766531645" datatype="html">
         <source>Untitled Document</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">799</context>
+          <context context-type="linenumber">800</context>
         </context-group>
       </trans-unit>
       <trans-unit id="765029681281106238" datatype="html">
         <source>Sin título</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">931</context>
+          <context context-type="linenumber">932</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">942</context>
+          <context context-type="linenumber">943</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">958</context>
+          <context context-type="linenumber">959</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/page-tree.component.ts</context>
@@ -4128,78 +4160,78 @@ Pendiente</source>
         <source>No se pudo crear la página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">949</context>
+          <context context-type="linenumber">950</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3987557394785611089" datatype="html">
         <source>No se pudo mover la página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">979</context>
+          <context context-type="linenumber">980</context>
         </context-group>
       </trans-unit>
       <trans-unit id="600148905644155332" datatype="html">
         <source>No se pudo borrar la página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1003</context>
+          <context context-type="linenumber">1004</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6281633905223906713" datatype="html">
         <source><x id="pageTitle" equiv-text="conflict.title"/> (mi versión)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1184</context>
+          <context context-type="linenumber">1185</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1188</context>
+          <context context-type="linenumber">1189</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5885912674744944552" datatype="html">
         <source>Tu versión se ha guardado en una página nueva</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1195</context>
+          <context context-type="linenumber">1196</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2542050918358576127" datatype="html">
         <source>No se pudo guardar tu versión</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1197</context>
+          <context context-type="linenumber">1198</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1217</context>
+          <context context-type="linenumber">1218</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5655307627713871109" datatype="html">
         <source>Se perderá lo que guardó la otra persona en esta página. ¿Sustituirlo por lo tuyo?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1210</context>
+          <context context-type="linenumber">1211</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7657661532079559263" datatype="html">
         <source>¿Enviar este documento a la papelera? Se podrá restaurar desde allí.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1235</context>
+          <context context-type="linenumber">1236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4040182198009545482" datatype="html">
         <source>No se pudo enviar a la papelera</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1239</context>
+          <context context-type="linenumber">1240</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6941035876158001286" datatype="html">
         <source>No se pudo completar la acción</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/docs/docs.component.ts</context>
-          <context context-type="linenumber">1250</context>
+          <context context-type="linenumber">1251</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1305965028187905812" datatype="html">
@@ -4723,8 +4755,8 @@ Pendiente</source>
           <context context-type="linenumber">11,12</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">103,104</context>
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">60,61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7313802053180164698" datatype="html">
@@ -4805,12 +4837,12 @@ Pendiente</source>
           <context context-type="linenumber">276</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">83</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/notification-preferences.component.ts</context>
           <context context-type="linenumber">58</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6620361978501757441" datatype="html">
@@ -5293,8 +5325,8 @@ Pendiente</source>
           <context context-type="linenumber">57,58</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="1955307960850323388" datatype="html">
-        <source>admin@acme.com</source>
+      <trans-unit id="4858055985596352114" datatype="html">
+        <source>tu@empresa.com</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/login/login.component.html</context>
           <context context-type="linenumber">13,14</context>
@@ -5321,18 +5353,25 @@ Pendiente</source>
           <context context-type="linenumber">26,27</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7286231060710166297" datatype="html">
-        <source>Demo: admin@acme.com / admin123</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/login/login.component.html</context>
-          <context context-type="linenumber">32,33</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="3460274298981111730" datatype="html">
         <source>Credenciales inválidas</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/login/login.component.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6106220562996027279" datatype="html">
+        <source>Demasiados intentos. Espera unos minutos y vuelve a probar.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/login/login.component.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8759845632444960308" datatype="html">
+        <source>No se pudo iniciar sesión. Vuelve a intentarlo en un momento.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/login/login.component.ts</context>
+          <context context-type="linenumber">77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1070390441670850729" datatype="html">
@@ -7483,8 +7522,8 @@ Pendiente</source>
           <context context-type="linenumber">42,43</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6996685918505846670" datatype="html">
-        <source>Toda la organización</source>
+      <trans-unit id="4030076799559469157" datatype="html">
+        <source>Todas</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/tasks/tasks.component.html</context>
           <context context-type="linenumber">44,45</context>
@@ -7663,8 +7702,8 @@ Pendiente</source>
           <context context-type="linenumber">17,18</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">113,114</context>
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">70,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6803264364971716854" datatype="html">
@@ -8377,13 +8416,6 @@ Pendiente</source>
           <context context-type="linenumber">212,213</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="2196761948183611795" datatype="html">
-        <source>Evento</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/webhooks/webhooks.component.html</context>
-          <context context-type="linenumber">217,218</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="6585939259797276189" datatype="html">
         <source>Intentos</source>
         <context-group purpose="location">
@@ -8696,110 +8728,32 @@ Pendiente</source>
           <context context-type="linenumber">510</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3367646580763901870" datatype="html">
-        <source>Compartir</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">56,57</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">78</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">117,118</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="7921531086644889767" datatype="html">
         <source>¿Enviar a la papelera?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">66,67</context>
+          <context context-type="linenumber">61,62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="123288345744469038" datatype="html">
         <source>Sí, enviar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">67,68</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7717825151977326844" datatype="html">
-        <source>Compartir con</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">80,81</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3848738762478471002" datatype="html">
-        <source>Todavía no está compartido con nadie.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">88,89</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2365521062215929063" datatype="html">
-        <source>Elige a alguien</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">104,105</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3292647914193824201" datatype="html">
-        <source>Nivel</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">111</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="8029781778391324651" datatype="html">
-        <source>Persona que ya no está</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">163</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2402149002981305508" datatype="html">
-        <source>Dejar de compartir con <x id="name" equiv-text="this.nameOf(id)"/></source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">167</context>
+          <context context-type="linenumber">62,63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8554717262742642479" datatype="html">
         <source>No se pudo completar la acción.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">172</context>
+          <context context-type="linenumber">98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8614529831059254922" datatype="html">
         <source>No se pudo enviar a la papelera.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">179</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="8370285774808784909" datatype="html">
-        <source>No se pudo compartir.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">195</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1828819717687813517" datatype="html">
-        <source>No se pudo dejar de compartir.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">204</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="6949969088070857809" datatype="html">
-        <source>No se pudo saber con quién está compartido.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/ui/lifecycle-actions.component.ts</context>
-          <context context-type="linenumber">210</context>
+          <context context-type="linenumber">105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8219135222715725188" datatype="html">
@@ -9122,6 +9076,84 @@ Pendiente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/pagination.component.ts</context>
           <context context-type="linenumber">36,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3367646580763901870" datatype="html">
+        <source>Compartir</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">74,76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7717825151977326844" datatype="html">
+        <source>Compartir con</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3848738762478471002" datatype="html">
+        <source>Todavía no está compartido con nadie.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2365521062215929063" datatype="html">
+        <source>Elige a alguien</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">61,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3292647914193824201" datatype="html">
+        <source>Nivel</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8029781778391324651" datatype="html">
+        <source>Persona que ya no está</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">111</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2402149002981305508" datatype="html">
+        <source>Dejar de compartir con <x id="name" equiv-text="this.nameOf(id)"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">115</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8370285774808784909" datatype="html">
+        <source>No se pudo compartir.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1828819717687813517" datatype="html">
+        <source>No se pudo dejar de compartir.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">138</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6949969088070857809" datatype="html">
+        <source>No se pudo saber con quién está compartido.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/ui/share-button.component.ts</context>
+          <context context-type="linenumber">144</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3341002993832944373" datatype="html">
