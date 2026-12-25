@@ -6,8 +6,8 @@ namespace Reporting.Application.Authorization;
 
 /// <summary>
 /// Quién puede cambiar un informe o su programación: su autor —o quien lo recibe, si es una
-/// programación—, un administrador, o quien tenga <c>Full</c> sobre los informes. Verlos,
-/// exportarlos y programarse uno propio sigue abierto a toda la organización.
+/// programación—, un administrador, o quien tenga <c>Full</c> sobre los informes. Quién lo ve,
+/// y por tanto lo exporta o se lo programa, lo decide el filtro de lectura (<c>ReportingDbContext</c>).
 /// </summary>
 public static class ReportAccess
 {

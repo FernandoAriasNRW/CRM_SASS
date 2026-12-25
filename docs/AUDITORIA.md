@@ -2677,3 +2677,43 @@ temporizadores:
   «ra … mi». Ahora el texto y el cursor se ponen en el momento.
 - `docs.spec.ts`, al comentar un texto: ProseMirror no atiende a la selección durante 50 ms después
   de tomar el foco, y la prueba seleccionaba dentro de ese margen. Ahora lo reintenta.
+
+---
+
+## 47. Permisos: escribir lo ajeno, leer lo ajeno y probar contraseñas
+
+**Escribir.** Cualquiera con sesión, también un invitado, podía borrar equipos, automatizaciones,
+campos personalizados, y eventos, informes y mensajes de otros: esos comandos no pedían permiso.
+Ahora:
+- equipos, automatizaciones y campos piden el permiso del rol;
+- un evento o un informe lo cambia quien lo organiza o lo creó, o un administrador;
+- un mensaje lo borra su autor o un administrador;
+- crear, archivar y adjuntar documentos a una tarea piden escritura sobre tareas.
+
+**Leer.** Toda la organización lo leía todo, y el nivel «Sin acceso» se guardaba y no cerraba nada.
+Decisión de producto (2026-12-25): **cerrada por defecto**. Quién ve qué está en `GUIA-DE-USO.md` §1.
+La regla vive en el **filtro global** de cada módulo (`VisibilityDbContext`), y no en cada consulta,
+para que la hereden los listados, las fichas, los paneles, las exportaciones y los comandos:
+- quien no ve algo recibe «no existe», no «prohibido»;
+- quien administra lo ve todo, y un trabajo de fondo sin usuario también;
+- una exportación se genera con los ojos de quien la pidió;
+- los ciclos entre tareas y el recuento de subtareas se comprueban como sistema, porque la regla no
+  depende de quién mira.
+
+**Dejar de compartir** exige ahora lo mismo que compartir, y no siempre `Full`: quien daba acceso no
+podía retirarlo.
+
+**Entrar.** El acceso admitía intentos sin fin. Diez fallos sobre una cuenta, o cien desde una
+dirección, en cinco minutos, y contesta 429. La pantalla de acceso traía escritas las credenciales
+de demostración, también en producción: ya no.
+
+Lo prueban, y fallaban antes: `OthersContentFlowTests`, `LoginAttemptLimitFlowTests`,
+`ClosedReadingFlowTests` y `login.component.spec.ts`.
+
+**Pendiente:**
+- El aviso en vivo de que una tarea o un ticket cambia de estado llega a toda la organización. Lleva
+  sólo el identificador y el estado.
+- Una conversación directa de chat no guarda quién participa, así que no se puede cerrar. Ninguna
+  pantalla las crea todavía.
+- Los permisos dados a un equipo abren la lectura, pero no la escritura.
+- El límite de intentos vive en memoria de cada instancia (`DESPLIEGUE.md`).

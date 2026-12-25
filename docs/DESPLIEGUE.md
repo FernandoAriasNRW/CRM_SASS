@@ -32,7 +32,7 @@ Para obtener la digestión exacta de lo que vas a desplegar:
 docker buildx imagetools inspect ghcr.io/<owner>/<repo>/api:sha-<commit> --format '{{.Manifest.Digest}}'
 ```
 
-## Antes de desplegar, cuatro cosas
+## Antes de desplegar, cinco cosas
 
 **1. Las migraciones se aplican solas al arrancar.** `Program.cs` ejecuta `Database.Migrate()`
 para todos los contextos antes de servir nada, y **si falla no arranca**: un esquema a medias
@@ -60,6 +60,12 @@ hacerlo: eso es cosa del balanceador.
 
 Usar `/health/ready` como *liveness* reinicia la aplicación cada vez que la base de datos
 tiene un problema, lo cual no arregla la base y sí tira las conexiones que aún funcionaban.
+
+**5. El límite de intentos de acceso cuenta por instancia y por dirección.** Se ajusta con
+`LoginLimit__FailuresPerAccount` (10), `LoginLimit__FailuresPerAddress` (100) y
+`LoginLimit__WindowMinutes` (5). Dos cosas que conviene saber: la cuenta vive en memoria, así que
+con varias réplicas el límite real se multiplica por ellas; y detrás de un proxy que no reenvíe la
+dirección del cliente, todo el mundo comparte la del proxy y el límite por dirección.
 
 ## Docker Compose
 

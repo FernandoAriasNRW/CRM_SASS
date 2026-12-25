@@ -178,6 +178,11 @@ Un concepto, un nombre. Ordenado por área.
 | ámbito (using) | `Scope` |
 | ver también (borrados/archivados) | `IncludeHidden` |
 | como inquilino | `AsTenant` |
+| visibilidad (qué ve cada persona dentro de su organización), quien mira | `Visibility`, `IVisibilityScope` |
+| lo ve todo (administradores), como el sistema, actuar como otra persona | `SeesEverything`, `AsSystem`, `ActAs` |
+| permisos que abren o cierran la lectura; compartido, sin acceso | `VisibilityGrants`; `Shared`, `Denied` |
+| dueño (quien creó o responde de algo, y puede cambiarlo) | `Owner`, `EnsureOwnerOrManagerAsync` |
+| intento de acceso, límite de intentos | `LoginAttempt`, `LoginLimit` |
 | página, buscar (parámetros de consulta de una lista) | `page`, `search` (`listQueryParams`; nunca `pageNumber`/`searchTerm`) |
 | canal / conversación (chat), mensaje | `Conversation` en la API (`conversationId`), `/channels` en la ruta; `Message` |
 

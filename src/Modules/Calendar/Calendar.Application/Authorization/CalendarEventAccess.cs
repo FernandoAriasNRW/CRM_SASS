@@ -5,7 +5,7 @@ namespace Calendar.Application.Authorization;
 
 /// <summary>
 /// Quién puede cambiar un evento: quien lo organiza o un administrador. Lo usan todos los cambios,
-/// también restaurarlo de la papelera; verlo y crear los propios sigue abierto a toda la organización.
+/// también restaurarlo de la papelera; quién lo ve lo decide el filtro de lectura (<c>CalendarDbContext</c>).
 /// </summary>
 public static class CalendarEventAccess
 {
