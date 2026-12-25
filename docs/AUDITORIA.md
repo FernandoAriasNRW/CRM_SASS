@@ -2677,3 +2677,44 @@ temporizadores:
   «ra … mi». Ahora el texto y el cursor se ponen en el momento.
 - `docs.spec.ts`, al comentar un texto: ProseMirror no atiende a la selección durante 50 ms después
   de tomar el foco, y la prueba seleccionaba dentro de ese margen. Ahora lo reintenta.
+
+---
+
+## 48. La aplicación, entera, en español y en inglés
+
+La versión inglesa existía y se quedaba a medias por dos sitios.
+
+**La web.** Los textos sin marcar no entraban en el catálogo, así que nada avisaba: las matrices de
+permisos, los avisos emergentes, la paleta de comandos, las columnas de las tablas, los valores por
+defecto. Se han marcado y traducido 262. Algunos estaban al revés, escritos en inglés («Full access»,
+«Save as template»), y salían en inglés en la versión española. Las fechas siguen el idioma de la
+pantalla.
+
+**La API.** Sus mensajes no tenían versión en inglés: errores, avisos, informes y correos llegaban
+en español, y unos treinta errores estaban escritos sólo en inglés. Ahora:
+
+- El código escribe en español y el inglés está en `Localization/messages.en.json` (más de 500
+  textos). Se traduce al salir, en `TranslatedErrorsFilter` y `GlobalExceptionHandler`: hay
+  endpoints que comparan el mensaje para elegir el código de estado, y traducir antes los rompería.
+- La web manda su idioma en `Accept-Language`. Sin esa cabecera, español, como hasta ahora.
+- **Un aviso se guarda en español y cada persona lo lee en su idioma**, también los que ya estaban
+  guardados y los que llegan en vivo. Lo que escribió una persona no se toca.
+- **Una exportación y un informe programado recuerdan el idioma de quien los pidió**
+  (`Exports.Language`, `ReportSchedules.Language`, migración `ReportLanguage`), porque se generan
+  cuando ya no hay petición. Lo que ya estaba programado sigue en español.
+
+De paso, dos fallos:
+- Un error de validación prometía qué campos estaban mal y no lo decía: `errors` se perdía al
+  escribir el JSON.
+- Las gráficas leían los números con las reglas del español; un «3.5» en inglés habría salido 35.
+
+**Para que no vuelva a pasar**, falla la comprobación correspondiente si:
+- a un texto de la API le falta el inglés (`EnglishTextsTests`, que lee el código);
+- una plantilla tiene un texto sin marcar (regla de lint `template/i18n`);
+- falta una traducción de la web (`i18nMissingTranslation: error` en la compilación).
+
+Lo que no cubren: un texto sin marcar dentro de un `.ts`.
+
+**Queda en un solo idioma:** los estados y prioridades dentro de los informes salen con su clave
+interna («In Progress») en los dos, como antes; y los nombres de los informes de partida del panel se
+guardan en el idioma de quien lo estrena, porque después son suyos.

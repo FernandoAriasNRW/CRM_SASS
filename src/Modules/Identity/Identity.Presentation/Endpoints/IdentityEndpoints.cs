@@ -217,7 +217,7 @@ public static class IdentityEndpoints
     usersGroup.MapGet("/tenant", async (IMediator mediator, IUserContext currentUser) =>
     {
       var tenantId = currentUser.TenantId;
-      if (tenantId == Guid.Empty) return Results.BadRequest("Invalid tenant");
+      if (tenantId == Guid.Empty) return Results.BadRequest("La organización no es válida");
       
       var result = await mediator.Send(new GetTenantUsersQuery(tenantId));
       return Results.Ok(result.Value);
@@ -228,7 +228,7 @@ public static class IdentityEndpoints
       var userId = currentUser.UserId;
       if (userId == Guid.Empty) return Results.Unauthorized();
 
-      if (file == null || file.Length == 0) return Results.BadRequest("File is empty");
+      if (file == null || file.Length == 0) return Results.BadRequest("El fichero está vacío.");
 
       using var stream = file.OpenReadStream();
       var command = new UploadAvatarCommand(userId, stream, file.FileName, file.ContentType);

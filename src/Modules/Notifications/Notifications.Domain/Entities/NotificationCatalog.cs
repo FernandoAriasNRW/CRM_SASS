@@ -75,6 +75,10 @@ public static class NotificationCatalog
     /// <summary>Un envío de webhook se dio por perdido tras agotar los reintentos.</summary>
     public const string WebhookDeliveryFailed = "webhook.delivery_failed";
 
+    /// <summary>Si el cuerpo del aviso son las palabras de alguien, y no un texto de la aplicación.</summary>
+    public static bool QuotesSomeone(string kind)
+        => kind is TaskCommented or TicketCommented or ProjectCommented or Mention or ChatMessage;
+
     public static IReadOnlyList<Entry> All { get; } =
     [
         new(TaskAssigned, Categories.Tasks, true),

@@ -94,7 +94,7 @@ public static class TicketingEndpoints
       // Un 404 sólo cuando el ticket no existe. Antes cualquier fallo salía como «no encontrado»,
       // así que un título de tres letras o una prioridad mal escrita se leían como si el ticket
       // hubiera desaparecido, y la pantalla no tenía forma de explicar qué corregir.
-      return result.Error == "Ticket not found"
+      return result.Error == "Ticket no encontrado"
           ? Results.NotFound(result.Error)
           : Results.BadRequest(result.Error);
     });

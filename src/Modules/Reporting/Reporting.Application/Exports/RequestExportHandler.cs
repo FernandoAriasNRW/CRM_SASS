@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Domain;
 using Reporting.Application.Abstractions;
 using Reporting.Application.Abstractions.Repositories;
@@ -32,15 +33,15 @@ public sealed class RequestExportHandler(
         // Si ya hay una igual en marcha, se devuelve **esa** en vez de encolar otra.
         //
         // Sin esto, pulsar dos veces el botón genera el mismo fichero dos veces y manda dos
-        // avisos. Se compara por formato porque pedir el mismo informe en PDF y en Excel sí son
-        // dos trabajos distintos.
+        // avisos. Se compara por formato y por idioma porque pedir el mismo informe en PDF y en
+        // Excel, o en español y en inglés, sí son dos trabajos distintos.
         var inProgress = await exports.InProgressAsync(
-            request.TenantId, request.ReportId, format.Value, request.RequestedById, ct);
+            request.TenantId, request.ReportId, format.Value, Languages.Current, request.RequestedById, ct);
 
         if (inProgress is not null)
             return Result<ExportDto>.Success(ToDto(inProgress));
 
-        var created = Export.Request(timeProvider.GetUtcNow().UtcDateTime, request.TenantId, request.ReportId, request.RequestedById, format);
+        var created = Export.Request(timeProvider.GetUtcNow().UtcDateTime, request.TenantId, request.ReportId, request.RequestedById, format, Languages.Current);
         if (created.IsFailure)
             return Result<ExportDto>.Failure(created.Error!);
 

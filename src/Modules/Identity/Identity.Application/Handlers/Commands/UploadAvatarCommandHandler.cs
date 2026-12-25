@@ -27,7 +27,7 @@ public sealed class UploadAvatarCommandHandler : ICommandHandler<UploadAvatarCom
     {
         var user = await _userRepository.GetByIdAsync(request.UserId, false, ct);
         if (user is null)
-            return Result<string>.Failure("User not found");
+            return Result<string>.Failure("Usuario no encontrado");
 
         var extension = Path.GetExtension(request.FileName);
         var fileName = $"avatars/{user.Id}{extension}";
@@ -44,7 +44,7 @@ public sealed class UploadAvatarCommandHandler : ICommandHandler<UploadAvatarCom
         }
         catch (Exception ex)
         {
-            return Result<string>.Failure($"Error uploading avatar: {ex.Message}");
+            return Result<string>.Failure($"No se pudo subir el avatar: {ex.Message}");
         }
     }
 }

@@ -1,3 +1,4 @@
+using BuildingBlocks.Application.Localization;
 using Microsoft.EntityFrameworkCore;
 using Reporting.Application.Abstractions;
 using Reporting.Application.Exports;
@@ -129,6 +130,9 @@ public sealed class ExportGenerator(
         // «Empezar» no levanta ningún evento, así que aquí basta con guardar.
         await db.SaveChangesAsync(ct);
 
+        // El fichero va en el idioma de quien lo pidió. Aquí no hay petición de la que tomarlo.
+        using var language = Languages.Use(export.Language);
+
         try
         {
             var report = await db.Reports
@@ -194,7 +198,7 @@ public sealed class ExportGenerator(
         var forbidden = Path.GetInvalidFileNameChars();
         var clean = new string(reportName.Where(c => !forbidden.Contains(c)).ToArray()).Trim();
 
-        if (string.IsNullOrWhiteSpace(clean)) clean = "informe";
+        if (string.IsNullOrWhiteSpace(clean)) clean = Texts.Translate("Informe").ToLowerInvariant();
         if (clean.Length > 80) clean = clean[..80];
 
         return $"{clean} {timeProvider.GetUtcNow().UtcDateTime:yyyy-MM-dd}{extension}";

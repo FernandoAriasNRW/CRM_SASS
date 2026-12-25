@@ -1,6 +1,6 @@
 using System.Globalization;
 using BuildingBlocks.Application.Abstractions;
-using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using Microsoft.EntityFrameworkCore;
 using Projects.Infrastructure.Persistence;
 using Reporting.Application.Exports;
@@ -48,8 +48,13 @@ public sealed class ReportData(
     /// </summary>
     public const int MaxRows = 20_000;
 
-    /// <summary>La cultura en que se formatean fechas y números del informe.</summary>
-    private static readonly CultureInfo Spanish = CultureInfo.GetCultureInfo("es-ES");
+    /// <summary>
+    /// La cultura en que se formatean fechas y números: la del idioma de quien lee el informe.
+    /// </summary>
+    private static CultureInfo Culture => Languages.CurrentCulture;
+
+    /// <summary>El orden de día y mes de cada idioma: «03/04» no es el mismo día en los dos.</summary>
+    internal static string DateFormat => Languages.IsEnglish(Languages.Current) ? "MM/dd/yyyy" : "dd/MM/yyyy";
 
     /// <summary>
     /// La zona horaria de la organización del informe, para sus fechas. Se lee al empezar cada
@@ -129,20 +134,20 @@ public sealed class ReportData(
         // un inicializador de indexador, no como una lista de listas.
         List<IReadOnlyList<string>> rows =
         [
-            ["Proyectos", kpi.TotalProjects.ToString(Spanish)],
-            ["Tareas", kpi.TotalTasks.ToString(Spanish)],
-            ["Tareas terminadas", kpi.DoneTasks.ToString(Spanish)],
-            ["Porcentaje completado", kpi.Throughput.ToString("0.#", Spanish) + " %"],
-            ["Tickets abiertos", kpi.OpenTickets.ToString(Spanish)],
-            ["Tickets en curso", kpi.InProgressTickets.ToString(Spanish)],
+            [Texts.Translate("Proyectos"), kpi.TotalProjects.ToString(Culture)],
+            [Texts.Translate("Tareas"), kpi.TotalTasks.ToString(Culture)],
+            [Texts.Translate("Tareas terminadas"), kpi.DoneTasks.ToString(Culture)],
+            [Texts.Translate("Porcentaje completado"), kpi.Throughput.ToString("0.#", Culture) + " %"],
+            [Texts.Translate("Tickets abiertos"), kpi.OpenTickets.ToString(Culture)],
+            [Texts.Translate("Tickets en curso"), kpi.InProgressTickets.ToString(Culture)],
 
             // Los huecos se escriben como raya y no como cero. Un cero aquí diría «se entrega en
             // el acto», que es lo contrario de «todavía no se puede calcular».
-            ["Tiempo medio de entrega (días)", FormatNumber(kpi.AvgLeadTimeDays)],
-            ["Tiempo medio de ciclo (días)", FormatNumber(kpi.AvgCycleTimeDays)]
+            [Texts.Translate("Tiempo medio de entrega (días)"), FormatNumber(kpi.AvgLeadTimeDays)],
+            [Texts.Translate("Tiempo medio de ciclo (días)"), FormatNumber(kpi.AvgCycleTimeDays)]
         ];
 
-        return new ReportTable(report.Name, Subtitle(rows.Count), ["Indicador", "Valor"], rows);
+        return new ReportTable(report.Name, Subtitle(rows.Count), [Texts.Translate("Indicador"), Texts.Translate("Valor")], rows);
     }
 
     private async Task<ReportTable> TaskBreakdownAsync(Report report, Guid tenantId, CancellationToken ct)
@@ -150,10 +155,10 @@ public sealed class ReportData(
         var breakdown = await panel.GetTaskBreakdownAsync(tenantId, ct);
 
         var rows = breakdown
-            .Select(d => (IReadOnlyList<string>)[d.Status, d.Count.ToString(Spanish)])
+            .Select(d => (IReadOnlyList<string>)[d.Status, d.Count.ToString(Culture)])
             .ToList();
 
-        return new ReportTable(report.Name, Subtitle(rows.Count), ["Estado", "Tareas"], rows);
+        return new ReportTable(report.Name, Subtitle(rows.Count), [Texts.Translate("Estado"), Texts.Translate("Tareas")], rows);
     }
 
     private async Task<ReportTable> ProjectProgressAsync(Report report, Guid tenantId, CancellationToken ct)
@@ -165,15 +170,15 @@ public sealed class ReportData(
             [
                 p.Name,
                 p.Status,
-                p.TotalTasks.ToString(Spanish),
-                p.DoneTasks.ToString(Spanish),
-                p.CompletionPct.ToString("0.#", Spanish) + " %"
+                p.TotalTasks.ToString(Culture),
+                p.DoneTasks.ToString(Culture),
+                p.CompletionPct.ToString("0.#", Culture) + " %"
             ])
             .ToList();
 
         return new ReportTable(
             report.Name, Subtitle(rows.Count),
-            ["Proyecto", "Estado", "Tareas", "Terminadas", "Avance"], rows);
+            [Texts.Translate("Proyecto"), Texts.Translate("Estado"), Texts.Translate("Tareas"), Texts.Translate("Terminadas"), Texts.Translate("Avance")], rows);
     }
 
     private async Task<ReportTable> TasksAsync(Report report, Guid tenantId, CancellationToken ct)
@@ -202,15 +207,15 @@ public sealed class ReportData(
                 t.Titulo,
                 t.Estado,
                 t.Prioridad,
-                t.DueDate.ToString("dd/MM/yyyy", Spanish),
-                t.EstimatedHours.ToString("0.##", Spanish),
-                t.Responsables.ToString(Spanish)
+                t.DueDate.ToString(DateFormat, Culture),
+                t.EstimatedHours.ToString("0.##", Culture),
+                t.Responsables.ToString(Culture)
             ])
             .ToList();
 
         return new ReportTable(
             report.Name, Subtitle(rows.Count),
-            ["Tarea", "Estado", "Prioridad", "Vence", "Horas estimadas", "Responsables"], rows);
+            [Texts.Translate("Tarea"), Texts.Translate("Estado"), Texts.Translate("Prioridad"), Texts.Translate("Vence"), Texts.Translate("Horas estimadas"), Texts.Translate("Responsables")], rows);
     }
 
     private async Task<ReportTable> TicketsAsync(Report report, Guid tenantId, CancellationToken ct)
@@ -228,19 +233,19 @@ public sealed class ReportData(
                 t.Title,
                 Ticketing.Domain.ValueObjects.TicketPriority.FromValue<Ticketing.Domain.ValueObjects.TicketPriority>(t.PriorityValue).Name,
                 Ticketing.Domain.ValueObjects.TicketStatus.FromValue<Ticketing.Domain.ValueObjects.TicketStatus>(t.StatusValue).Name,
-                Local(t.CreatedAt).ToString("dd/MM/yyyy", Spanish),
-                t.ResolvedAt is { } resolved ? Local(resolved).ToString("dd/MM/yyyy", Spanish) : "—",
+                Local(t.CreatedAt).ToString(DateFormat, Culture),
+                t.ResolvedAt is { } resolved ? Local(resolved).ToString(DateFormat, Culture) : "—",
 
                 // Los días que lleva abierto, o los que tardó. Es la columna por la que se ordena
                 // cuando alguien busca qué se está atascando, y calcularla aquí evita que cada
                 // quien la saque a mano en una hoja de cálculo.
-                ((t.ResolvedAt ?? timeProvider.GetUtcNow().UtcDateTime) - t.CreatedAt).TotalDays.ToString("0.#", Spanish)
+                ((t.ResolvedAt ?? timeProvider.GetUtcNow().UtcDateTime) - t.CreatedAt).TotalDays.ToString("0.#", Culture)
             ])
             .ToList();
 
         return new ReportTable(
             report.Name, Subtitle(rows.Count),
-            ["Ticket", "Prioridad", "Estado", "Creado", "Resuelto", "Días"], rows);
+            [Texts.Translate("Ticket"), Texts.Translate("Prioridad"), Texts.Translate("Estado"), Texts.Translate("Creado"), Texts.Translate("Resuelto"), Texts.Translate("Días")], rows);
     }
 
     private async Task<ReportTable> ActivityByPersonAsync(Report report, Guid tenantId, CancellationToken ct)
@@ -268,19 +273,19 @@ public sealed class ReportData(
             .Select(p => (IReadOnlyList<string>)
             [
                 names[p.Persona],
-                p.Total.ToString(Spanish),
-                p.Terminadas.ToString(Spanish),
-                p.Horas.ToString("0.##", Spanish)
+                p.Total.ToString(Culture),
+                p.Terminadas.ToString(Culture),
+                p.Horas.ToString("0.##", Culture)
             ])
             .ToList();
 
         return new ReportTable(
             report.Name, Subtitle(rows.Count),
-            ["Persona", "Tareas", "Terminadas", "Horas estimadas"], rows);
+            [Texts.Translate("Persona"), Texts.Translate("Tareas"), Texts.Translate("Terminadas"), Texts.Translate("Horas estimadas")], rows);
     }
 
     private static string FormatNumber(double? value)
-        => value?.ToString("0.#", Spanish) ?? "—";
+        => value?.ToString("0.#", Culture) ?? "—";
 
     /// <summary>
     /// La línea de contexto: cuándo se generó y cuántas filas trae.
@@ -292,10 +297,11 @@ public sealed class ReportData(
     {
         // En la hora de la organización, y diciendo cuál: un PDF circula sin quien lo generó al
         // lado, y «08:00» sin zona no dice nada a quien lo lee en otro país.
-        var generated = $"Generado el {Local(timeProvider.GetUtcNow().UtcDateTime).ToString("dd/MM/yyyy HH:mm", Spanish)} ({zone.Id})";
+        var generated = Texts.Format("Generado el {0} ({1})",
+            Local(timeProvider.GetUtcNow().UtcDateTime).ToString($"{DateFormat} HH:mm", Culture), zone.Id);
 
         return rows >= MaxRows
-            ? $"{generated} · {rows:N0} filas (recortado: el informe tiene más datos de los que caben)"
-            : $"{generated} · {rows:N0} filas";
+            ? Texts.Format("{0} · {1:N0} filas (recortado: el informe tiene más datos de los que caben)", generated, rows)
+            : Texts.Format("{0} · {1:N0} filas", generated, rows);
     }
 }

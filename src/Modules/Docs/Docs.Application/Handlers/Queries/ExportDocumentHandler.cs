@@ -13,7 +13,7 @@ public class ExportDocumentHandler(IDocumentRepository repository) : IRequestHan
     {
         var document = await repository.GetByIdAsync(request.DocumentId, cancellationToken);
         if (document == null)
-            return Result<string>.Failure("The document was not found.");
+            return Result<string>.Failure("El documento no existe.");
 
         var sb = new StringBuilder();
         sb.AppendLine($"<html><head><title>{document.Title}</title></head><body>");

@@ -28,7 +28,7 @@ public class UpdatePageHandler(
     {
         var page = await documentRepository.GetPageByIdAsync(request.PageId, cancellationToken);
         if (page == null)
-            return Result.Failure("The page was not found.");
+            return Result.Failure("La página no existe.");
 
         await permissions.EnsureCanWriteAsync(userContext, page, cancellationToken);
 

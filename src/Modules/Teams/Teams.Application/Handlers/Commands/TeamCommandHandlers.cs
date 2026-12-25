@@ -38,7 +38,7 @@ public sealed class UpdateTeamCommandHandler(
     public async Task<Result<bool>> Handle(UpdateTeamCommand request, CancellationToken cancellationToken)
     {
         var team = await repository.GetByIdAsync(request.TenantId, request.TeamId, cancellationToken);
-        if (team is null) return Result<bool>.Failure("Team not found");
+        if (team is null) return Result<bool>.Failure("Equipo no encontrado");
 
         team.Update(request.Name, request.Description);
 
@@ -61,7 +61,7 @@ public sealed class DeleteTeamCommandHandler(
     public async Task<Result<bool>> Handle(DeleteTeamCommand request, CancellationToken cancellationToken)
     {
         var team = await repository.GetByIdAsync(request.TenantId, request.TeamId, cancellationToken);
-        if (team is null) return Result<bool>.Failure("Team not found");
+        if (team is null) return Result<bool>.Failure("Equipo no encontrado");
 
         team.Delete(timeProvider.GetUtcNow().UtcDateTime);
         await repository.UpdateAsync(team, cancellationToken);

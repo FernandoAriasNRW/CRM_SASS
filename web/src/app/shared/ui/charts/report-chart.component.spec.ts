@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ReportChartComponent, type WidgetData } from './report-chart.component';
+import { ReportChartComponent, toNumber, type WidgetData } from './report-chart.component';
 
 /**
  * Las opciones de ECharts que salen de cada informe. Se prueban aquí y no en la e2e porque
@@ -42,5 +42,13 @@ describe('ReportChartComponent', () => {
 
     expect(options.series[0].data).toEqual([1234.5]);
     expect(options.series[1].data).toEqual([null]);
+  });
+
+  /** Con las reglas del español, un «3.5» inglés salía como 35 en la gráfica. */
+  it('lee los números en el idioma en que los escribe el servidor', () => {
+    expect(toNumber('1,234.5', 'en')).toBe(1234.5);
+    expect(toNumber('3.5', 'en')).toBe(3.5);
+    expect(toNumber('3,5', 'es')).toBe(3.5);
+    expect(toNumber('—', 'en')).toBeNull();
   });
 });

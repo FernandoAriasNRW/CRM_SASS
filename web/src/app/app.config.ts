@@ -10,6 +10,7 @@ import { authReducer } from './state/auth.state';
 import { notificationsReducer } from './state/notifications/notifications.state';
 import { projectsReducer } from './state/projects/projects.state';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { languageInterceptor } from './core/interceptors/language.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { ApiService } from './core/api.service';
 import { AuthSignalStore } from './core/auth-signal.store';
@@ -35,7 +36,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(
-      withInterceptors([authInterceptor, errorInterceptor])
+      withInterceptors([authInterceptor, languageInterceptor, errorInterceptor])
     ),
     provideStore({
       auth: authReducer,

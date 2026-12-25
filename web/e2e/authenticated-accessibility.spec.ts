@@ -89,6 +89,13 @@ test('the command palette has no serious violations', async ({ page }) => {
   await page.keyboard.press('Control+k');
   await expect(page.getByRole('dialog', { name: 'Paleta de comandos' })).toBeVisible();
 
+  // La paleta aparece con un fundido, y a mitad de él los colores están mezclados con el fondo:
+  // se mide lo que queda en pantalla, no un fotograma de la animación.
+  await page.evaluate(() => Promise.all(
+    document.getAnimations()
+      .filter(a => a.effect?.getComputedTiming().iterations !== Infinity)
+      .map(a => a.finished)));
+
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();

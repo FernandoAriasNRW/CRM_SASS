@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 
 namespace ApiHost.Reporting;
 
@@ -13,7 +14,7 @@ namespace ApiHost.Reporting;
 internal static class PersonNames
 {
     /// <summary>Lo que se escribe para alguien que ya no está en la organización.</summary>
-    public const string Former = "(persona que ya no está)";
+    public static string Former => Texts.Translate("(persona que ya no está)");
 
     /// <summary>
     /// El nombre de cada identificador. Dos personas con el mismo nombre se distinguen con el

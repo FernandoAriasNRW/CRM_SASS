@@ -97,7 +97,7 @@ Features enrutadas: `home` · `dashboard` · `projects` · `tasks` · `tickets` 
 | Estados vacíos y de carga sin usar (y rotos) | 2 errores latentes | ✅ Fase 3.5 |
 | `any` sin tipar | 84 avisos; los de `data-table` resueltos con genéricos | 🟡 quedan los de interop |
 | Funciones vacías | 20 avisos | 🟡 |
-| i18n | 319 cadenas, español e inglés | ✅ Fase 3.9 |
+| i18n | Web y API en español e inglés, ver `AUDITORIA.md` §48 | ✅ |
 | Componentes obesos | `docs` partido en 3 modales | ✅ Fase 3.7 |
 | Specs frontend unitarias | 17 | 🟡 cobertura aún baja |
 

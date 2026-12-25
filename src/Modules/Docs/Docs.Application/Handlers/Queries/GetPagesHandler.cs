@@ -11,7 +11,7 @@ public class GetPagesHandler(IDocumentRepository repository) : IRequestHandler<G
     {
         var document = await repository.GetByIdAsync(request.DocumentId, cancellationToken);
         if (document == null)
-            return Result<List<PageDto>>.Failure("The document was not found.");
+            return Result<List<PageDto>>.Failure("El documento no existe.");
 
         var pages = document.Pages
             .Where(p => !p.IsDeleted)

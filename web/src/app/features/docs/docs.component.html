@@ -623,7 +623,7 @@
             i18n-title title="Título 1"
             class="px-2 py-1 text-xs font-semibold rounded hover:bg-accent text-muted-foreground
                    transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
-      H1
+      {{ 'H1' }}
     </button>
 
     <button type="button" (click)="editor.chain().focus().toggleHeading({ level: 2 }).run()"
@@ -631,7 +631,7 @@
             i18n-title title="Título 2"
             class="px-2 py-1 text-xs font-semibold rounded hover:bg-accent text-muted-foreground
                    transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
-      H2
+      {{ 'H2' }}
     </button>
 
     <button type="button" (click)="editor.chain().focus().toggleBlockquote().run()"

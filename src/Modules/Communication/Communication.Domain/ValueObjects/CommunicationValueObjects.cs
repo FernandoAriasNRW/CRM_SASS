@@ -13,10 +13,10 @@ public sealed class MessageContent : ValueObject
   public static Result<MessageContent> Create(string content)
   {
     if (string.IsNullOrWhiteSpace(content))
-      return Result<MessageContent>.Failure("Content is required");
+      return Result<MessageContent>.Failure("El mensaje no puede estar vacío");
 
     if (content.Length > 10000)
-      return Result<MessageContent>.Failure("Content must not exceed 10000 characters");
+      return Result<MessageContent>.Failure("El mensaje no puede pasar de 10000 caracteres");
 
     return Result<MessageContent>.Success(new MessageContent(content));
   }

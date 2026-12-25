@@ -2846,7 +2846,7 @@ Pendiente</source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/reports/report-create-modal.component.html</context>
-          <context context-type="linenumber">44,45</context>
+          <context context-type="linenumber">45,46</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/tags/tag-categories-drawer.component.html</context>
@@ -7480,14 +7480,14 @@ Pendiente</source>
         <source>Solicitando...</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/reports/report-create-modal.component.html</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6392388544698759014" datatype="html">
         <source>Solicitar Generación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/reports/report-create-modal.component.html</context>
-          <context context-type="linenumber">46,47</context>
+          <context context-type="linenumber">47,48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2081802057056614240" datatype="html">
@@ -9933,7 +9933,7 @@ Pendiente</source>
         <source>Sin datos para este informe.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/charts/report-chart.component.ts</context>
-          <context context-type="linenumber">63,64</context>
+          <context context-type="linenumber">66,67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3628205056934600275" datatype="html">

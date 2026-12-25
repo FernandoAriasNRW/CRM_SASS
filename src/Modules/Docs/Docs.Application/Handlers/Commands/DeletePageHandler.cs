@@ -16,7 +16,7 @@ public class DeletePageHandler(
     {
         var page = await repository.GetPageByIdAsync(request.PageId, cancellationToken);
         if (page == null)
-            return Result.Failure("Page not found");
+            return Result.Failure("La página no existe.");
 
         await permissions.EnsureCanWriteAsync(userContext, page, cancellationToken);
 

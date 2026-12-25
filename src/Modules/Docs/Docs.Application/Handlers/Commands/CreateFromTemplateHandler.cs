@@ -27,7 +27,7 @@ public class CreateFromTemplateHandler(TimeProvider timeProvider, IDocumentRepos
         {
             var customTemplate = await repository.GetByIdAsync(request.TemplateDocumentId.Value, cancellationToken);
             if (customTemplate == null)
-                return Result<Guid>.Failure("Custom template document not found");
+                return Result<Guid>.Failure("No existe el documento de la plantilla");
 
             docTitle = !string.IsNullOrWhiteSpace(request.CustomTitle) ? request.CustomTitle : customTemplate.Title;
             docDescription = customTemplate.Description;
