@@ -29,6 +29,9 @@ public sealed class ReportSchedule : AggregateRoot, ITenantEntity
     public int FrequencyValue { get; private set; }
     public int FormatValue { get; private set; }
 
+    /// <summary>En qué idioma se manda: el de la pantalla de quien lo programó.</summary>
+    public string Language { get; private set; } = string.Empty;
+
     /// <summary>Hora local a la que toca. Ver la nota de la clase sobre por qué no es UTC.</summary>
     public TimeOnly Time { get; private set; }
 
@@ -61,7 +64,7 @@ public sealed class ReportSchedule : AggregateRoot, ITenantEntity
     public static Result<ReportSchedule> Create(
         DateTime nowUtc,
         Guid tenantId, Guid reportId, Guid recipientId,
-        ScheduleFrequency frequency, ReportFormat format, TimeOnly time, int? day)
+        ScheduleFrequency frequency, ReportFormat format, TimeOnly time, int? day, string language)
     {
         if (reportId == Guid.Empty)
             return Result<ReportSchedule>.Failure(Rules.MissingReport);
@@ -81,6 +84,7 @@ public sealed class ReportSchedule : AggregateRoot, ITenantEntity
             RecipientId = recipientId,
             FrequencyValue = frequency.Value,
             FormatValue = format.Value,
+            Language = language,
             Time = time,
             Day = frequency == ScheduleFrequency.Daily ? null : day,
             IsActive = true,

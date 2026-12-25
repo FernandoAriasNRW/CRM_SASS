@@ -1,5 +1,6 @@
 using System.Globalization;
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using Microsoft.EntityFrameworkCore;
 using Projects.Infrastructure.Persistence;
 using Reporting.Application.Exports;
@@ -38,7 +39,14 @@ public sealed class ReportEngine(
     IOrganizationTimeZone timeZones,
     ICustomFieldReader customFields) : global::Reporting.Application.Definitions.IReportResolver
 {
+    /// <summary>
+    /// Cómo se leen los valores de un filtro. Es fija y no la del idioma de quien mira: el filtro se
+    /// guarda con el informe, y «01/10/2026» tiene que ser el mismo día para todos.
+    /// </summary>
     private static readonly CultureInfo Spanish = CultureInfo.GetCultureInfo("es-ES");
+
+    /// <summary>Cómo se escriben los números del informe: en el idioma de quien lo lee.</summary>
+    private static CultureInfo Culture => Languages.CurrentCulture;
 
     /// <summary>
     /// La zona horaria de la organización. Agrupar por día o por mes un ticket abierto a las 23:30
@@ -51,10 +59,10 @@ public sealed class ReportEngine(
     private DateTime Local(DateTime utc) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), zone);
 
     /// <summary>Lo que se escribe cuando un grupo no tiene valor: sin responsable, sin fecha.</summary>
-    private const string Unassigned = "(sin asignar)";
+    private static string Unassigned => Texts.Translate("(sin asignar)");
 
     /// <summary>Donde va a parar la cola cuando hay más grupos de los que caben.</summary>
-    private const string Others = "Otros";
+    private static string Others => Texts.Translate("Otros");
 
     /// <summary>Lo que se escribe cuando no hay nada que promediar. Nunca un cero.</summary>
     private const string NoData = "—";
@@ -286,7 +294,7 @@ public sealed class ReportEngine(
                 "project" => projectNames.GetValueOrDefault(t.ProjectId, Unassigned),
                 "due_date" => ByDate(t.DueDate.ToDateTime(TimeOnly.MinValue), d.Granularity),
                 "created_at" => ByDate(Local(t.CreatedAtUtc), d.Granularity),
-                "estimated_hours" => t.EstimatedHours.ToString("0.##", Spanish),
+                "estimated_hours" => t.EstimatedHours.ToString("0.##", Culture),
                 var key when ReportCatalog.CustomFieldId(key) is not null => t.Id.ToString(),
                 _ => throw new InvalidOperationException($"No sé agrupar tareas por «{field}»")
             });
@@ -429,7 +437,7 @@ public sealed class ReportEngine(
     private ReportTable Compose(
         string title, ReportDefinition d, DataSource dataSource, List<RawRow> raw, string? groupLabel = null)
     {
-        groupLabel ??= dataSource.Field(d.GroupBy)!.Name;
+        groupLabel ??= Texts.Translate(dataSource.Field(d.GroupBy)!.Name);
         var measure = dataSource.Measure(d.Measure)!;
         var isAverage = d.Measure.StartsWith("avg_", StringComparison.OrdinalIgnoreCase);
 
@@ -495,14 +503,14 @@ public sealed class ReportEngine(
             [
                 g.Group,
                 // La raya y no el cero cuando no hay nada que promediar. Ver arriba.
-                g.Value is null ? NoData : g.Value.Value.ToString("0.##", Spanish)
+                g.Value is null ? NoData : g.Value.Value.ToString("0.##", Culture)
             ])
             .ToList();
 
         return new ReportTable(
             title,
             Subtitle(d, dataSource, measure, raw.Count, trimmed, groupLabel),
-            [groupLabel, measure.Name],
+            [groupLabel, Texts.Translate(measure.Name)],
             rows);
     }
 
@@ -557,7 +565,7 @@ public sealed class ReportEngine(
         // nada que promediar, que no es lo mismo que cero.
         string Cell(string group, string serie) =>
             cells.TryGetValue((group, serie), out var value) && value is not null
-                ? value.Value.ToString("0.##", Spanish)
+                ? value.Value.ToString("0.##", Culture)
                 : isAverage ? NoData : "0";
 
         var rows = groups
@@ -567,7 +575,8 @@ public sealed class ReportEngine(
         return new ReportTable(
             title,
             Subtitle(d, dataSource, measure, raw.Count, trimmed, groupLabel)
-                + $" · apilado por {(dataSource.Field(d.StackBy)?.Name ?? d.StackBy!).ToLowerInvariant()}",
+                + " · " + Texts.Format("apilado por {0}",
+                    Texts.Translate(dataSource.Field(d.StackBy)?.Name ?? d.StackBy!).ToLowerInvariant()),
             [groupLabel, .. series],
             rows);
     }
@@ -596,32 +605,36 @@ public sealed class ReportEngine(
     {
         var parts = new List<string>
         {
-            dataSource.Name,
-            $"agrupado por {groupLabel.ToLowerInvariant()}",
-            measure.Name.ToLowerInvariant()
+            Texts.Translate(dataSource.Name),
+            Texts.Format("agrupado por {0}", groupLabel.ToLowerInvariant()),
+            Texts.Translate(measure.Name).ToLowerInvariant()
         };
 
         if (d.AppliedFilters.Count > 0)
         {
             var filters = d.AppliedFilters.Select(f =>
             {
-                var field = dataSource.Field(f.Field)?.Name ?? f.Field;
+                var field = Texts.Translate(dataSource.Field(f.Field)?.Name ?? f.Field);
                 var op = ReportCatalog.Operator(f.Operator);
+                var condition = op is null ? f.Operator : Texts.Translate(op.Name).ToLowerInvariant();
                 return op?.NeedsValue == false
-                    ? $"{field} {op.Name.ToLowerInvariant()}"
-                    : $"{field} {op?.Name.ToLowerInvariant() ?? f.Operator} {f.Value}";
+                    ? $"{field} {condition}"
+                    : $"{field} {condition} {f.Value}";
             });
 
-            parts.Add("filtrado por " + string.Join(" y ", filters));
+            parts.Add(Texts.Format("filtrado por {0}",
+                filters.Aggregate((left, right) => Texts.Format("{0} y {1}", left, right))));
         }
 
-        parts.Add($"sobre {rows:N0} filas");
+        parts.Add(Texts.Format("sobre {0:N0} filas", rows));
 
         if (trimmed)
-            parts.Add($"sólo los {d.EffectiveGroups} mayores");
+            parts.Add(Texts.Format("sólo los {0} mayores", d.EffectiveGroups));
 
-        return string.Join(" · ", parts)
-               + $" · Generado el {Local(timeProvider.GetUtcNow().UtcDateTime).ToString("dd/MM/yyyy HH:mm", Spanish)} ({zone.Id})";
+        parts.Add(Texts.Format("Generado el {0} ({1})",
+            Local(timeProvider.GetUtcNow().UtcDateTime).ToString($"{ReportData.DateFormat} HH:mm", Culture), zone.Id));
+
+        return string.Join(" · ", parts);
     }
 
     #endregion
@@ -908,11 +921,11 @@ public sealed class ReportEngine(
     /// </summary>
     private static string ByDate(DateTime date, string? granularity) => granularity switch
     {
-        "day" => date.ToString("yyyy-MM-dd", Spanish),
+        "day" => date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
         "week" => $"{ISOWeek.GetYear(date)}-S{ISOWeek.GetWeekOfYear(date):00}",
-        "month" => date.ToString("yyyy-MM", Spanish),
-        "year" => date.ToString("yyyy", Spanish),
-        _ => date.ToString("yyyy-MM", Spanish)
+        "month" => date.ToString("yyyy-MM", CultureInfo.InvariantCulture),
+        "year" => date.ToString("yyyy", CultureInfo.InvariantCulture),
+        _ => date.ToString("yyyy-MM", CultureInfo.InvariantCulture)
     };
 
     private static string ByDate(DateOnly date, string? granularity)

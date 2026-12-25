@@ -1,3 +1,4 @@
+using BuildingBlocks.Application.Localization;
 using System.Globalization;
 using System.Text;
 using ClosedXML.Excel;
@@ -92,7 +93,7 @@ public sealed class ExcelWriter : IReportWriter
     private static string ValidSheetName(string title)
     {
         var clean = new string(title.Where(c => !"[]:*?/\\".Contains(c)).ToArray()).Trim();
-        if (string.IsNullOrWhiteSpace(clean)) clean = "Informe";
+        if (string.IsNullOrWhiteSpace(clean)) clean = Texts.Translate("Informe");
         return clean.Length > 31 ? clean[..31] : clean;
     }
 }

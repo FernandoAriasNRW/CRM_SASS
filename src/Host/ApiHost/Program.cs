@@ -57,7 +57,11 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-// Debe ir lo primero del pipeline para capturar cualquier excepción posterior.
+// Antes que el manejador de errores: lo que ponga un middleware de dentro ya no está puesto cuando
+// la excepción vuelve hasta él, y los errores saldrían siempre en español.
+app.UseRequestLanguage();
+
+// Debe ir delante de todo lo que pueda fallar, para capturar cualquier excepción posterior.
 app.UseExceptionHandler();
 
 app.UseResponseCompression();

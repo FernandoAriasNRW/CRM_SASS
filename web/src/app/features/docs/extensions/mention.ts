@@ -178,7 +178,7 @@ function renderDropdown() {
     if (candidates.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'px-2 py-1.5 text-sm text-muted-foreground';
-      empty.textContent = 'Nada que mencionar';
+      empty.textContent = $localize`Nada que mencionar`;
       box.appendChild(empty);
       return;
     }

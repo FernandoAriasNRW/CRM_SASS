@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+using BuildingBlocks.Application.Localization;
 using Automations.Application.Abstractions;
 using Automations.Domain.Entities;
 using BuildingBlocks.Application.Abstractions;
@@ -76,7 +78,7 @@ public sealed record GetAutomationRulesQuery(Guid TenantId) : IQuery<IReadOnlyLi
 public sealed record ExecutionDto(
     Guid EntityId,
     string Outcome,
-    string? Detail,
+    [property: JsonConverter(typeof(TranslatedTextConverter))] string? Detail,
     DateTime AtUtc);
 
 /// <summary>

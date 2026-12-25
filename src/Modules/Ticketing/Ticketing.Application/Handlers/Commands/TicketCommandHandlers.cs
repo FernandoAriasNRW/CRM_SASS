@@ -17,7 +17,7 @@ public sealed class CreateTicketHandler(
   {
     var priority = TicketPriority.FromName<TicketPriority>(request.Priority);
     if (priority is null)
-      return Result<Ticket>.Failure("Invalid priority");
+      return Result<Ticket>.Failure("La prioridad no es válida");
 
     var ticketResult = Ticket.Create(timeProvider.GetUtcNow().UtcDateTime, request.TenantId, request.CustomerId,
         request.Title, request.Description, priority);
@@ -56,14 +56,14 @@ public sealed class UpdateTicketHandler(
   {
     var ticket = await repository.GetByIdAsync(request.TenantId, request.TicketId, cancellationToken);
     if (ticket is null)
-      return Result<bool>.Failure("Ticket not found");
+      return Result<bool>.Failure("Ticket no encontrado");
 
     TicketPriority? priority = null;
     if (!string.IsNullOrWhiteSpace(request.Priority))
     {
       priority = TicketPriority.FromName<TicketPriority>(request.Priority);
       if (priority is null)
-        return Result<bool>.Failure($"Invalid priority: {request.Priority}");
+        return Result<bool>.Failure($"La prioridad no es válida: {request.Priority}");
     }
 
     // Se valida el estado **antes** de tocar nada. Si se aplicaran los campos uno a uno y el
@@ -74,7 +74,7 @@ public sealed class UpdateTicketHandler(
     {
       status = TicketStatus.FromName<TicketStatus>(request.Status);
       if (status is null)
-        return Result<bool>.Failure($"Invalid status: {request.Status}");
+        return Result<bool>.Failure($"El estado no es válido: {request.Status}");
     }
 
     // El equipo tiene que existir en la organización. Ticketing no ve el módulo de equipos y
@@ -84,7 +84,7 @@ public sealed class UpdateTicketHandler(
     if (request.TeamId is { } teamId && teamId != Guid.Empty
         && teamId != ticket.TeamId
         && await teams.GetMemberIdsAsync(request.TenantId, teamId, cancellationToken) is null)
-      return Result<bool>.Failure("Team not found");
+      return Result<bool>.Failure("Equipo no encontrado");
 
     var updated = ticket.Update(request.Title, request.Description, priority);
     if (updated.IsFailure)
@@ -95,7 +95,7 @@ public sealed class UpdateTicketHandler(
       // Por el método del dominio, no asignando el valor: es el que levanta el evento que
       // disparan las automatizaciones y las notificaciones de «tu ticket cambió de estado».
       if (!ticket.ChangeStatus(timeProvider.GetUtcNow().UtcDateTime, status))
-        return Result<bool>.Failure($"Cannot transition from {ticket.Status.Name} to {request.Status}");
+        return Result<bool>.Failure($"Un ticket no puede pasar de «{ticket.Status.Name}» a «{request.Status}»");
     }
 
     if (request.Classification is not null)
@@ -141,15 +141,15 @@ public sealed class ChangeTicketStatusHandler(
   {
     var ticket = await repository.GetByIdAsync(request.TenantId, request.TicketId, cancellationToken);
     if (ticket is null)
-      return Result<bool>.Failure("Ticket not found");
+      return Result<bool>.Failure("Ticket no encontrado");
 
     var newStatus = TicketStatus.FromName<TicketStatus>(request.NewStatus);
     if (newStatus is null)
-      return Result<bool>.Failure("Invalid status");
+      return Result<bool>.Failure("El estado no es válido");
 
     // Domain method validates transition rules and raises TicketStatusChangedEvent
     if (!ticket.ChangeStatus(timeProvider.GetUtcNow().UtcDateTime, newStatus))
-      return Result<bool>.Failure($"Cannot transition from {ticket.Status.Name} to {request.NewStatus}");
+      return Result<bool>.Failure($"Un ticket no puede pasar de «{ticket.Status.Name}» a «{request.NewStatus}»");
 
     await repository.UpdateAsync(ticket, cancellationToken);
     await unitOfWork.SaveChangesAndDispatchAsync(cancellationToken);
@@ -165,7 +165,7 @@ public sealed class AssignTicketHandler(
   {
     var ticket = await repository.GetByIdAsync(request.TenantId, request.TicketId, cancellationToken);
     if (ticket is null)
-      return Result<bool>.Failure("Ticket not found");
+      return Result<bool>.Failure("Ticket no encontrado");
 
     // Domain method raises TicketAssignedEvent
     ticket.AssignTo(request.AgentId);
@@ -185,10 +185,10 @@ public sealed class CloseTicketHandler(
   {
     var ticket = await repository.GetByIdAsync(request.TenantId, request.TicketId, cancellationToken);
     if (ticket is null)
-      return Result<bool>.Failure("Ticket not found");
+      return Result<bool>.Failure("Ticket no encontrado");
 
     if (!ticket.ChangeStatus(timeProvider.GetUtcNow().UtcDateTime, TicketStatus.Closed))
-      return Result<bool>.Failure("Cannot close ticket in current status");
+      return Result<bool>.Failure("El ticket no se puede cerrar en su estado actual");
 
     await repository.UpdateAsync(ticket, cancellationToken);
     await unitOfWork.SaveChangesAndDispatchAsync(cancellationToken);

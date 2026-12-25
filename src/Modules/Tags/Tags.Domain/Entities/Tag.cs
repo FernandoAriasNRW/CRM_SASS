@@ -31,7 +31,7 @@ public sealed class Tag : AggregateRoot, ITenantEntity
         Guid? externalReferenceId = null, string? builtInKey = null, Guid? createdBy = null)
     {
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Tag name is required");
+            throw new ArgumentException("El nombre de la etiqueta es obligatorio");
 
         return new Tag
         {
@@ -52,7 +52,7 @@ public sealed class Tag : AggregateRoot, ITenantEntity
     public void Edit(string name, string colorHex, string category)
     {
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Tag name is required");
+            throw new ArgumentException("El nombre de la etiqueta es obligatorio");
 
         if (IsAutomatic || TagCategory.IsAutomatic(category))
             throw new InvalidOperationException("Las etiquetas de equipos y proyectos siguen a su equipo o proyecto y no se editan a mano");

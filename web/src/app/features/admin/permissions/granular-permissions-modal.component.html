@@ -11,10 +11,10 @@
           <h3 class="text-base font-bold text-foreground dark:text-white flex items-center gap-2">
             <span i18n>Ajuste de Permisos Granulares</span>
             <span class="px-2 py-0.5 text-xs rounded-md bg-primary-subtle text-primary-subtle-fg font-semibold border border-primary">
-              {{ targetType() }}: {{ targetName() }}
+              {{ targetLabel() }}: {{ targetName() }}
             </span>
           </h3>
-          <p class="text-xs text-muted-foreground">Define los niveles de acceso a recursos para este {{ targetType().toLowerCase() }}</p>
+          <p class="text-xs text-muted-foreground">{{ subtitle() }}</p>
         </div>
       </div>
       
@@ -70,7 +70,7 @@
                 [class.text-muted-foreground]="resource.level !== 'Full'"
                 [class.dark:text-muted-foreground]="resource.level !== 'Full'"
                 class="px-2.5 py-1 text-xs font-semibold rounded-md transition-all hover:text-primary dark:hover:text-primary-subtle-fg" i18n>
-                Full
+                Total
               </button>
 
               <button 

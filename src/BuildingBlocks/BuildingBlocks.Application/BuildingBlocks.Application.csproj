@@ -18,4 +18,9 @@
     <ProjectReference Include="..\BuildingBlocks.Domain\BuildingBlocks.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- La versión en inglés de los textos de la API. Ver Localization/Texts.cs. -->
+    <EmbeddedResource Include="Localization\messages.en.json" LogicalName="messages.en.json" WithCulture="false" />
+  </ItemGroup>
+
 </Project>

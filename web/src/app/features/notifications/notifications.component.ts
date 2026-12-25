@@ -17,6 +17,7 @@ import { mentionLink } from '../../shared/utils/comment-mentions';
 import { WebPushService } from '../../shared/services/web-push.service';
 import { NotificationPreferencesComponent } from '../../shared/ui/notification-preferences.component';
 import { AuthSignalStore } from '../../core/auth-signal.store';
+import { currentLanguage } from '../../core/language';
 
 @Component({
   selector: 'app-notifications',
@@ -280,7 +281,7 @@ export class NotificationsComponent implements OnInit, OnDestroy {
     if (minutes < 60) return $localize`Hace ${minutes} min`;
     if (hours < 24) return $localize`Hace ${hours} h`;
     if (days < 7) return $localize`Hace ${days} días`;
-    return date.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+    return date.toLocaleDateString(currentLanguage(), { day: '2-digit', month: 'short' });
   }
 
   @HostListener('document:click', ['$event'])

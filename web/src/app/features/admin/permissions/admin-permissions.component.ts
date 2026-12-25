@@ -50,8 +50,8 @@ export class AdminPermissionsComponent implements OnInit {
   matrix = signal<RoleMatrixRow[]>([
     {
       key: 'Project',
-      name: 'Proyectos & Espacios',
-      description: 'Crear, editar, eliminar y configurar proyectos del workspace',
+      name: $localize`Proyectos & Espacios`,
+      description: $localize`Crear, editar, eliminar y configurar proyectos del workspace`,
       icon: 'lucideFolderKanban',
       adminLevel: 'Full',
       memberLevel: 'Full',
@@ -59,8 +59,8 @@ export class AdminPermissionsComponent implements OnInit {
     },
     {
       key: 'Task',
-      name: 'Tareas & Elementos',
-      description: 'Creación, edición de estado, asignaciones y comentarios',
+      name: $localize`Tareas & Elementos`,
+      description: $localize`Creación, edición de estado, asignaciones y comentarios`,
       icon: 'lucideCheckSquare',
       adminLevel: 'Full',
       memberLevel: 'Full',
@@ -68,8 +68,8 @@ export class AdminPermissionsComponent implements OnInit {
     },
     {
       key: 'Ticket',
-      name: 'Tickets & Soporte',
-      description: 'Abrir, asignar, cambiar de estado y cerrar tickets',
+      name: $localize`Tickets & Soporte`,
+      description: $localize`Abrir, asignar, cambiar de estado y cerrar tickets`,
       icon: 'lucideCheckSquare',
       adminLevel: 'Full',
       memberLevel: 'Edit',
@@ -77,8 +77,8 @@ export class AdminPermissionsComponent implements OnInit {
     },
     {
       key: 'Document',
-      name: 'Documentación & Wikis',
-      description: 'Creación, edición y compartido de documentos TippTap',
+      name: $localize`Documentación & Wikis`,
+      description: $localize`Creación, edición y compartido de documentos TippTap`,
       icon: 'lucideFileText',
       adminLevel: 'Full',
       memberLevel: 'Full',
@@ -86,8 +86,8 @@ export class AdminPermissionsComponent implements OnInit {
     },
     {
       key: 'Webhook',
-      name: 'Webhooks & Integraciones API',
-      description: 'Configuración de webhooks, llaves HMAC y eventos de integración',
+      name: $localize`Webhooks & Integraciones API`,
+      description: $localize`Configuración de webhooks, llaves HMAC y eventos de integración`,
       icon: 'lucideWebhook',
       adminLevel: 'Full',
       memberLevel: 'View',
@@ -95,8 +95,8 @@ export class AdminPermissionsComponent implements OnInit {
     },
     {
       key: 'Team',
-      name: 'Gestión de Equipos & Miembros',
-      description: 'Creación de equipos y asignación de usuarios',
+      name: $localize`Gestión de Equipos & Miembros`,
+      description: $localize`Creación de equipos y asignación de usuarios`,
       icon: 'lucideUsers',
       adminLevel: 'Full',
       memberLevel: 'View',
@@ -104,8 +104,8 @@ export class AdminPermissionsComponent implements OnInit {
     },
     {
       key: 'Report',
-      name: 'Reportes & Analíticas',
-      description: 'Acceso a tableros de métricas y exportaciones',
+      name: $localize`Reportes & Analíticas`,
+      description: $localize`Acceso a tableros de métricas y exportaciones`,
       icon: 'lucideBarChart3',
       adminLevel: 'Full',
       memberLevel: 'View',
@@ -113,8 +113,8 @@ export class AdminPermissionsComponent implements OnInit {
     },
     {
       key: 'Settings',
-      name: 'Configuración Global del Workspace',
-      description: 'Ajustes del tenant, seguridad y facturación',
+      name: $localize`Configuración Global del Workspace`,
+      description: $localize`Ajustes del tenant, seguridad y facturación`,
       icon: 'lucideSettings',
       adminLevel: 'Full',
       memberLevel: 'None',
@@ -189,17 +189,17 @@ export class AdminPermissionsComponent implements OnInit {
         this.api.post('/permissions', guestPayload).subscribe({
           next: () => {
             this.saving.set(false);
-            this.successMsg.set('Matriz de permisos de roles actualizada correctamente');
+            this.successMsg.set($localize`Matriz de permisos de roles actualizada correctamente`);
           },
           error: (err) => {
             this.saving.set(false);
-            this.errorMsg.set(err?.error || 'Error al guardar permisos de invitados');
+            this.errorMsg.set(err?.error || $localize`Error al guardar permisos de invitados`);
           }
         });
       },
       error: (err) => {
         this.saving.set(false);
-        this.errorMsg.set(err?.error || 'Error al guardar permisos de miembros');
+        this.errorMsg.set(err?.error || $localize`Error al guardar permisos de miembros`);
       }
     });
   }

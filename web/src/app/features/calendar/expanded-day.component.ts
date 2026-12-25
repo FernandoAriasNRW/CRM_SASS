@@ -6,6 +6,7 @@ import {
 } from '@ng-icons/lucide';
 
 import type { DailyAgenda, AgendaItem } from './calendar.service';
+import { currentLanguage } from '../../core/language';
 
 /** Una franja horaria del día, con lo que cae dentro. */
 interface HourSlot {
@@ -118,7 +119,7 @@ export class ExpandedDayComponent {
   readonly hourContextMenu = output<{ mouseEvent: MouseEvent; hour: number }>();
 
   readonly dayLabel = computed(() =>
-    new Date(this.agenda().day + 'T12:00:00').toLocaleDateString('es', {
+    new Date(this.agenda().day + 'T12:00:00').toLocaleDateString(currentLanguage(), {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     }));
 
@@ -133,12 +134,12 @@ export class ExpandedDayComponent {
 
     // Se dice sólo lo que hay. «0 tickets» es ruido que hay que leer para descubrir que no dice
     // nada; un día sin nada lo dice con una frase entera.
-    if (a.events.length) parts.push(`${a.events.length} evento${a.events.length > 1 ? 's' : ''}`);
-    if (a.tasksDue.length) parts.push(`${a.tasksDue.length} tarea${a.tasksDue.length > 1 ? 's' : ''} que vence${a.tasksDue.length > 1 ? 'n' : ''}`);
-    if (a.ticketsOpened.length) parts.push(`${a.ticketsOpened.length} ticket${a.ticketsOpened.length > 1 ? 's' : ''}`);
-    if (a.projectsEnding.length) parts.push(`${a.projectsEnding.length} proyecto${a.projectsEnding.length > 1 ? 's' : ''} que termina${a.projectsEnding.length > 1 ? 'n' : ''}`);
+    if (a.events.length) parts.push(a.events.length === 1 ? $localize`1 evento` : $localize`${a.events.length}:cuantos: eventos`);
+    if (a.tasksDue.length) parts.push(a.tasksDue.length === 1 ? $localize`1 tarea que vence` : $localize`${a.tasksDue.length}:cuantos: tareas que vencen`);
+    if (a.ticketsOpened.length) parts.push(a.ticketsOpened.length === 1 ? $localize`1 ticket` : $localize`${a.ticketsOpened.length}:cuantos: tickets`);
+    if (a.projectsEnding.length) parts.push(a.projectsEnding.length === 1 ? $localize`1 proyecto que termina` : $localize`${a.projectsEnding.length}:cuantos: proyectos que terminan`);
 
-    return parts.length ? parts.join(' · ') : 'Nada en el calendario este día';
+    return parts.length ? parts.join(' · ') : $localize`Nada en el calendario este día`;
   });
 
   /**

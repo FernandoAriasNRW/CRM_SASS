@@ -1,3 +1,4 @@
+using BuildingBlocks.Application.Localization;
 using Microsoft.EntityFrameworkCore;
 using Projects.Infrastructure.Persistence;
 using Reporting.Application.Abstractions;
@@ -164,7 +165,7 @@ public sealed class DashboardQueries(
             .Where(t => t.TenantId == tenantId && t.ProjectId == projectId)
             .ToListAsync(cancellationToken);
 
-        string projectName = project?.Name.Value ?? "Proyecto";
+        string projectName = project?.Name.Value ?? Texts.Translate("Proyecto");
         int totalTasks = pTasks.Count;
 
         // Lo que había aquí no era un diagrama de quemado: era una recta inventada.

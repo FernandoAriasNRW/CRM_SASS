@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { PaginationComponent } from '../pagination.component';
 import { ButtonComponent } from '../button.component';
 import { UserAvatarComponent } from '../user-avatar.component';
+import { currentLanguage } from '../../../core/language';
 
 export interface ColumnDef {
   key: string;
@@ -106,16 +107,16 @@ export interface TableState {
                   </div>
                   <!-- Add Custom Column -->
                   <div class="p-3 border-t border-border bg-muted dark:bg-muted/50 shrink-0">
-                    <h4 class="font-medium text-xs text-muted-foreground mb-2 uppercase tracking-wider">Añadir Columna</h4>
+                    <h4 class="font-medium text-xs text-muted-foreground mb-2 uppercase tracking-wider" i18n>Añadir Columna</h4>
                     <div class="flex flex-col gap-2">
                       <select [ngModel]="customColumnKey()" (ngModelChange)="customColumnKey.set($event)" class="w-full px-2 py-1.5 text-sm bg-white dark:bg-muted border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary">
-                        <option value="">Selecciona Propiedad...</option>
+                        <option value="" i18n>Selecciona Propiedad...</option>
                         @for (key of availableColumns(); track key) {
                           <option [value]="key">{{ key }}</option>
                         }
                       </select>
-                      <input type="text" [ngModel]="customColumnLabel()" (ngModelChange)="customColumnLabel.set($event)" placeholder="Etiqueta visible (ej. Cliente)" class="w-full px-2 py-1.5 text-sm bg-white dark:bg-muted border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary" />
-                      <button (click)="addCustomColumn()" [disabled]="!customColumnKey() || !customColumnLabel()" class="w-full py-1.5 bg-primary text-white text-sm rounded-md hover:bg-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1">
+                      <input type="text" [ngModel]="customColumnLabel()" (ngModelChange)="customColumnLabel.set($event)" i18n-placeholder placeholder="Etiqueta visible (ej. Cliente)" class="w-full px-2 py-1.5 text-sm bg-white dark:bg-muted border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary" />
+                      <button (click)="addCustomColumn()" [disabled]="!customColumnKey() || !customColumnLabel()" class="w-full py-1.5 bg-primary text-white text-sm rounded-md hover:bg-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1" i18n>
                         Añadir Columna
                       </button>
                     </div>
@@ -233,7 +234,7 @@ export interface TableState {
                   <td [attr.colspan]="visibleColumns().length + (hasActions ? 1 : 0)" class="px-4 py-8 text-center border-b border-border dark:border-border/50">
                     <div class="flex flex-col items-center justify-center gap-3">
                       <div class="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-                      <span class="text-sm text-muted-foreground">Loading data...</span>
+                      <span class="text-sm text-muted-foreground" i18n>Cargando datos...</span>
                     </div>
                   </td>
                 </tr>
@@ -243,8 +244,8 @@ export interface TableState {
                   <td [attr.colspan]="visibleColumns().length + (hasActions ? 1 : 0)" class="px-6 py-16 text-center">
                     <div class="flex flex-col items-center justify-center gap-2 text-muted-foreground">
                       <ng-icon name="lucideSearch" class="w-12 h-12 mb-2 opacity-50"></ng-icon>
-                      <p class="text-lg font-medium text-foreground dark:text-white">No results found</p>
-                      <p class="text-sm">Try adjusting your filters or search term.</p>
+                      <p class="text-lg font-medium text-foreground dark:text-white" i18n>Sin resultados</p>
+                      <p class="text-sm" i18n>Prueba a cambiar los filtros o la búsqueda.</p>
                     </div>
                   </td>
                 </tr>
@@ -550,11 +551,13 @@ export class DataTableComponent<T extends object = Record<string, unknown>> impl
       // Se comprueba el tipo antes de construir la fecha: con `any` esto aceptaba
       // cualquier cosa y producía «Invalid Date» en pantalla sin avisar.
       if (typeof val === 'string' || typeof val === 'number' || val instanceof Date) {
-        return new Date(val).toLocaleDateString();
+        return new Date(val).toLocaleDateString(currentLanguage());
       }
       return '-';
     }
 
-    return String(val);
+    // Una columna con opciones guarda la clave del servidor: se enseña su nombre.
+    const text = String(val);
+    return col.options?.find(option => option.value === text)?.label ?? text;
   }
 }

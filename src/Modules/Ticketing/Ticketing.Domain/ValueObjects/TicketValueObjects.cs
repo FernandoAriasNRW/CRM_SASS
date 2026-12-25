@@ -13,13 +13,13 @@ public sealed class TicketTitle : ValueObject
   public static Result<TicketTitle> Create(string title)
   {
     if (string.IsNullOrWhiteSpace(title))
-      return Result<TicketTitle>.Failure("Title is required");
+      return Result<TicketTitle>.Failure("El título es obligatorio");
 
     if (title.Length < 5)
-      return Result<TicketTitle>.Failure("Title must be at least 5 characters");
+      return Result<TicketTitle>.Failure("El título debe tener al menos 5 caracteres");
 
     if (title.Length > 200)
-      return Result<TicketTitle>.Failure("Title must not exceed 200 characters");
+      return Result<TicketTitle>.Failure("El título no puede pasar de 200 caracteres");
 
     return Result<TicketTitle>.Success(new TicketTitle(title));
   }

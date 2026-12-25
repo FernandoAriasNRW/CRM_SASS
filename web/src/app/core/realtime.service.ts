@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import * as signalR from '@microsoft/signalr';
 import { Subject } from 'rxjs';
 import { AuthSignalStore } from './auth-signal.store';
+import { currentLanguage } from './language';
 import type { NotificationDto } from '../state/notifications/notifications.state';
 
 /** Los avisos llegan con la misma forma que en la lista: ver `fromApi`. */
@@ -24,7 +25,7 @@ export class RealtimeService {
     if (this.hub?.state === signalR.HubConnectionState.Connected) return;
 
     this.hub = new signalR.HubConnectionBuilder()
-      .withUrl('/hubs/notifications', {
+      .withUrl(`/hubs/notifications?language=${currentLanguage()}`, {
         accessTokenFactory: () => this.authStore.getAccessToken() ?? '',
       })
       .withAutomaticReconnect()

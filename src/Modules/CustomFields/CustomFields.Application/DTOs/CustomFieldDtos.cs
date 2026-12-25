@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+using BuildingBlocks.Application.Localization;
 namespace CustomFields.Application.DTOs;
 
 public sealed record CustomFieldDefinitionDto(
@@ -30,5 +32,5 @@ public sealed record CustomFieldValueDto(
     /// Por qué este campo calculado no tiene valor, si es el caso. Un hueco por falta de datos
     /// NO llena esto: eso es normal y se distingue de una fórmula rota.
     /// </summary>
-    string? Error = null
+    [property: JsonConverter(typeof(TranslatedTextConverter))] string? Error = null
 );

@@ -35,7 +35,7 @@
         class="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-muted border border-border rounded-lg text-foreground focus:outline-none focus:ring-1 focus:ring-primary">
     </div>
 
-    <span class="text-xs text-muted-foreground">{{ filteredTeams().length }} equipos registrados</span>
+    <span class="text-xs text-muted-foreground" i18n>{filteredTeams().length, plural, =1 {1 equipo registrado} other {{{ filteredTeams().length }} equipos registrados}}</span>
   </div>
 
   @if (error()) {
@@ -58,7 +58,7 @@
               </div>
               <div>
                 <h3 class="font-bold text-sm text-foreground group-hover:text-primary transition-colors">{{ team.name }}</h3>
-                <span class="text-[11px] text-muted-foreground">{{ team.memberCount }} miembros</span>
+                <span class="text-[11px] text-muted-foreground" i18n>{team.memberCount, plural, =1 {1 miembro} other {{{ team.memberCount }} miembros}}</span>
               </div>
             </div>
 
@@ -73,7 +73,7 @@
           </div>
 
           <p class="text-xs text-muted-foreground line-clamp-2 mb-4">
-            {{ team.description || 'Sin descripción asignada.' }}
+            @if (team.description; as value) { {{ value }} } @else { <span i18n>Sin descripción asignada.</span> }
           </p>
         </div>
 
@@ -98,7 +98,7 @@
       <p class="text-xs text-muted-foreground mb-4" i18n>Crea tu primer equipo para organizar miembros y delegar permisos.</p>
       <button (click)="openCreateModal()" class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary text-white rounded-lg text-xs font-medium transition-colors">
         <ng-icon name="lucidePlus" class="w-4 h-4"></ng-icon>
-        Crear Equipo
+        <span i18n>Crear Equipo</span>
       </button>
     </div>
   }
@@ -108,8 +108,8 @@
 <app-drawer
   [isOpen]="showFormModal()"
   (closed)="closeFormModal()"
-  [title]="editingTeam() ? 'Editar Equipo' : 'Nuevo Equipo'"
-  [subtitle]="editingTeam() ? 'Modifica el nombre, descripción y miembros del equipo' : 'Organiza usuarios en un nuevo equipo de trabajo'"
+  [title]="formTitle()"
+  [subtitle]="formSubtitle()"
   size="md"
 >
   <div class="space-y-4 py-2">

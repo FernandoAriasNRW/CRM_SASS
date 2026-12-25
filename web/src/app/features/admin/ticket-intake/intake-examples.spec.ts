@@ -24,7 +24,7 @@ describe('ticket intake examples', () => {
   it('the form lets the browser set the multipart Content-Type', () => {
     const html = formExample(url, 'tke_x');
 
-    expect(html).toContain('body: new FormData(evento.target)');
+    expect(html).toContain('body: new FormData(event.target)');
     expect(html).not.toContain('Content-Type');
   });
 

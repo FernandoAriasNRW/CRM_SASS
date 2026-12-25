@@ -22,6 +22,7 @@ export interface UserDto {
 }
 
 import { DrawerComponent } from '../../../shared/ui/drawer.component';
+import { roleLabel } from '../role-vocabulary';
 
 @Component({
   selector: 'app-admin-users',
@@ -61,15 +62,15 @@ export class AdminUsersComponent implements OnInit {
   activeViewId = signal<string | null>(null);
 
   tableColumns: ColumnDef[] = this.columnService.buildColumns<UserDto>({
-    name: { label: 'Nombre', type: 'custom' },
-    email: { label: 'Email' },
-    role: { label: 'Rol', type: 'custom' }
+    name: { label: $localize`Nombre`, type: 'custom' },
+    email: { label: $localize`Email` },
+    role: { label: $localize`Rol`, type: 'custom' }
   }, [
-    { key: 'actions', label: 'Acciones', sortable: false, type: 'custom' }
+    { key: 'actions', label: $localize`Acciones`, sortable: false, type: 'custom' }
   ]);
 
   filterFields = computed<FilterField[]>(() => [
-    { key: 'role', label: 'Rol', type: 'select', options: ['Admin', 'Member', 'Guest'].map(r => ({ label: r, value: r })) }
+    { key: 'role', label: $localize`Rol`, type: 'select', options: ['Admin', 'Member', 'Guest'].map(r => ({ label: roleLabel(r), value: r })) }
   ]);
 
   @ViewChild('nameTemplate', { static: true }) nameTemplate!: TemplateRef<any>;
@@ -95,6 +96,16 @@ export class AdminUsersComponent implements OnInit {
   formEmail = '';
   formPassword = '';
   formRole = 'Member';
+
+  readonly formTitle = computed(() =>
+    this.editingUser() ? $localize`Editar Usuario` : $localize`Nuevo Usuario`);
+
+  readonly formSubtitle = computed(() =>
+    this.editingUser()
+      ? $localize`Modifica los datos del usuario y asigna su rol`
+      : $localize`Agrega un nuevo miembro a tu espacio de trabajo`);
+
+  readonly roleLabel = roleLabel;
 
   ngOnInit(): void {
     if (!this.authStore.isAuthenticated() || !this.authStore.isAdmin()) {
@@ -200,7 +211,7 @@ export class AdminUsersComponent implements OnInit {
           this.closeModal();
           this.loadUsers();
         },
-        error: (err) => this.error.set(err.error?.error || 'Error al actualizar usuario')
+        error: (err) => this.error.set(err.error?.error || $localize`Error al actualizar usuario`)
       });
     } else {
       if (!this.formPassword || this.formPassword.length < 6) {
@@ -214,13 +225,13 @@ export class AdminUsersComponent implements OnInit {
           this.closeModal();
           this.loadUsers();
         },
-        error: (err) => this.error.set(err.error?.error || 'Error al crear usuario')
+        error: (err) => this.error.set(err.error?.error || $localize`Error al crear usuario`)
       });
     }
   }
 
   deleteUser(userId: string): void {
-    if (!confirm('¿Estás seguro de eliminar este usuario?')) return;
+    if (!confirm($localize`¿Estás seguro de eliminar este usuario?`)) return;
     this.api.delete(`/users/${userId}`).subscribe({
       next: () => this.users.update(users => users.filter(u => u.id !== userId)),
       error: () => this.error.set($localize`Error al eliminar usuario`)
@@ -238,17 +249,17 @@ export class AdminUsersComponent implements OnInit {
   }
 
   seedDatabase(): void {
-    if (!confirm('¿Estás seguro de generar data falsa? Esto añadirá usuarios, equipos, proyectos y tareas aleatorias a la base de datos.')) return;
+    if (!confirm($localize`¿Estás seguro de generar data falsa? Esto añadirá usuarios, equipos, proyectos y tareas aleatorias a la base de datos.`)) return;
     this.isSeeding.set(true);
     this.api.post('/admin/seed-database', {}).subscribe({
       next: () => {
         this.isSeeding.set(false);
-        alert('Data falsa generada correctamente');
+        alert($localize`Data falsa generada correctamente`);
         this.loadUsers();
       },
       error: (err) => {
         this.isSeeding.set(false);
-        this.error.set(err.error?.error || 'Error al generar data');
+        this.error.set(err.error?.error || $localize`Error al generar data`);
       }
     });
   }

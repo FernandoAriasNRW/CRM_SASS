@@ -506,7 +506,7 @@ export class TaskDetailPanelComponent implements OnInit {
         this.saving.set(false);
         this.updated.emit({ ...this.task(), title: this.title, description: this.description, status: this.status, priority: this.priority, dueDate: this.dueDate, estimatedHours: this.estimatedHours, tagIds: this.tagIds() });
         if (field === 'title') {
-          this.toast.success('Guardado', 'Título actualizado');
+          this.toast.success($localize`Guardado`, $localize`Título actualizado`);
         }
       },
       error: response => {

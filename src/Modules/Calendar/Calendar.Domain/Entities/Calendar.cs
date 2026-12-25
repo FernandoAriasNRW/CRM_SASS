@@ -83,7 +83,7 @@ public sealed class CalendarEvent : AggregateRoot, ITenantEntity, ISoftDeletable
       return Result<CalendarEvent>.Failure(titleResult.Error!);
 
     if (endTime <= startTime)
-      return Result<CalendarEvent>.Failure("End time must be after start time");
+      return Result<CalendarEvent>.Failure("La hora de fin debe ser posterior a la de inicio");
 
     var evt = new CalendarEvent
     {
@@ -111,7 +111,7 @@ public sealed class CalendarEvent : AggregateRoot, ITenantEntity, ISoftDeletable
   public Result<CalendarEvent> Reschedule(DateTime newStartTime, DateTime newEndTime)
   {
     if (newEndTime <= newStartTime)
-      return Result<CalendarEvent>.Failure("End time must be after start time");
+      return Result<CalendarEvent>.Failure("La hora de fin debe ser posterior a la de inicio");
 
     StartTime = newStartTime;
     EndTime = newEndTime;
@@ -195,7 +195,7 @@ public sealed class CalendarEvent : AggregateRoot, ITenantEntity, ISoftDeletable
   public Result<CalendarEvent> Update(string? title, DateTime? startTime, DateTime? endTime, string? description, string? location)
   {
     if (IsDeleted)
-      return Result<CalendarEvent>.Failure("Cannot update a deleted calendar event");
+      return Result<CalendarEvent>.Failure("No se puede actualizar un evento eliminado");
 
     if (!string.IsNullOrWhiteSpace(title))
     {
@@ -209,7 +209,7 @@ public sealed class CalendarEvent : AggregateRoot, ITenantEntity, ISoftDeletable
     var nextStartTime = startTime ?? StartTime;
     var nextEndTime = endTime ?? EndTime;
     if (nextEndTime <= nextStartTime)
-      return Result<CalendarEvent>.Failure("End time must be after start time");
+      return Result<CalendarEvent>.Failure("La hora de fin debe ser posterior a la de inicio");
 
     StartTime = nextStartTime;
     EndTime = nextEndTime;
@@ -227,7 +227,7 @@ public sealed class CalendarEvent : AggregateRoot, ITenantEntity, ISoftDeletable
   public void Restore()
   {
     if (!IsDeleted)
-      throw new InvalidOperationException("The calendar event is not deleted");
+      throw new InvalidOperationException("El evento no está eliminado");
 
     IsDeleted = false;
     DeletedAt = null;

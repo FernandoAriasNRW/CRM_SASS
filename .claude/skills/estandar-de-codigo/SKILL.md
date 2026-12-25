@@ -15,11 +15,25 @@ Esta skill es lo que hay que hacer y lo que hay que comprobar.
 |---|---|
 | **Identificadores** | **Inglés.** Clases, métodos, propiedades, variables, ficheros, carpetas, rutas de la API, campos JSON, tablas y columnas. |
 | **Comentarios, XML docs, `docs/`** | **Español.** Explican el *por qué*; no se traducen. |
-| **Textos de la interfaz** | **Español**, que es el idioma origen del i18n (`web/src/locale/messages.xlf`). |
+| **Textos de la interfaz** | **Español**, que es el idioma origen del i18n (`web/src/locale/messages.xlf`). **Todo texto lleva además su inglés, en el mismo cambio**: ver abajo. |
 
 Un concepto tiene **un solo nombre** en todo el repositorio. Si el nombre que necesitas no está en
 el glosario de `docs/ESTANDAR-DE-CODIGO.md` §3, **añádelo ahí en el mismo cambio**. Traducir el
 mismo concepto de dos maneras en dos módulos es el riesgo real de este trabajo, no traducir mal.
+
+**Español e inglés, siempre los dos.** Dónde va el inglés depende de quién escribe el texto:
+
+- **La web:** `i18n` / `i18n-title` en la plantilla o `$localize` en TypeScript, y su traducción en
+  `web/src/locale/messages.en.xlf`. El lint rechaza un texto sin marcar en una plantilla (no ve los
+  de TypeScript) y la compilación falla si falta una traducción.
+- **La API:** el código sigue en español (`Result.Failure("Ticket no encontrado")`) y el inglés va en
+  `src/BuildingBlocks/BuildingBlocks.Application/Localization/messages.en.json`, con los huecos
+  numerados. No traduzcas al devolver un error: lo hace el borde de la API. Usa `Texts.Format` sólo
+  en lo que se escribe directamente para quien lee, como un informe. Un texto propio dentro de una
+  respuesta correcta lleva `[JsonConverter(typeof(TranslatedTextConverter))]`. `EnglishTextsTests`
+  falla si a alguno le falta el inglés.
+- **Fechas y números** en el idioma de la pantalla: `currentLanguage()` en la web,
+  `Languages.CurrentCulture` en la API.
 
 ## 2. Convenciones que se dan por supuestas
 

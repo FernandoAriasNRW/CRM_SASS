@@ -44,6 +44,13 @@ public sealed class Export : AggregateRoot, ITenantEntity
     public Guid RequestedById { get; private set; }
 
     public int FormatValue { get; private set; }
+
+    /// <summary>
+    /// En qué idioma se escribe el fichero: el de la pantalla de quien lo pidió. Se guarda porque se
+    /// genera después, sin petición de la que sacarlo.
+    /// </summary>
+    public string Language { get; private set; } = string.Empty;
+
     public int StatusValue { get; private set; }
 
     public DateTime RequestedAtUtc { get; private set; }
@@ -66,7 +73,7 @@ public sealed class Export : AggregateRoot, ITenantEntity
 
     public static Result<Export> Request(
         DateTime nowUtc,
-        Guid tenantId, Guid reportId, Guid requestedById, ReportFormat format)
+        Guid tenantId, Guid reportId, Guid requestedById, ReportFormat format, string language)
     {
         if (reportId == Guid.Empty)
             return Result<Export>.Failure(Rules.MissingReport);
@@ -81,6 +88,7 @@ public sealed class Export : AggregateRoot, ITenantEntity
             ReportId = reportId,
             RequestedById = requestedById,
             FormatValue = format.Value,
+            Language = language,
             StatusValue = ExportStatus.Pending.Value,
             RequestedAtUtc = nowUtc
         };

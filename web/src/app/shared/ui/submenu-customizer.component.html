@@ -23,7 +23,7 @@
               
               <div class="flex-1 min-w-0">
                 @if (item.isDivider) {
-                  <span class="text-sm font-semibold text-muted-foreground uppercase tracking-wider">{{ item.label || '--- Separador ---' }}</span>
+                  <span class="text-sm font-semibold text-muted-foreground uppercase tracking-wider">@if (item.label; as value) { {{ value }} } @else { <span i18n>--- Separador ---</span> }</span>
                 } @else {
                   <span class="text-sm font-medium truncate">{{ item.label }}</span>
                   @if (item.route) {
@@ -65,7 +65,7 @@
           </div>
           <button uiButton variant="outline" size="sm" class="w-full" (click)="addCustomLink()" [disabled]="!newLabel || !newRoute">
             <ng-icon name="lucidePlus" size="16" class="mr-2"></ng-icon>
-            Agregar al menú
+            <span i18n>Agregar al menú</span>
           </button>
         </div>
       </div>

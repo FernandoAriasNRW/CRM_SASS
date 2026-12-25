@@ -26,6 +26,17 @@ interface ReportDto {
   tagIds?: string[];
 }
 
+/** Los tipos de informe: la clave que guarda el servidor y cómo se lee. */
+const REPORT_TYPES: { label: string; value: string }[] = [
+  { label: $localize`Resumen de tareas`, value: 'TaskSummary' },
+  { label: $localize`Progreso de Proyectos`, value: 'ProjectProgress' },
+  { label: $localize`Actividad por persona`, value: 'UserActivity' },
+  { label: $localize`Análisis de tickets`, value: 'TicketAnalytics' },
+  { label: $localize`Distribución de Tareas`, value: 'TaskBreakdown' },
+  { label: $localize`Resumen de KPIs`, value: 'KpiSummary' },
+  { label: $localize`Personalizado`, value: 'Custom' },
+];
+
 @Component({
   selector: 'app-reports',
   standalone: true,
@@ -63,27 +74,19 @@ export class ReportsComponent implements OnInit {
   });
 
   tableColumns: ColumnDef[] = this.columnService.buildColumns<ReportDto>({
-    name: { label: 'Nombre' },
-    type: { label: 'Tipo' },
-    format: { label: 'Formato', type: 'custom' },
-    parameters: { label: 'Parámetros', sortable: false },
+    name: { label: $localize`Nombre` },
+    type: { label: $localize`Tipo`, options: REPORT_TYPES },
+    format: { label: $localize`Formato`, type: 'custom' },
+    parameters: { label: $localize`Parámetros`, sortable: false },
     tagIds: { label: $localize`Etiquetas`, type: 'custom', sortable: false }
   }, [
-    { key: 'actions', label: 'Acciones', sortable: false, type: 'custom' }
+    { key: 'actions', label: $localize`Acciones`, sortable: false, type: 'custom' }
   ]);
 
   filterFields = computed<FilterField[]>(() => [
-    // Los valores son los nombres que guarda el servidor. Antes ofrecía «Tasks», «Tickets»,
+    // Los valores (REPORT_TYPES) son los nombres que guarda el servidor. Antes ofrecía «Tasks», «Tickets»,
     // «Sales» y «Activity», que no son tipos de informe: filtrar por cualquiera dejaba la lista vacía.
-    { key: 'type', label: $localize`Tipo`, type: 'select', options: [
-      { label: $localize`Resumen de tareas`, value: 'TaskSummary' },
-      { label: $localize`Progreso de Proyectos`, value: 'ProjectProgress' },
-      { label: $localize`Actividad por persona`, value: 'UserActivity' },
-      { label: $localize`Análisis de tickets`, value: 'TicketAnalytics' },
-      { label: $localize`Distribución de Tareas`, value: 'TaskBreakdown' },
-      { label: $localize`Resumen de KPIs`, value: 'KpiSummary' },
-      { label: $localize`Personalizado`, value: 'Custom' },
-    ] },
+    { key: 'type', label: $localize`Tipo`, type: 'select', options: REPORT_TYPES },
     { key: 'format', label: $localize`Formato`, type: 'select', options: [
       { label: 'PDF', value: 'Pdf' },
       { label: 'Excel', value: 'Excel' },

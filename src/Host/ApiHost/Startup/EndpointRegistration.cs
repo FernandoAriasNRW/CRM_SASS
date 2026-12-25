@@ -1,4 +1,6 @@
 using ApiHost.Calendar;
+using ApiHost.Infrastructure;
+using BuildingBlocks.Application.Localization;
 using Automations.Presentation.Endpoints;
 using Calendar.Presentation.Endpoints;
 using Comments.Presentation.Endpoints;
@@ -14,6 +16,7 @@ using Teams.Presentation.Endpoints;
 using Ticketing.Presentation.Endpoints;
 using Webhook.Presentation.Endpoints;
 using WorkItems.Presentation.Endpoints;
+using Microsoft.AspNetCore.SignalR;
 
 namespace ApiHost.Startup;
 
@@ -30,22 +33,25 @@ public static class EndpointRegistration
 
         app.MapHealthChecks("/health/ready").AllowAnonymous();
 
-        app.MapIdentityEndpoints();
-        app.MapProjectsEndpoints();
-        app.MapWorkItemsEndpoints();
-        app.MapTicketingEndpoints();
-        app.MapNotificationsEndpoints();
-        app.MapCommunicationEndpoints();
-        app.MapCalendarEndpoints();
-        app.MapAgendaEndpoints();
-        app.MapReportingEndpoints();
-        app.MapWebhookEndpoints();
-        app.MapTeamsEndpoints();
-        app.MapTagsEndpoints();
-        app.MapCustomFieldsEndpoints();
-        app.MapAutomationsEndpoints();
-        app.MapCommentsEndpoints();
-        app.MapDocsEndpoints();
+        // Los módulos responden en español; al salir, el mensaje pasa al idioma de quien pregunta.
+        var api = app.MapGroup("").AddEndpointFilter<TranslatedErrorsFilter>();
+
+        api.MapIdentityEndpoints();
+        api.MapProjectsEndpoints();
+        api.MapWorkItemsEndpoints();
+        api.MapTicketingEndpoints();
+        api.MapNotificationsEndpoints();
+        api.MapCommunicationEndpoints();
+        api.MapCalendarEndpoints();
+        api.MapAgendaEndpoints();
+        api.MapReportingEndpoints();
+        api.MapWebhookEndpoints();
+        api.MapTeamsEndpoints();
+        api.MapTagsEndpoints();
+        api.MapCustomFieldsEndpoints();
+        api.MapAutomationsEndpoints();
+        api.MapCommentsEndpoints();
+        api.MapDocsEndpoints();
 
         // Sembrar la demostración a mano. No existe salvo que la configuración lo pida
         // (`DemoData:AllowSeedEndpoint`), en cualquier entorno, y exige rol Admin. Antes dependía
@@ -56,7 +62,7 @@ public static class EndpointRegistration
             app.MapPost("/api/v1/admin/seed-database", async (Services.DataSeederService seeder, CancellationToken ct) =>
             {
                 await seeder.SeedAllAsync(ct);
-                return Results.Ok(new { Message = "Database seeded successfully" });
+                return Results.Ok(new { Message = Texts.Translate("Datos de demostración sembrados") });
             })
             .RequireAuthorization(policy => policy.RequireRole("Admin"))
             .WithName("SeedDatabase")
@@ -76,6 +82,23 @@ public static class EndpointRegistration
 /// <b>Exige sesión.</b> No la pedía, y no importaba porque nadie empujaba nada por aquí. Ahora cada
 /// aviso va a su destinatario por su identificador, que SignalR saca del token: sin token no hay
 /// a quién mandarle nada.
+///
+/// La pantalla dice en qué idioma está (<c>?language=en</c>) y la conexión entra en el grupo de esa
+/// persona y ese idioma. Va en la dirección y no en una cabecera porque un WebSocket abierto desde
+/// el navegador no admite cabeceras propias.
 /// </summary>
 [Microsoft.AspNetCore.Authorization.Authorize]
-public class NotificationsHub : Microsoft.AspNetCore.SignalR.Hub { }
+public class NotificationsHub : Hub
+{
+    public static string GroupOf(string userId, string language) => $"notifications:{userId}:{language}";
+
+    public override async Task OnConnectedAsync()
+    {
+        var language = Languages.Normalize(Context.GetHttpContext()?.Request.Query["language"]);
+
+        if (Context.UserIdentifier is { } userId)
+            await Groups.AddToGroupAsync(Context.ConnectionId, GroupOf(userId, language));
+
+        await base.OnConnectedAsync();
+    }
+}

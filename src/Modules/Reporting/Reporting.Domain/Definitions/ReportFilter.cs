@@ -31,9 +31,9 @@ public sealed record ReportFilter(string Field, string Operator, string? Value)
         // ejecutarse.
         if (ReportCatalog.OperatorsFor(field).All(o => o.Key != op.Key))
         {
-            return Result.Failure(
-                $"«{op.Name}» no se puede aplicar a {field.Name}"
-                + (op.ChecksEmptiness ? ", que siempre tiene valor" : $", que es de tipo {field.Type}"));
+            return Result.Failure(op.ChecksEmptiness
+                ? $"«{op.Name}» no se puede aplicar a {field.Name}, que siempre tiene valor"
+                : $"«{op.Name}» no se puede aplicar a {field.Name}, que es de tipo {field.Type}");
         }
 
         if (op.NeedsValue && string.IsNullOrWhiteSpace(Value))

@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Domain;
 using Notifications.Application.Abstractions.Queries;
 using Notifications.Application.Abstractions.Repositories;
@@ -16,7 +17,8 @@ public sealed class GetNotificationsHandler(INotificationQueries queries)
             request.TenantId, request.RecipientId, request.Type, request.Status,
             request.Pagination.Page, request.Pagination.PageSize, ct);
 
-        return Result<PagedResult<NotificationDto>>.Success(result);
+        return Result<PagedResult<NotificationDto>>.Success(PagedResult<NotificationDto>.Create(
+            result.Items.Select(n => n.In(Languages.Current)).ToList(), result.TotalCount, result.Page, result.PageSize));
     }
 }
 
@@ -26,7 +28,7 @@ public sealed class GetNotificationByIdHandler(INotificationQueries queries)
     public async Task<Result<NotificationDto?>> Handle(GetNotificationByIdQuery request, CancellationToken ct)
     {
         var dto = await queries.GetByIdAsync(request.TenantId, request.Id, ct);
-        return Result<NotificationDto?>.Success(dto);
+        return Result<NotificationDto?>.Success(dto?.In(Languages.Current));
     }
 }
 

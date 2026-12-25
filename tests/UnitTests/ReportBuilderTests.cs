@@ -289,7 +289,7 @@ public class ReportScheduleTests
         ScheduleFrequency frequency, string hour = "08:00", int? day = null)
         => ReportSchedule.Create(
             DateTime.UtcNow,
-            Tenant, Report, Person, frequency, ReportFormat.Pdf, TimeOnly.Parse(hour), day).Value!;
+            Tenant, Report, Person, frequency, ReportFormat.Pdf, TimeOnly.Parse(hour), day, "es").Value!;
 
     /// <summary>Un lunes a las 9, para tener una referencia con nombre.</summary>
     private static readonly DateTime MondayAtNine = new(2026, 9, 7, 9, 0, 0);
@@ -419,7 +419,7 @@ public class ReportScheduleTests
         var result = ReportSchedule.Create(
             DateTime.UtcNow,
             Tenant, Report, Person, ScheduleFrequency.Weekly, ReportFormat.Pdf,
-            new TimeOnly(8, 0), day: null);
+            new TimeOnly(8, 0), day: null, "es");
 
         result.Error.Should().Be(ReportSchedule.Rules.MissingDay);
     }
@@ -430,7 +430,7 @@ public class ReportScheduleTests
         ReportSchedule.Create(
                 DateTime.UtcNow,
                 Tenant, Report, Person, ScheduleFrequency.Weekly, ReportFormat.Pdf,
-                new TimeOnly(8, 0), day: 8)
+                new TimeOnly(8, 0), day: 8, "es")
             .Error.Should().Be(ReportSchedule.Rules.DayOfWeekOutOfRange);
     }
 
@@ -446,7 +446,7 @@ public class ReportScheduleTests
         ReportSchedule.Create(
                 DateTime.UtcNow,
                 Tenant, Report, Person, ScheduleFrequency.Monthly, ReportFormat.Pdf,
-                new TimeOnly(8, 0), day: 31)
+                new TimeOnly(8, 0), day: 31, "es")
             .Error.Should().Contain("febrero");
     }
 

@@ -6,7 +6,9 @@ Decidido el 17 de septiembre de 2026:
   variables, constantes, ficheros y carpetas, nombres de pruebas, **rutas de la API, campos del
   JSON, tablas y columnas**.
 - **Los comentarios, la documentación XML y `docs/` siguen en español.** Los textos de la interfaz
-  también: el español es el idioma de origen del i18n y eso no cambia.
+  también: el español es el idioma de origen del i18n y eso no cambia. **Cada texto lleva además su
+  versión en inglés, en el mismo cambio** (desde el 25 de diciembre de 2026): los de la web en
+  `messages.en.xlf`, los de la API en `Localization/messages.en.json`.
 - **Un PR por bloque**, con el CI en verde, empezando cuando el #27 esté mergeado.
 
 Este documento es la referencia de los PRs. Si un nombre no está en el glosario, se añade aquí
@@ -153,7 +155,9 @@ Un concepto, un nombre. Ordenado por área.
 | borrador (lo que se escribe antes de guardar) | `Draft` (`DraftMention`, `toDraft`, `toStored`) |
 | comentario, hilo | `Comment`, `Thread` |
 | entidad comentable | `CommentableEntity` |
-| idioma | `Language` |
+| idioma, los dos idiomas de la aplicación | `Language`, `Languages` |
+| textos de la API y su versión en inglés | `Texts` (`messages.en.json`) |
+| traducir (un texto, al salir de la API) | `Translate` (`TranslatedErrorsFilter`, `TranslatedTextConverter`) |
 | tema (claro, oscuro, del sistema) | `Theme` |
 | sin aviso (la llamada explica su propio error) | `silent` |
 | sembrador | `Seeder` |

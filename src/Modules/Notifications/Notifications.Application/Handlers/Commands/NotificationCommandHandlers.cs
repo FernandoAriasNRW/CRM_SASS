@@ -55,7 +55,7 @@ public sealed class MarkNotificationAsReadHandler(
 
     // Un aviso de otra persona es, para quien pregunta, un aviso que no existe. Se podía marcar
     // como leído el de cualquiera de la organización con sólo saber su identificador.
-    if (dto == null || dto.RecipientUserId != request.RecipientUserId) return Result<bool>.Failure("Notification not found");
+    if (dto == null || dto.RecipientUserId != request.RecipientUserId) return Result<bool>.Failure("Notificación no encontrada");
 
     if (dto.IsDeleted)
       return Result<bool>.Failure("No se puede modificar una notificación eliminada");

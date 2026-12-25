@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Application.Abstractions;
 using BuildingBlocks.Domain;
 using Reporting.Application.Abstractions;
@@ -23,5 +25,5 @@ public sealed record ExportDto(
     DateTime? FinishedAtUtc,
     string? FileName,
     long SizeBytes,
-    string? Error,
+    [property: JsonConverter(typeof(TranslatedTextConverter))] string? Error,
     int Attempts);

@@ -12,7 +12,7 @@ public class DeleteDocumentHandler(TimeProvider timeProvider, IDocumentRepositor
     {
         var document = await repository.GetByIdAsync(request.DocumentId, cancellationToken);
         if (document == null)
-            return Result.Failure("Document not found");
+            return Result.Failure("Documento no encontrado");
 
         document.Delete(timeProvider.GetUtcNow().UtcDateTime);
         await repository.SaveChangesAsync(cancellationToken);

@@ -30,10 +30,11 @@ import { MyWorkComponent } from './my-work.component';
 })
 export class HomeComponent {
   readonly authStore = inject(AuthSignalStore);
+
+  /** El nombre de pila para el saludo, o vacío si la sesión no lo trae. */
+  readonly firstName = computed(() => this.authStore.userInfo()?.name?.split(' ')[0] ?? '');
   readonly hierarchyStore = inject(HierarchySignalStore);
   readonly recentViewsStore = inject(RecentViewsService);
-
-  readonly firstName = computed(() => this.authStore.userInfo()?.name?.split(' ')[0] || $localize`Usuario`);
 
   showAllRecents = false;
   myEvents: CalendarEvent[] = [];
