@@ -64,7 +64,7 @@ public sealed class LanguageFlowTests(CrmApiFactory factory)
         var problem = await response.Content.ReadFromJsonAsync<JsonElement>();
         problem.GetProperty("title").GetString().Should().Be("Validation error");
         problem.GetProperty("errors").EnumerateObject().SelectMany(e => e.Value.EnumerateArray()).Select(e => e.GetString())
-            .Should().Contain("The role must be Admin or Member").And.Contain("Invalid email format");
+            .Should().Contain("The role must be Admin, Member or Guest").And.Contain("Invalid email format");
     }
 
     /// <summary>El mismo aviso, cada uno en el suyo, y el texto que escribió una persona sin tocar.</summary>

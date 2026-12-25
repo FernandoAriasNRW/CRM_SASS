@@ -272,7 +272,6 @@
   "Contrasena es requerida": "The password is required",
   "Contrasena debe tener al menos 6 caracteres": "The password must be at least 6 characters long",
   "Rol es requerido": "The role is required",
-  "Rol debe ser Admin o Member": "The role must be Admin or Member",
   "Refresh token es requerido": "The refresh token is required",
   "Ese tipo de elemento no se puede marcar como favorito": "That type of item cannot be marked as a favorite",
   "Falta el elemento que se quiere marcar": "The item to mark is missing",
@@ -517,5 +516,5 @@
   "Cambio simultáneo": "Simultaneous change",
   "Otra persona acaba de cambiar esto. Vuelve a intentarlo.": "Someone else has just changed this. Try again.",
   "Demasiados intentos de inicio de sesión. Espera unos minutos y vuelve a probar.": "Too many sign-in attempts. Wait a few minutes and try again.",
-  "Rol debe ser Admin, Member o Guest": "Role must be Admin, Member or Guest"
+  "Rol debe ser Admin, Member o Guest": "The role must be Admin, Member or Guest"
 }
