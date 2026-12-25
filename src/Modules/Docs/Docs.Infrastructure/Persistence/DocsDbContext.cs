@@ -1,12 +1,15 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Visibility;
+using BuildingBlocks.Domain;
 using BuildingBlocks.Infrastructure.Persistence;
 using Docs.Domain.Entities;
+using Docs.Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 
 namespace Docs.Infrastructure.Persistence;
 
-public sealed class DocsDbContext(DbContextOptions<DocsDbContext> options, IUserContext? userContext)
-    : TenantDbContext(options, userContext)
+public sealed class DocsDbContext(DbContextOptions<DocsDbContext> options, IUserContext? userContext, IVisibilityScope visibility)
+    : VisibilityDbContext(options, userContext, visibility)
 {
     public DbSet<Document> Documents => Set<Document>();
     public DbSet<Page> Pages => Set<Page>();
@@ -21,6 +24,8 @@ public sealed class DocsDbContext(DbContextOptions<DocsDbContext> options, IUser
     /// <summary>Lo que cada página menciona. Ver <see cref="Domain.Mentions.DocumentMention"/>.</summary>
     public DbSet<Domain.Mentions.DocumentMention> DocumentMentions
         => Set<Domain.Mentions.DocumentMention>();
+
+    private TypeVisibility DocumentVisibility => VisibilityOf(EntityTypes.Document);
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -66,6 +71,18 @@ public sealed class DocsDbContext(DbContextOptions<DocsDbContext> options, IUser
           .HasMaxLength(DocumentAnnotation.MaxQuoteLength)
           .IsRequired();
 
-      ApplyTenantFilters(modelBuilder);
+      //
+      // Un documento lo ve su dueño, el equipo y quien ve el proyecto en que está, y con quien se
+      // comparte. Una plantilla la ve toda la organización: guardarla como plantilla es publicarla.
+      ApplyFilters(modelBuilder,
+          VisibleWhen<Document>(d => SeesEverything
+              || DocumentVisibility.Shared.Contains(d.Id)
+              || (!DocumentVisibility.IsClosed && !DocumentVisibility.Denied.Contains(d.Id)
+                  && (d.OwnerId == ViewerId
+                      || d.Type == DocumentType.Template
+                      || (d.TeamId != null && ViewerTeamIds.Contains(d.TeamId.Value))
+                      || (d.ProjectId != null && VisibleProjectIds.Contains(d.ProjectId.Value))))),
+          VisibleWhen<Page>(p => SeesEverything || Set<Document>().Any(d => d.Id == p.DocumentId)),
+          VisibleWhen<DocumentAnnotation>(a => SeesEverything || Set<Document>().Any(d => d.Id == a.DocumentId)));
     }
 }

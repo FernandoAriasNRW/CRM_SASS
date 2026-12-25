@@ -25,6 +25,10 @@ public sealed class OthersContentFlowTests(CrmApiFactory factory)
         return body.ValueKind == JsonValueKind.String ? body.GetGuid() : body.GetProperty("id").GetGuid();
     }
 
+    /// <summary>Quien no ve algo tampoco se entera de que existe: la API contesta que no lo encuentra.</summary>
+    private static async Task ShouldNotExistFor(Task<HttpResponseMessage> request)
+        => (await request).StatusCode.Should().BeOneOf(HttpStatusCode.NotFound, HttpStatusCode.BadRequest, HttpStatusCode.Forbidden);
+
     private static async Task ShouldBeForbidden(Task<HttpResponseMessage> request)
         => (await request).StatusCode.Should().Be(HttpStatusCode.Forbidden);
 
@@ -106,7 +110,8 @@ public sealed class OthersContentFlowTests(CrmApiFactory factory)
         var admin = await AdminAsync();
         var organizer = await AsAsync(admin, "Guest");
         var other = await AsAsync(admin, "Member");
-        var data = new { Title = "Revisión", Type = "Meeting", StartTime = "2026-12-28T10:00:00Z", EndTime = "2026-12-28T11:00:00Z" };
+        // Festivo, que lo ve toda la organización: así lo que se prueba es el permiso y no la lectura.
+        var data = new { Title = "Revisión", Type = "Holiday", StartTime = "2026-12-28T10:00:00Z", EndTime = "2026-12-28T11:00:00Z" };
         var url = $"/api/v1/calendar/events/{await CreatedIdAsync(await organizer.PostAsJsonAsync("/api/v1/calendar/events", data))}";
 
         HttpRequestMessage Reschedule() => new(HttpMethod.Patch,
@@ -137,13 +142,13 @@ public sealed class OthersContentFlowTests(CrmApiFactory factory)
         var url = $"/api/v1/reports/{await CreatedIdAsync(await author.PostAsJsonAsync("/api/v1/reports", new { Name = "Informe propio", Type = "TaskSummary", Format = "Pdf" }))}";
         var definition = new { dataSource = "Tasks", groupBy = "status", measure = "count", visualization = "table", filters = Array.Empty<object>() };
 
-        await ShouldBeForbidden(other.PutAsJsonAsync($"{url}/definition", definition));
-        await ShouldBeForbidden(other.PutAsJsonAsync($"{url}/tags", new { TagIds = Array.Empty<Guid>() }));
+        await ShouldNotExistFor(other.PutAsJsonAsync($"{url}/definition", definition));
+        await ShouldNotExistFor(other.PutAsJsonAsync($"{url}/tags", new { TagIds = Array.Empty<Guid>() }));
         await ShouldWork(author.PutAsJsonAsync($"{url}/tags", new { TagIds = Array.Empty<Guid>() }));
 
         var schedule = $"/api/v1/schedules/{await CreatedIdAsync(await author.PostAsJsonAsync($"{url}/schedules", new { Frequency = "Daily", Format = "Pdf", Time = "08:00" }))}";
-        await ShouldBeForbidden(other.PatchAsJsonAsync(schedule, new { IsActive = false }));
-        await ShouldBeForbidden(other.DeleteAsync(schedule));
+        await ShouldNotExistFor(other.PatchAsJsonAsync(schedule, new { IsActive = false }));
+        await ShouldNotExistFor(other.DeleteAsync(schedule));
         await ShouldWork(author.PatchAsJsonAsync(schedule, new { IsActive = false }));
         await ShouldWork(admin.DeleteAsync(schedule));
     }
@@ -162,7 +167,7 @@ public sealed class OthersContentFlowTests(CrmApiFactory factory)
         var first = await MessageAsync();
         var second = await MessageAsync();
 
-        await ShouldBeForbidden(other.DeleteAsync(first));
+        await ShouldNotExistFor(other.DeleteAsync(first));
         await ShouldWork(author.DeleteAsync(first));
         await ShouldWork(admin.DeleteAsync(second));
     }

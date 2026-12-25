@@ -16,8 +16,8 @@ namespace Identity.Application.Sharing;
 /// <item>Compartir con <c>View</c> o <c>Edit</c> exige poder editar el elemento.</item>
 /// <item>Compartir con <c>Full</c> exige tener <c>Full</c>: nadie da más de lo que tiene, y por
 /// tanto nadie se lo sube a sí mismo.</item>
-/// <item>Dejar de compartir exige <c>Full</c>, porque quitar una fila puede ser quitar una
-/// restricción.</item>
+/// <item>Dejar de compartir exige lo mismo que haberlo compartido: quien comparte con <c>Edit</c>
+/// tiene que poder retirarlo. Quitar una restricción (nivel <c>None</c>) exige <c>Full</c>.</item>
 /// </list>
 /// Quien administra puede siempre, como en el resto de permisos (<see cref="IEntityPermissionService"/>).
 /// </summary>
@@ -25,7 +25,7 @@ internal static class SharingRules
 {
     public static string RequiredToShare(string level) => level == "Full" ? "Full" : "Write";
 
-    public const string RequiredToUnshare = "Full";
+    public static string RequiredToUnshare(string level) => level is "Full" or "None" ? "Full" : "Write";
 
     public static async Task EnsureAsync(
         IEntityPermissionService permissions, IUserContext user,

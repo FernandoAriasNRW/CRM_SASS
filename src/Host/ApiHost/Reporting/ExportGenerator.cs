@@ -1,3 +1,4 @@
+using BuildingBlocks.Application.Visibility;
 using Microsoft.EntityFrameworkCore;
 using Reporting.Application.Abstractions;
 using Reporting.Application.Exports;
@@ -108,6 +109,7 @@ public sealed class ExportGenerator(
         var db = services.GetRequiredService<ReportingDbContext>();
         var data = services.GetRequiredService<ReportData>();
         var writers = services.GetRequiredService<ReportWriters>();
+        var visibility = services.GetRequiredService<IVisibilityScope>();
 
         // Se guarda por la unidad de trabajo y no por el contexto: es lo único que reparte los
         // eventos de dominio en proceso, y de eso depende que salga el aviso. Guardando por el
@@ -138,7 +140,12 @@ public sealed class ExportGenerator(
             if (report is null)
                 throw new InvalidOperationException("El informe ya no existe");
 
-            var table = await data.ResolveAsync(report, ct);
+            // Con los ojos de quien la pidió —o de quien la recibe, si es programada—: el fichero no
+            // puede llevar filas que esa persona no ve en la pantalla.
+            ReportTable table;
+            using (visibility.ActAs(export.TenantId, export.RequestedById))
+                table = await data.ResolveAsync(report, ct);
+
             var writer = writers.For(export.Format.Name);
             var bytes = writer.Write(table);
 

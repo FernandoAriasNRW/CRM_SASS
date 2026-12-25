@@ -44,7 +44,7 @@ public sealed class TenantIsolationTests : IDisposable
             .UseSqlite(_connection)
             .Options;
 
-        return new ProjectsDbContext(options, new StubUserContext(tenantId));
+        return new ProjectsDbContext(options, new StubUserContext(tenantId), new OpenVisibilityScope());
     }
 
     private static Project NewProject(Guid tenantId, string name) =>

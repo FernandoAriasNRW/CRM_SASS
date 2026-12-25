@@ -55,7 +55,7 @@ public sealed class TenantFilterParametrizationTests : IDisposable
     }
 
     private ProjectsDbContext SampleContext(Guid tenantId) =>
-        new(_options, new StubUserContext(tenantId));
+        new(_options, new StubUserContext(tenantId), new OpenVisibilityScope());
 
     private static Project SampleProject(Guid tenantId, string name) =>
         Project.Create(

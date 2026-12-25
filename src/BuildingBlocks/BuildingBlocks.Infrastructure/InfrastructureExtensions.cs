@@ -25,6 +25,9 @@ public static class InfrastructureExtensions
 
     // Quien resuelve las entradas del menú de navegación en todos los módulos.
     services.AddScoped<IViewScopeResolver, BuildingBlocks.Infrastructure.Views.ViewScopeResolver>();
+
+    // Qué ve quien hace la petición. Lo leen los filtros globales de los módulos.
+    services.AddScoped<BuildingBlocks.Application.Visibility.IVisibilityScope, BuildingBlocks.Infrastructure.Visibility.VisibilityScope>();
     services.AddScoped<IOutboxService, OutboxService>();
     services.AddScoped(typeof(IUnitOfWork<>), typeof(UnitOfWork<>));
     services.AddHostedService<OutboxDispatcherWorker>();

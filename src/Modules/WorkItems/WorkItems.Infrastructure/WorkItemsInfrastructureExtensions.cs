@@ -19,7 +19,8 @@ public static class WorkItemsInfrastructureExtensions
       this IServiceCollection services, IConfiguration configuration)
   {
     services.AddDbContext<WorkItemsDbContext>(options =>
-        options.UseMySql(configuration.GetConnectionString("DefaultConnection"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.32-mysql")));
+        options.UseMySql(configuration.GetConnectionString("DefaultConnection"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.32-mysql"),
+            mysql => mysql.TranslateParameterizedCollectionsToConstants()));
 
     // 1. Primero OutboxService
     services.AddScoped<IOutboxService, OutboxService>();

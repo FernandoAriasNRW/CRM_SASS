@@ -1,5 +1,6 @@
 using BuildingBlocks.Application;
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Authorization;
 using BuildingBlocks.Domain;
 using WorkItems.Application.Abstractions;
 using WorkItems.Application.Abstractions.Repositories;
@@ -16,4 +17,9 @@ namespace WorkItems.Application;
 public sealed record ChangeTaskArchiveStateCommand(
     Guid TenantId,
     Guid Id,
-    ArchiveAction Action) : ICommand<bool>;
+    ArchiveAction Action) : ICommand<bool>, IAuthorizeEntity
+{
+    public string EntityType => "Task";
+    public Guid EntityId => Id;
+    public string RequiredPermission => "Write";
+}

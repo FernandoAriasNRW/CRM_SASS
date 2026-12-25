@@ -51,6 +51,7 @@ public static class IdentityInfrastructureExtensions
                            Identity.Infrastructure.Persistence.SharingRepository>();
         services.AddScoped<BuildingBlocks.Application.Abstractions.IEntityVisibility,
                            Identity.Infrastructure.Persistence.EntityVisibility>();
+    services.AddScoped<BuildingBlocks.Application.Visibility.IVisibilityGrants, VisibilityGrantsReader>();
         services.AddScoped<BuildingBlocks.Domain.IUnitOfWork, IdentityUnitOfWork>();
         services.AddScoped<IUserQueries, UserQueries>();
         services.AddScoped<IJwtService, JwtService>();

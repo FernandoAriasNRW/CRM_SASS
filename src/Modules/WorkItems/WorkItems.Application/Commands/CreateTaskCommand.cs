@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Authorization;
 using BuildingBlocks.Domain;
 using MediatR;
 using WorkItems.Domain.Entities;
@@ -20,7 +21,11 @@ public sealed record CreateTaskCommand(
         Guid? ParentTaskId = null,
         // Opcional: sin ella, la tarea no tiene inicio y el Gantt la pinta como un hito.
         DateOnly? StartDate = null
-    ) : ICommand<WorkTask>, IWebhookTriggered
+    ) : ICommand<WorkTask>, IWebhookTriggered, IAuthorizeEntity
 {
+    public string EntityType => "Task";
+    public Guid EntityId => Guid.Empty;
+    public string RequiredPermission => "Write";
+
     public string WebhookEventName => "task.created";
 }
