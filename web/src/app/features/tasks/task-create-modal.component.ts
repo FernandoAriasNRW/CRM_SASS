@@ -1,13 +1,10 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, OnInit, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../core/api.service';
 import { ButtonComponent } from '../../shared/ui/button.component';
 import { InputComponent } from '../../shared/ui/input.component';
 import { LabelComponent } from '../../shared/ui/label.component';
-import { AsyncPipe } from '@angular/common';
-import { Store } from '@ngrx/store';
 import { DrawerComponent } from '../../shared/ui/drawer.component';
-import { selectProjects } from '../../state/projects/projects.state';
 
 export interface TaskItem {
   id: string;
@@ -102,10 +99,21 @@ export const DEFAULT_PRIORITY = 'Normal';
 @Component({
   selector: 'app-task-create-modal',
   standalone: true,
-  imports: [FormsModule, ButtonComponent, InputComponent, LabelComponent, AsyncPipe, DrawerComponent],
+  imports: [FormsModule, ButtonComponent, InputComponent, LabelComponent, DrawerComponent],
   templateUrl: './task-create-modal.component.html',
 })
-export class TaskCreateModalComponent {
+export class TaskCreateModalComponent implements OnInit {
+  /**
+   * Los proyectos entre los que elegir. Los pasa la pantalla de Tareas, que ya los pide.
+   *
+   * Salían del store de NgRx, que sólo llena la pantalla de Proyectos: entrando directo a Tareas
+   * la lista estaba vacía y, como el proyecto es obligatorio, no se podía crear ninguna tarea.
+   */
+  readonly projects = input.required<readonly { id: string; name: string }[]>();
+
+  /** El proyecto cuyo tablero se está viendo, si es uno: sale ya elegido. */
+  readonly initialProjectId = input('');
+
   readonly created = output<TaskItem>();
   readonly closed = output<void>();
 
@@ -122,7 +130,10 @@ export class TaskCreateModalComponent {
   readonly priorities = PRIORITIES;
 
   private readonly api = inject(ApiService);
-  readonly projects$ = inject(Store).select(selectProjects);
+
+  ngOnInit(): void {
+    this.projectId = this.initialProjectId();
+  }
 
   submit(): void {
     if (!this.title.trim() || !this.projectId || !this.dueDate) {

@@ -8,6 +8,7 @@ import {
   lucidePlus, lucideSearch, lucideTicket, lucideUser,
 } from '@ng-icons/lucide';
 import { DEFAULT_NAV_ITEMS, NAV_ICONS, type NavItem } from '../../../core/navigation-signal.store';
+import { mentionLink } from '../../utils/comment-mentions';
 import { LANGUAGES, currentLanguage, urlInLanguage } from '../../../core/language';
 
 export type CommandGroup = 'Ir a' | 'Acciones' | 'Proyectos' | 'Tareas' | 'Tickets';
@@ -228,9 +229,9 @@ export class CommandPaletteService {
         if (normalize(this.query()) !== normalize(term)) return;
 
         this.remote.set([
-          ...projects.map(p => this.command('Proyectos', 'lucideFolderKanban', p.id, p.name, p.status, '/projects')),
-          ...tasks.map(t => this.command('Tareas', 'lucideCheckSquare', t.id, t.title, t.status, '/tasks')),
-          ...tickets.map(t => this.command('Tickets', 'lucideTicket', t.id, t.title, t.status, '/tickets')),
+          ...projects.map(p => this.command('Proyectos', 'lucideFolderKanban', p.id, p.name, p.status, 'Project')),
+          ...tasks.map(t => this.command('Tareas', 'lucideCheckSquare', t.id, t.title, t.status, 'Task')),
+          ...tickets.map(t => this.command('Tickets', 'lucideTicket', t.id, t.title, t.status, 'Ticket')),
         ]);
         this.searching.set(false);
       },
@@ -240,7 +241,7 @@ export class CommandPaletteService {
 
   private command(
     group: CommandGroup, icon: PaletteIcon, id: string,
-    label: string, state: string | undefined, route: string,
+    label: string, state: string | undefined, entityType: 'Project' | 'Task' | 'Ticket',
   ): Command {
     return {
       id: `${group}-${id}`,
@@ -248,8 +249,28 @@ export class CommandPaletteService {
       group,
       icon,
       hint: state,
-      run: () => void this.router.navigate([route], { queryParams: { id } }),
+      run: () => void this.openRecord(entityType, id),
     };
+  }
+
+  /**
+   * Abre la ficha de lo encontrado.
+   *
+   * La dirección sale de `mentionLink`, la misma que usan las menciones y los avisos. La paleta se
+   * la inventaba —`?id=`, que ninguna pantalla lee— y por eso encontraba pero no abría.
+   */
+  private async openRecord(entityType: string, id: string): Promise<void> {
+    const link = mentionLink(entityType, id);
+    if (!link) return;
+
+    const target = this.router.createUrlTree([link.route], { queryParams: link.queryParams });
+
+    // Cerrar una ficha no la quita de la dirección. Volver a pedirla sería navegar a donde ya se
+    // está, que el router ignora: se pasa antes por la pantalla sin ficha.
+    if (this.router.url === this.router.serializeUrl(target))
+      await this.router.navigateByUrl(link.route, { skipLocationChange: true });
+
+    await this.router.navigateByUrl(target);
   }
 
   private consulta$<T>(route: string, params: Record<string, string | number>): Observable<T[]> {

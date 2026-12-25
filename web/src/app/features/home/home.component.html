@@ -1,8 +1,6 @@
 <div class="max-w-6xl mx-auto pb-12">
   <div class="flex items-center justify-between mb-8">
-    <h1 class="text-3xl font-bold tracking-tight">
-      ¡Hola, {{ authStore.userInfo()?.name?.split(' ')?.[0] || 'Usuario' }}!
-    </h1>
+    <h1 class="text-3xl font-bold tracking-tight" i18n>¡Hola, {{ firstName() }}!</h1>
     <button class="bg-primary-subtle text-primary-subtle-fg hover:bg-primary-subtle px-4 py-2 rounded-md text-sm font-medium transition-colors" i18n>
       Administrar tarjetas
     </button>
@@ -17,7 +15,7 @@
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-xl font-semibold text-foreground/90 flex items-center gap-2">
             <ng-icon name="lucideClock" size="20" class="text-muted-foreground"></ng-icon>
-            Recientes
+            <span i18n>Recientes</span>
           </h2>
           @if (recentViewsStore.views().length > 5) {
             <button (click)="toggleRecents()" class="text-sm text-primary hover:underline font-medium">
@@ -47,62 +45,7 @@
         }
       </section>
 
-      <!-- Mi Trabajo (My Work) -->
-      <section>
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-xl font-semibold text-foreground/90 flex items-center gap-2">
-            <ng-icon name="lucideCheckSquare" size="20" class="text-muted-foreground"></ng-icon>
-            Mi Trabajo
-          </h2>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="px-2 py-1 rounded bg-muted" i18n>3 Por hacer</span>
-            <span class="px-2 py-1 rounded bg-primary-subtle text-primary-subtle-fg font-medium" i18n>1 En curso</span>
-            <span class="px-2 py-1 rounded bg-success-subtle text-success-subtle-fg font-medium" i18n>5 Hechas</span>
-          </div>
-        </div>
-        
-        <ui-card>
-          <ui-card-content class="p-0">
-            <div class="divide-y divide-border">
-              <!-- Asignado a mi -->
-              <div class="p-4 flex items-center justify-between hover:bg-accent/50 transition-colors cursor-pointer group">
-                <div class="flex items-center gap-3">
-                  <div class="w-4 h-4 rounded border border-muted-foreground/50 group-hover:border-primary transition-colors flex items-center justify-center">
-                    <ng-icon name="lucideCheckSquare" size="10" class="opacity-0 group-hover:opacity-100 text-primary"></ng-icon>
-                  </div>
-                  <div>
-                    <span class="text-sm font-medium group-hover:text-primary transition-colors block" i18n>Revisar planificación de sprints</span>
-                    <span class="text-[10px] text-muted-foreground" i18n>Proyecto: Desarrollo CRM</span>
-                  </div>
-                </div>
-                <span class="text-xs text-muted-foreground bg-accent px-2 py-1 rounded font-medium" i18n>Hoy</span>
-              </div>
-              
-              <div class="p-4 flex items-center justify-between hover:bg-accent/50 transition-colors cursor-pointer group">
-                <div class="flex items-center gap-3">
-                  <div class="w-4 h-4 rounded border border-muted-foreground/50 group-hover:border-primary transition-colors"></div>
-                  <div>
-                    <span class="text-sm font-medium group-hover:text-primary transition-colors block" i18n>Actualizar dependencias Frontend</span>
-                    <span class="text-[10px] text-muted-foreground" i18n>Proyecto: Refactor UI</span>
-                  </div>
-                </div>
-                <span class="text-xs text-muted-foreground bg-accent px-2 py-1 rounded font-medium" i18n>Mañana</span>
-              </div>
-              
-              <div class="p-4 flex items-center justify-between hover:bg-accent/50 transition-colors cursor-pointer group">
-                <div class="flex items-center gap-3">
-                  <div class="w-4 h-4 rounded border border-muted-foreground/50 group-hover:border-primary transition-colors"></div>
-                  <div>
-                    <span class="text-sm font-medium group-hover:text-primary transition-colors block" i18n>Resolver ticket de soporte #34</span>
-                    <span class="text-[10px] text-muted-foreground" i18n>Soporte TI</span>
-                  </div>
-                </div>
-                <span class="text-xs text-destructive-subtle-fg bg-destructive-subtle px-2 py-1 rounded font-medium" i18n>Atrasado</span>
-              </div>
-            </div>
-          </ui-card-content>
-        </ui-card>
-      </section>
+      <app-my-work />
 
     </div>
 
@@ -113,7 +56,7 @@
       <section>
         <h2 class="text-lg font-semibold mb-4 text-foreground/90 flex items-center gap-2">
           <ng-icon name="lucideCalendar" size="18" class="text-muted-foreground"></ng-icon>
-          Agenda
+          <span i18n>Agenda</span>
         </h2>
         <app-mini-calendar [events]="myEvents"></app-mini-calendar>
       </section>

@@ -9,6 +9,7 @@ import {
 } from '@ng-icons/lucide';
 
 import { ToastService } from '../../shared/services/toast.service';
+import { mentionLink } from '../../shared/utils/comment-mentions';
 import { ContextMenuComponent, type MenuOption } from '../../shared/ui/context-menu.component';
 import { ExpandedDayComponent } from './expanded-day.component';
 import { EventDrawerComponent } from './event-drawer.component';
@@ -236,11 +237,8 @@ export class CalendarComponent implements OnInit {
       return;
     }
 
-    const routes: Record<string, string> = {
-      Task: '/tasks', Ticket: '/tickets', Project: '/projects'
-    };
-
-    void this.router.navigate([routes[item.type]], { queryParams: { id: item.id } });
+    const link = mentionLink(item.type, item.id);
+    if (link) void this.router.navigate([link.route], { queryParams: link.queryParams });
   }
 
   // ── El menú del botón derecho ─────────────────────────────────────────────
