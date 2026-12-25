@@ -444,3 +444,67 @@ test('leaving right after typing still saves', async ({ page }) => {
   await expect(page).toHaveURL(/\/tasks/);
   await expect.poll(() => pages[0].content).toContain('del último segundo');
 });
+
+/**
+ * Dos personas en la misma página: la última en guardar borraba lo de la otra sin que ninguna se
+ * enterara. Aquí la otra persona guarda mientras ésta escribe.
+ */
+async function openConflict(page: Page) {
+  const pages = [{
+    id: '00000000-0000-0000-0000-0000000000a1', documentId: DOCUMENTS[0].id, parentPageId: null as string | null,
+    title: 'Acta', content: '<p>Original.</p>', order: 0, version: 1,
+  }];
+  const json = (body: unknown, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(body) });
+
+  await openDocs(page);
+  await page.route(/\/api\/v1\/docs\/[^/]+\/pages$/, r => {
+    if (r.request().method() !== 'POST') return r.fulfill(json(pages));
+    const id = '00000000-0000-0000-0000-0000000000a2';
+    pages.push({ ...pages[0], ...JSON.parse(r.request().postData()!), id, content: '', order: 1, version: 1 });
+    return r.fulfill(json(id));
+  });
+  await page.route(/\/api\/v1\/docs\/pages\/[^/]+\/annotations/, r => r.fulfill(json([])));
+  await page.route(/\/api\/v1\/docs\/pages\/[^/]+$/, r => {
+    const saved = pages.find(p => r.request().url().endsWith(p.id))!;
+    const { version, ...body } = JSON.parse(r.request().postData()!);
+    if (version !== undefined && version !== saved.version) return r.fulfill(json({ code: 'page-version-conflict' }, 409));
+    Object.assign(saved, body, { version: saved.version + 1 });
+    return r.fulfill(json({ version: saved.version }));
+  });
+
+  await page.getByText('Manual de arquitectura').first().click();
+  await expect(page.locator('.ProseMirror')).toContainText('Original.', { timeout: 15_000 });
+
+  Object.assign(pages[0], { content: '<p>Lo de la otra persona.</p>', version: 2 });
+  await typeAtEnd(page, ' Lo mío.');
+  await expect(page.getByTestId('page-conflict')).toBeVisible();
+  expect(pages[0].content).toBe('<p>Lo de la otra persona.</p>');
+  return pages;
+}
+
+test('when someone else saved first, mine can go to a new page and nothing is lost', async ({ page }) => {
+  const pages = await openConflict(page);
+
+  await page.getByRole('button', { name: 'Guardar lo mío en una página nueva' }).click();
+
+  await expect(page.getByTestId('page-conflict')).toBeHidden();
+  await expect(page.locator('.ProseMirror')).toContainText('Lo de la otra persona.');
+  expect(pages.map(p => [p.title, p.content])).toEqual([
+    ['Acta', '<p>Lo de la otra persona.</p>'],
+    ['Acta (mi versión)', '<p>Original. Lo mío.</p>'],
+  ]);
+
+  // Y se puede seguir escribiendo sobre lo suyo sin otro conflicto.
+  await typeAtEnd(page, ' Sigo.');
+  await expect.poll(() => pages[0].content).toBe('<p>Lo de la otra persona. Sigo.</p>');
+});
+
+test('when someone else saved first, mine can replace theirs after confirming', async ({ page }) => {
+  const pages = await openConflict(page);
+  page.on('dialog', dialog => dialog.accept());
+
+  await page.getByRole('button', { name: 'Sustituir por lo mío' }).click();
+
+  await expect.poll(() => pages[0].content).toBe('<p>Original. Lo mío.</p>');
+  await expect(page.getByTestId('page-conflict')).toBeHidden();
+});

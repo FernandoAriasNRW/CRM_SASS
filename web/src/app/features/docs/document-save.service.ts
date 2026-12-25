@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, OnDestroy, inject, signal } from '@angular/core';
 import { ToastService } from '../../shared/services/toast.service';
 import { DocsService } from './docs.service';
@@ -10,7 +11,7 @@ export interface PageChange {
   content: string;
 }
 
-export type SaveState = 'idle' | 'pending' | 'saving' | 'saved' | 'error';
+export type SaveState = 'idle' | 'pending' | 'saving' | 'saved' | 'error' | 'conflict';
 
 /**
  * El guardado automático del editor de documentos.
@@ -64,7 +65,36 @@ export class DocumentSaveService implements OnDestroy {
    */
   private readonly failed = new Map<string, PageChange>();
 
+  /**
+   * Lo escrito aquí en páginas que otra persona guardó antes. No se manda solo: reintentarlo sería
+   * rechazado otra vez, y mandarlo a la fuerza borraría lo suyo. Espera a que la persona decida.
+   */
+  private readonly conflicts = new Map<string, PageChange>();
+
+  /** El conflicto que hay que enseñar, si lo hay. */
+  readonly conflict = signal<PageChange | null>(null);
+
+  /** Sobre qué versión de cada página se está escribiendo: la última leída o guardada desde aquí. */
+  private readonly versions = new Map<string, number>();
+
   private idleWaiters: (() => void)[] = [];
+
+  /**
+   * Apunta la versión de una página recién leída. Devuelve si es más nueva que la que se tenía.
+   *
+   * Con texto propio sin guardar no se apunta: ese texto se escribió sobre la versión anterior, y
+   * darlo por escrito sobre la nueva borraría lo que la otra persona guardó, sin avisar.
+   */
+  trackVersion(pageId: string, version: number | undefined): boolean {
+    if (version === undefined || this.unsaved(pageId)) return false;
+
+    const known = this.versions.get(pageId);
+    // Una lectura que salió antes que el último guardado llega con la versión vieja.
+    if (known !== undefined && version <= known) return false;
+
+    this.versions.set(pageId, version);
+    return known !== undefined;
+  }
 
   /**
    * Apunta un cambio de página para mandarlo cuando se deje de escribir.
@@ -73,6 +103,12 @@ export class DocumentSaveService implements OnDestroy {
    * entero, y durante ese segundo la cabecera decía «guardado» aunque hubiera cambios sin mandar.
    */
   queuePage(change: PageChange): void {
+    if (this.conflicts.has(change.pageId)) {
+      this.conflicts.set(change.pageId, change);
+      this.showConflict();
+      return;
+    }
+
     // Un solo reloj para todas las páginas: si lo que esperaba era de otra, sale ya. Antes el
     // cambio nuevo lo sustituía y no se mandaba nunca.
     if (this.waiting && this.waiting.pageId !== change.pageId) this.flushPage();
@@ -112,18 +148,19 @@ export class DocumentSaveService implements OnDestroy {
     if (this.waiting?.pageId === pageId) return this.waiting;
     return this.queue.filter(change => change.pageId === pageId).at(-1)
       ?? (this.sending?.pageId === pageId ? this.sending : null)
+      ?? this.conflicts.get(pageId)
       ?? this.failed.get(pageId)
       ?? null;
   }
 
   /** Si cerrar la pestaña ahora perdería algo. */
   hasUnsaved(): boolean {
-    return !!(this.waiting || this.waitingTitle || this.sending || this.failed.size);
+    return !!(this.waiting || this.waitingTitle || this.sending || this.failed.size || this.conflicts.size);
   }
 
   /** Si hay algo que ya se intentó guardar y no se pudo. */
   hasFailed(): boolean {
-    return this.failed.size > 0;
+    return this.failed.size > 0 || this.conflicts.size > 0;
   }
 
   /** Reintenta todo lo que no se pudo guardar. */
@@ -135,13 +172,26 @@ export class DocumentSaveService implements OnDestroy {
     }
   }
 
-  /** Olvida lo pendiente de una página que se ha borrado: ya no hay dónde guardarlo. */
+  /** Resuelve un conflicto con lo escrito aquí: sustituye la versión que se acaba de leer. */
+  overwrite(pageId: string, version: number | undefined): void {
+    const change = this.conflicts.get(pageId);
+    if (!change) return;
+
+    this.conflicts.delete(pageId);
+    this.showConflict();
+    if (version !== undefined) this.versions.set(pageId, version);
+    this.enqueue(change);
+  }
+
+  /**
+   * Olvida lo pendiente de una página: porque se ha borrado, o porque lo escrito aquí ya está a
+   * salvo en otro sitio.
+   */
   discard(pageId: string): void {
-    if (this.waiting?.pageId === pageId) {
-      clearTimeout(this.pageTimer);
-      this.waiting = null;
-    }
-    if (this.failed.delete(pageId) && !this.failed.size && this.state() === 'error') this.state.set('idle');
+    this.dropPending(pageId);
+    const forgotten = [this.failed.delete(pageId), this.conflicts.delete(pageId)].some(Boolean);
+    this.showConflict();
+    if (forgotten && !this.sending) this.state.set(this.restingState('idle'));
   }
 
   /** Al salir de Documentos: lo del último segundo se manda en vez de tirarse. */
@@ -186,13 +236,27 @@ export class DocumentSaveService implements OnDestroy {
     this.sending = change;
     this.state.set('saving');
 
-    this.docsService.updatePage(change.pageId, { title: change.title, content: change.content }).subscribe({
-      next: () => {
+    const version = this.versions.get(change.pageId);
+    this.docsService.updatePage(change.pageId, {
+      title: change.title, content: change.content, ...(version !== undefined && { version })
+    }).subscribe({
+      next: (saved) => {
+        if (saved?.version !== undefined) this.versions.set(change.pageId, saved.version);
         this.failed.delete(change.pageId);
         this.savedAt.set(new Date());
         this.finish();
       },
       error: (err) => {
+        if (isVersionConflict(err)) {
+          // Lo más nuevo que haya de esta página, que puede haberse escrito mientras se mandaba.
+          this.conflicts.set(change.pageId, this.unsaved(change.pageId) ?? change);
+          this.dropPending(change.pageId);
+          this.failed.delete(change.pageId);
+          this.showConflict();
+          this.finish();
+          return;
+        }
+
         // Se guarda lo que falló, no lo que hay ahora en el editor: si alguien cambia de página
         // tras el fallo, el reintento tiene que mandar el texto que no llegó, no el de la página
         // nueva.
@@ -211,8 +275,30 @@ export class DocumentSaveService implements OnDestroy {
   /** Cierra un envío. «Guardado» sólo se dice cuando no queda nada pendiente ni fallido. */
   private finish(): void {
     this.sending = null;
-    this.state.set(this.failed.size ? 'error' : this.waiting ? 'pending' : 'saved');
+    this.state.set(this.restingState('saved'));
     this.sendNext();
+  }
+
+  /** El estado cuando no se está mandando nada; `clean` es el que toca si no queda nada por resolver. */
+  private restingState(clean: SaveState): SaveState {
+    if (this.conflicts.size) return 'conflict';
+    if (this.failed.size) return 'error';
+    return this.waiting ? 'pending' : clean;
+  }
+
+  private showConflict(): void {
+    this.conflict.set(this.conflicts.values().next().value ?? null);
+  }
+
+  /** Quita de la espera y de la cola lo que hubiera de una página. */
+  private dropPending(pageId: string): void {
+    if (this.waiting?.pageId === pageId) {
+      clearTimeout(this.pageTimer);
+      this.waiting = null;
+    }
+    for (let i = this.queue.length - 1; i >= 0; i--) {
+      if (this.queue[i].pageId === pageId) this.queue.splice(i, 1);
+    }
   }
 
   private saveDocumentTitle(documentId: string, title: string): void {
@@ -230,4 +316,10 @@ export class DocumentSaveService implements OnDestroy {
       }
     });
   }
+}
+
+/** El 409 lo usan más reglas; el código es lo que dice que otra persona guardó antes. */
+function isVersionConflict(err: unknown): boolean {
+  return err instanceof HttpErrorResponse && err.status === 409
+    && (err.error as { code?: string } | null)?.code === 'page-version-conflict';
 }

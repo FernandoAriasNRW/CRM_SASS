@@ -15,7 +15,9 @@ services:
     networks:
       - crm_network
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      # Por red y no por `localhost`, que usa el socket: al crear la base, MySQL levanta un servidor
+      # provisional que sólo atiende al socket, se daba por sano y la API arrancaba para caerse.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
       interval: 10s
       timeout: 5s
       retries: 5

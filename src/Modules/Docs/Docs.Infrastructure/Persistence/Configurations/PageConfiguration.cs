@@ -16,6 +16,10 @@ public sealed class PageConfiguration : IEntityTypeConfiguration<Page>
         builder.Property(p => p.Title).HasMaxLength(255).IsRequired();
         builder.Property(p => p.Content).HasColumnType("longtext");
 
+        // La base compara la versión al escribir: comprobarla sólo en el manejador dejaría pasar a dos
+        // guardados que la leyeran a la vez.
+        builder.Property(p => p.Version).HasDefaultValue(1).IsConcurrencyToken();
+
         builder.HasOne<Page>()
             .WithMany(p => p.SubPages)
             .HasForeignKey(p => p.ParentPageId)

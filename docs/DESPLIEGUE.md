@@ -83,6 +83,7 @@ La forma más corta de tener esto en pie en un servidor.
 
 ```bash
 cp .env.example .env      # y rellenarlo de verdad
+# export GITHUB_REPOSITORY=<owner>/<repo>   # en minúsculas; sólo si no es este repositorio
 export IMAGE_TAG=sha-<commit>
 docker compose -f docker-compose.prod.yml up -d
 ```

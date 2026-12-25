@@ -31,6 +31,8 @@ export interface PageDto {
   title: string;
   content: string;
   order: number;
+  /** Sobre qué versión se escribe. Se devuelve al guardar, para no borrar lo que guardó otra persona. */
+  version?: number;
   subPages?: PageDto[];
 }
 
@@ -42,6 +44,12 @@ export interface CreatePageRequest {
 export interface UpdatePageRequest {
   title: string;
   content: string;
+  version?: number;
+}
+
+/** Lo que contesta un guardado: la versión que hay que mandar en el siguiente. */
+export interface PageSaveDto {
+  version: number;
 }
 
 /** Una anotación: dónde está pegado un comentario en línea. El hilo se pide a `/comments`. */
@@ -134,8 +142,8 @@ export class DocsService {
     return this.api.post<string>(`${this.endpoint}/${documentId}/pages`, req, SILENT);
   }
 
-  updatePage(pageId: string, req: UpdatePageRequest): Observable<void> {
-    return this.api.put<void>(`${this.endpoint}/pages/${pageId}`, req, SILENT);
+  updatePage(pageId: string, req: UpdatePageRequest): Observable<PageSaveDto | null> {
+    return this.api.put<PageSaveDto | null>(`${this.endpoint}/pages/${pageId}`, req, SILENT);
   }
 
   renameDocument(documentId: string, req: RenameDocumentRequest): Observable<void> {

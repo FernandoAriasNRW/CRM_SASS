@@ -137,6 +137,10 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
   private readonly exports = inject(DocumentExportService);
   readonly saveState = this.saving.state;
   readonly savedAt = this.saving.savedAt;
+  readonly conflict = this.saving.conflict;
+
+  /** Mientras se resuelve un conflicto, para no resolverlo dos veces. */
+  readonly resolvingConflict = signal(false);
 
   /** Si se ha escrito algo en la página abierta desde que se abrió. */
   private edited = false;
@@ -919,6 +923,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
     this.readPages(doc.id).subscribe(pages => {
       // Mientras llegaba la respuesta se pudo abrir otro documento.
       if (this.activeDocument()?.id !== doc.id) return;
+      pages.forEach(p => this.saving.trackVersion(p.id, p.version));
       this.pagesByDoc.update(dict => ({ ...dict, [doc.id]: pages }));
       if (pages.length > 0) {
         this.selectPage(pages.find(p => p.id === pageId) ?? pages[0]);
@@ -1042,6 +1047,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
   private reloadPages(documentId: string, openId?: string) {
     this.readPages(documentId).subscribe({
       next: (pages) => {
+        const newer = pages.filter(p => this.saving.trackVersion(p.id, p.version));
         this.pagesByDoc.update(dict => ({ ...dict, [documentId]: pages }));
 
         const requested = openId ? pages.find(p => p.id === openId) : null;
@@ -1050,6 +1056,15 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
         const open = this.activePage();
         if (!open || !pages.some(p => p.id === open.id)) {
           if (pages.length > 0) this.selectPage(pages[0]);
+          return;
+        }
+
+        // Otra persona cambió la página abierta. Se enseña lo suyo: dejar el texto viejo en el editor
+        // con la versión nueva haría que la siguiente tecla lo guardara encima.
+        const changed = newer.find(p => p.id === open.id);
+        if (changed) {
+          this.edited = false;
+          this.selectPage(changed);
         }
       },
       error: (err) => console.error('No se pudieron leer las páginas', err)
@@ -1150,6 +1165,64 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
   /** Reintenta lo último que no se pudo guardar. */
   retrySave() {
     this.saving.retry();
+  }
+
+  /**
+   * Otra persona guardó antes: se deja su versión en la página y lo escrito aquí va a una nueva, al
+   * lado. No se pierde nada de nadie.
+   */
+  async saveConflictAsNewPage() {
+    const conflict = this.conflict();
+    const page = conflict && this.findPage(conflict.pageId);
+    if (!page || this.resolvingConflict()) return;
+
+    // Lo que se escribiera mientras tanto no iría a ninguna de las dos páginas.
+    this.resolvingConflict.set(true);
+    this.editor.setEditable(false, false);
+    try {
+      const copyId = await firstValueFrom(this.docsService.createPage(page.documentId, {
+        title: $localize`${conflict.title}:pageTitle: (mi versión)`,
+        parentPageId: page.parentPageId ?? undefined
+      }));
+      await firstValueFrom(this.docsService.updatePage(copyId, {
+        title: $localize`${conflict.title}:pageTitle: (mi versión)`, content: conflict.content
+      }));
+
+      const isOpen = this.activePage()?.id === page.id;
+      this.saving.discard(page.id);
+      if (isOpen) this.edited = false;
+      this.reloadPages(page.documentId, isOpen ? page.id : undefined);
+      this.toast.success($localize`Tu versión se ha guardado en una página nueva`);
+    } catch (err) {
+      this.toast.error($localize`No se pudo guardar tu versión`, errorMessage(err, ''));
+      console.error('No se pudo guardar la versión propia', err);
+    } finally {
+      this.editor.setEditable(true, false);
+      this.resolvingConflict.set(false);
+    }
+  }
+
+  /** Otra persona guardó antes y se decide que valga lo escrito aquí. */
+  async replaceWithMine() {
+    const conflict = this.conflict();
+    const page = conflict && this.findPage(conflict.pageId);
+    if (!page || this.resolvingConflict()) return;
+    if (!confirm($localize`Se perderá lo que guardó la otra persona en esta página. ¿Sustituirlo por lo tuyo?`)) return;
+
+    this.resolvingConflict.set(true);
+    try {
+      const pages = await firstValueFrom(this.docsService.getPages(page.documentId));
+      this.saving.overwrite(page.id, pages.find(p => p.id === page.id)?.version);
+    } catch (err) {
+      this.toast.error($localize`No se pudo guardar tu versión`, errorMessage(err, ''));
+      console.error('No se pudo leer la versión actual', err);
+    } finally {
+      this.resolvingConflict.set(false);
+    }
+  }
+
+  private findPage(pageId: string): PageDto | undefined {
+    return Object.values(this.pagesByDoc()).flat().find(p => p.id === pageId);
   }
 
   /**

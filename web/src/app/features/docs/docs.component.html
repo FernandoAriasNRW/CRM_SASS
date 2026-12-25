@@ -79,6 +79,12 @@
               <span i18n>No se guardó. Reintentar</span>
             </button>
           }
+          @case ('conflict') {
+            <span class="text-xs font-medium text-destructive flex items-center gap-1.5">
+              <ng-icon name="lucideTriangleAlert" class="w-3.5 h-3.5"></ng-icon>
+              <span i18n>Sin guardar</span>
+            </span>
+          }
         }
         <div class="w-px h-4 bg-secondary"></div>
         <button 
@@ -100,6 +106,24 @@
         </button>
       </div>
     </div>
+
+    <!--
+      Otra persona guardó la misma página antes. Lo escrito aquí sigue en pantalla y no se manda hasta
+      que se elija: guardarlo sin preguntar borraría lo suyo.
+    -->
+    @if (conflict(); as mine) {
+      <div role="alert" data-testid="page-conflict"
+           class="flex flex-wrap items-center gap-3 px-6 py-3 border-b border-warning/50 bg-warning-subtle text-warning-subtle-fg text-sm">
+        <ng-icon name="lucideTriangleAlert" class="w-4 h-4 shrink-0"></ng-icon>
+        <p class="flex-1 min-w-60" i18n>Otra persona ha cambiado la página «{{ mine.title }}» mientras escribías. Lo tuyo todavía no está guardado.</p>
+        <button type="button" (click)="saveConflictAsNewPage()" [disabled]="resolvingConflict()"
+                class="text-xs font-medium text-white bg-primary px-3 py-1.5 rounded-md disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-ring"
+                i18n>Guardar lo mío en una página nueva</button>
+        <button type="button" (click)="replaceWithMine()" [disabled]="resolvingConflict()"
+                class="text-xs font-medium text-foreground bg-background border border-border px-3 py-1.5 rounded-md disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-ring"
+                i18n>Sustituir por lo mío</button>
+      </div>
+    }
 
     <!--
       El cuerpo del editor: el árbol de páginas, el texto, y el índice de la página.

@@ -268,6 +268,7 @@ Un concepto, un nombre. Ordenado por área.
 | texto citado | `QuotedText` |
 | resolver / reabrir | `Resolve` / `Reopen` |
 | árbol de páginas | `PageTree` |
+| versión de una página, conflicto de edición | `Version`, `Conflict` (código `page-version-conflict`) |
 | mover página, renombrar | `MovePage`, `Rename` |
 | es descendiente | `IsDescendantOf` |
 | aviso (bloque), tono | `Callout`, `Tone` |
