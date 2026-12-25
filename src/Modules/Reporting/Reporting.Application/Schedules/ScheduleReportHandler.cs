@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Domain;
 using Reporting.Application.Abstractions;
 using Reporting.Application.Abstractions.Repositories;
@@ -40,7 +41,7 @@ public sealed class ScheduleReportHandler(
 
         var created = ReportSchedule.Create(
             timeProvider.GetUtcNow().UtcDateTime,
-            request.TenantId, request.ReportId, request.RecipientId, frequency, format, time, request.Day);
+            request.TenantId, request.ReportId, request.RecipientId, frequency, format, time, request.Day, Languages.Current);
 
         if (created.IsFailure)
             return Result<ScheduleDto>.Failure(created.Error!);

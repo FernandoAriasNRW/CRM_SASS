@@ -35,7 +35,7 @@ export class DocumentExportService {
       const { default: html2pdf } = await import('html2pdf.js');
 
       await html2pdf()
-        .set({ margin: 10, filename: `${title || 'documento'}.pdf` })
+        .set({ margin: 10, filename: `${title || $localize`documento`}.pdf` })
         .from(content)
         .save();
     } catch (err) {
@@ -69,7 +69,7 @@ export class DocumentExportService {
         try {
           const link = document.createElement('a');
           link.href = url;
-          link.download = `${doc.title || 'documento'}.html`;
+          link.download = `${doc.title || $localize`documento`}.html`;
           link.click();
         } finally {
           // Sin esto, cada descarga deja el fichero entero retenido en memoria mientras la

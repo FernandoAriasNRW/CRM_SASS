@@ -17,13 +17,13 @@
       </button>
       <button (click)="loadUsers()" class="inline-flex items-center px-3 py-1.5 border border-border rounded-lg hover:bg-muted transition-colors text-xs font-medium text-muted-foreground">
         <ng-icon name="lucideRefreshCw" class="w-3.5 h-3.5 mr-1.5" />
-        Actualizar
+        <span i18n>Actualizar</span>
       </button>
       <button
         (click)="openCreateModal()"
         class="inline-flex items-center px-3.5 py-1.5 bg-primary text-white rounded-lg hover:bg-primary transition-colors text-xs font-semibold shadow-sm">
         <ng-icon name="lucidePlus" class="w-3.5 h-3.5 mr-1" />
-        Nuevo Usuario
+        <span i18n>Nuevo Usuario</span>
       </button>
     </div>
   </div>
@@ -92,7 +92,7 @@
     [class.bg-muted]="item.role !== 'Admin' && item.role !== 'Member'"
     [class.text-foreground]="item.role !== 'Admin' && item.role !== 'Member'"
     [class.border-border]="item.role !== 'Admin' && item.role !== 'Member'">
-    {{ item.role }}
+    {{ roleLabel(item.role) }}
   </span>
 </ng-template>
 
@@ -119,8 +119,8 @@
 <app-drawer
   [isOpen]="showModal()"
   (closed)="closeModal()"
-  [title]="editingUser() ? 'Editar Usuario' : 'Nuevo Usuario'"
-  [subtitle]="editingUser() ? 'Modifica los datos del usuario y asigna su rol' : 'Agrega un nuevo miembro a tu espacio de trabajo'"
+  [title]="formTitle()"
+  [subtitle]="formSubtitle()"
   size="md"
   >
   <div class="space-y-4 py-2">

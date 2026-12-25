@@ -30,7 +30,7 @@ public sealed class DeleteSavedViewCommandHandler(ISavedViewRepository repositor
     {
         var savedView = await repository.GetByIdAsync(request.TenantId, request.ViewId, cancellationToken);
         if (savedView is null || savedView.UserId != request.UserId)
-            return Result<bool>.Failure("View not found or unauthorized.");
+            return Result<bool>.Failure("La vista no existe o no es tuya");
 
         await repository.DeleteAsync(savedView, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);

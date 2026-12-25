@@ -67,7 +67,7 @@ import { ToastService } from '../services/toast.service';
             <button
               class="toast-dismiss"
               (click)="dismiss(toast.id)"
-              aria-label="Cerrar notificación">
+              i18n-aria-label aria-label="Cerrar notificación">
               <ng-icon name="lucideX" size="16"></ng-icon>
             </button>
           }

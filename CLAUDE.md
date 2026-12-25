@@ -18,6 +18,8 @@ Lo mínimo que hay que saber:
 - **Módulos aislados:** ninguno referencia a otro; lo que cruza se declara como puerto en
   BuildingBlocks y lo satisface el host.
 - **Migraciones:** renombrar con `RenameTable`/`RenameColumn`, nunca borrar y crear.
+- **Español e inglés:** todo texto que vea el usuario lleva su inglés en el mismo cambio, también los
+  mensajes de la API (`BuildingBlocks.Application/Localization/messages.en.json`).
 - **i18n:** re-extraer el catálogo **al final** del cambio, nunca antes de seguir editando.
 
 ## Estructura

@@ -16,6 +16,13 @@ import { errorMessage } from '../../shared/utils/error-message';
 interface Channel { id: string; name: string; type: string; }
 interface Message { id: string; conversationId: string; senderId: string; content: string; sentAt: string; }
 
+/** Cómo se lee cada tipo de conversación. La clave es la del servidor. */
+const CHANNEL_TYPE_LABELS: Readonly<Record<string, string>> = {
+  Direct: $localize`Directo`,
+  Group: $localize`Grupo`,
+  Channel: $localize`Canal`
+};
+
 @Component({
   selector: 'app-chat',
   standalone: true,
@@ -24,6 +31,9 @@ interface Message { id: string; conversationId: string; senderId: string; conten
   templateUrl: './chat.component.html',
 })
 export class ChatComponent implements OnInit, OnDestroy {
+  /** El nombre legible, o la clave si llega una desconocida. */
+  readonly channelTypeLabel = (type: string): string => CHANNEL_TYPE_LABELS[type] ?? type;
+
   private readonly api = inject(ApiService);
   private readonly realtime = inject(RealtimeService);
   private readonly route = inject(ActivatedRoute);

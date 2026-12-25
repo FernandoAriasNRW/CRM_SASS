@@ -133,29 +133,29 @@ export class ToastService {
     let message: string | undefined;
 
     if (error?.status === 0) {
-      title = 'Sin conexión';
-      message = 'No se pudo conectar con el servidor. Verifica tu conexión a internet.';
+      title = $localize`Sin conexión`;
+      message = $localize`No se pudo conectar con el servidor. Verifica tu conexión a internet.`;
     } else if (error?.status === 401) {
-      title = 'Sesión expirada';
-      message = 'Por favor, inicia sesión nuevamente.';
+      title = $localize`Sesión expirada`;
+      message = $localize`Por favor, inicia sesión nuevamente.`;
     } else if (error?.status === 403) {
-      title = 'Acceso denegado';
-      message = 'No tienes permisos para realizar esta acción.';
+      title = $localize`Acceso denegado`;
+      message = $localize`No tienes permisos para realizar esta acción.`;
     } else if (error?.status === 404) {
-      title = 'No encontrado';
-      message = 'El recurso solicitado no existe.';
+      title = $localize`No encontrado`;
+      message = $localize`El recurso solicitado no existe.`;
     } else if (error?.status === 429) {
-      title = 'Demasiadas solicitudes';
-      message = 'Has superado el límite de solicitudes. Intenta más tarde.';
+      title = $localize`Demasiadas solicitudes`;
+      message = $localize`Has superado el límite de solicitudes. Intenta más tarde.`;
     } else if (error?.status >= 500) {
-      title = 'Error del servidor';
-      message = 'Ocurrió un error en el servidor. Intenta más tarde.';
+      title = $localize`Error del servidor`;
+      message = $localize`Ocurrió un error en el servidor. Intenta más tarde.`;
     } else {
       // Un 400 trae la explicación del dominio —«las horas estimadas no pueden ser negativas»—,
       // que es lo único aprovechable de todo el error. Antes se caía a `error.message`, que es
       // la cadena de Angular «Http failure response for http://localhost:8080/…: 400 Bad
       // Request»: enseñaba la dirección interna de la API y no decía nada útil.
-      message = errorMessage(error, 'Ocurrió un error inesperado.');
+      message = errorMessage(error, $localize`Ocurrió un error inesperado.`);
     }
 
     this.error(title, message);

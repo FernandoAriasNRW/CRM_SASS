@@ -20,7 +20,7 @@ public sealed class CustomTagCategory : AggregateRoot, ITenantEntity
     public static CustomTagCategory Create(Guid tenantId, string name)
     {
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Category name is required");
+            throw new ArgumentException("El nombre de la categoría es obligatorio");
 
         return new CustomTagCategory
         {
@@ -37,7 +37,7 @@ public sealed class CustomTagCategory : AggregateRoot, ITenantEntity
     public void Rename(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Category name is required");
+            throw new ArgumentException("El nombre de la categoría es obligatorio");
 
         Name = name.Trim();
     }

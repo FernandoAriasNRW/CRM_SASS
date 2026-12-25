@@ -18,7 +18,7 @@ namespace UnitTests;
 public class ExportTests
 {
     private static Export New()
-        => Export.Request(DateTime.UtcNow, Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), ReportFormat.Csv).Value!;
+        => Export.Request(DateTime.UtcNow, Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), ReportFormat.Csv, "es").Value!;
 
     [Fact]
     public void Starts_pending()
@@ -33,7 +33,7 @@ public class ExportTests
     [Fact]
     public void It_cannot_be_requested_without_a_requester()
     {
-        var result = Export.Request(DateTime.UtcNow, Guid.NewGuid(), Guid.NewGuid(), Guid.Empty, ReportFormat.Pdf);
+        var result = Export.Request(DateTime.UtcNow, Guid.NewGuid(), Guid.NewGuid(), Guid.Empty, ReportFormat.Pdf, "es");
 
         result.IsFailure.Should().BeTrue();
         result.Error.Should().Be(Export.Rules.MissingRequester);

@@ -1,6 +1,8 @@
 <div class="max-w-6xl mx-auto pb-12">
   <div class="flex items-center justify-between mb-8">
-    <h1 class="text-3xl font-bold tracking-tight" i18n>¡Hola, {{ firstName() }}!</h1>
+    <h1 class="text-3xl font-bold tracking-tight">
+      @if (firstName(); as name) { <span i18n>¡Hola, {{ name }}!</span> } @else { <span i18n>¡Hola!</span> }
+    </h1>
     <button class="bg-primary-subtle text-primary-subtle-fg hover:bg-primary-subtle px-4 py-2 rounded-md text-sm font-medium transition-colors" i18n>
       Administrar tarjetas
     </button>

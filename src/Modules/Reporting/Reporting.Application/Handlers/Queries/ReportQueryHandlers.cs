@@ -16,7 +16,7 @@ public sealed class GetReportByIdHandler(IReportRepository repository) : IQueryH
 
     if (report is null)
     {
-      return Result<ReportDto?>.Failure("Report not found.");
+      return Result<ReportDto?>.Failure("El informe no existe");
     }
 
     var dto = ReportDto.FromEntity(report);

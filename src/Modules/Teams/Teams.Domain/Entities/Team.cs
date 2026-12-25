@@ -37,7 +37,7 @@ public sealed class Team : AggregateRoot, ITenantEntity, ISoftDeletable
 
     public void AddMember(DateTime nowUtc, Guid userId, ValueObjects.TeamRole role)
     {
-        if (IsDeleted) throw new InvalidOperationException("Team is deleted.");
+        if (IsDeleted) throw new InvalidOperationException("El equipo está eliminado.");
         
         var existingMember = _members.FirstOrDefault(m => m.UserId == userId && !m.IsDeleted);
         if (existingMember != null) return;
@@ -56,7 +56,7 @@ public sealed class Team : AggregateRoot, ITenantEntity, ISoftDeletable
     /// </summary>
     public void SetMembers(DateTime nowUtc, IEnumerable<Guid> userIds)
     {
-        if (IsDeleted) throw new InvalidOperationException("Team is deleted.");
+        if (IsDeleted) throw new InvalidOperationException("El equipo está eliminado.");
 
         var wanted = userIds.Where(id => id != Guid.Empty).ToHashSet();
         var before = ActiveMemberIds.ToHashSet();
@@ -77,7 +77,7 @@ public sealed class Team : AggregateRoot, ITenantEntity, ISoftDeletable
 
     public void Update(string name, string description)
     {
-        if (IsDeleted) throw new InvalidOperationException("Team is deleted.");
+        if (IsDeleted) throw new InvalidOperationException("El equipo está eliminado.");
         Name = name;
         Description = description;
     }

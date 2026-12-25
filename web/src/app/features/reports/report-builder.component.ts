@@ -277,7 +277,7 @@ export class ReportBuilderComponent {
 
   /** El informe cuya definición se está construyendo. */
   readonly reportId = input.required<string>();
-  readonly reportTitle = input<string>('Informe');
+  readonly reportTitle = input<string>($localize`Informe`);
 
   readonly closed = output<void>();
   readonly saved = output<void>();

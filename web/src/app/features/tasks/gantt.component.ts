@@ -6,6 +6,7 @@ import {
   barsOf, isWeekend, dateOfDay, arrowsOf, todayAsDay, axisTicks, rangeOf,
   type DependencyEdge, type Bar, type Day,
 } from './gantt';
+import { currentLanguage } from '../../core/language';
 
 /** Ancho de un día, en píxeles. Con menos, un hito de un día deja de poder pulsarse. */
 const DAY_WIDTH = 28;
@@ -106,12 +107,12 @@ export class GanttComponent {
   descriptionOf(bar: Bar): string {
     const due = dateOfDay(
       (this.range()?.firstDay ?? 0) + bar.offset + bar.duration - 1)
-      .toLocaleDateString(undefined, { timeZone: 'UTC' });
+      .toLocaleDateString(currentLanguage(), { timeZone: 'UTC' });
 
     if (bar.isMilestone) return $localize`${bar.task.title}, vence el ${due}`;
 
     const start = dateOfDay((this.range()?.firstDay ?? 0) + bar.offset)
-      .toLocaleDateString(undefined, { timeZone: 'UTC' });
+      .toLocaleDateString(currentLanguage(), { timeZone: 'UTC' });
 
     return $localize`${bar.task.title}, del ${start} al ${due}`;
   }

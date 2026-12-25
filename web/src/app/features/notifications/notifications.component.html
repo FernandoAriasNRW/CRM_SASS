@@ -19,7 +19,7 @@
         <span class="text-sm font-medium" i18n>Notificaciones</span>
         @if ((unreadCount$ | async) ?? 0; as count) {
           @if (count > 0) {
-            <span class="text-xs text-muted-foreground">{{ count }} sin leer</span>
+            <span class="text-xs text-muted-foreground" i18n>{{ count }} sin leer</span>
           }
         }
       </div>

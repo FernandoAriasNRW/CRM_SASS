@@ -22,13 +22,13 @@
             {{ team()!.name.substring(0,2).toUpperCase() }}
           </div>
           <h2 class="text-xl font-bold">{{ team()!.name }}</h2>
-          <p class="text-muted-foreground text-sm mt-1">{{ team()!.memberCount }} miembros</p>
+          <p class="text-muted-foreground text-sm mt-1" i18n>{team()!.memberCount, plural, =1 {1 miembro} other {{{ team()!.memberCount }} miembros}}</p>
         </div>
         
         <div class="space-y-4">
           <div>
             <h4 class="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-1" i18n>Descripción</h4>
-            <p class="text-sm">{{ team()!.description || 'Sin descripción' }}</p>
+            <p class="text-sm">@if (team()!.description; as value) { {{ value }} } @else { <span i18n>Sin descripción</span> }</p>
           </div>
         </div>
       </div>

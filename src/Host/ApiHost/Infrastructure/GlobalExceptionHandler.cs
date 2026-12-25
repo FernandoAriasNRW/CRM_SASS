@@ -1,3 +1,4 @@
+using BuildingBlocks.Application.Localization;
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
@@ -81,6 +82,8 @@ public sealed class GlobalExceptionHandler(
             }
         };
 
+        problem.Title = Texts.Translate(problem.Title!);
+        problem.Detail = Texts.Translate(problem.Detail!);
         problem.Instance = $"{httpContext.Request.Method} {httpContext.Request.Path}";
         problem.Extensions["traceId"] = traceId;
 
@@ -99,7 +102,9 @@ public sealed class GlobalExceptionHandler(
         }
 
         httpContext.Response.StatusCode = problem.Status ?? StatusCodes.Status500InternalServerError;
-        await httpContext.Response.WriteAsJsonAsync(problem, cancellationToken);
+        // Con su tipo real: declarado como ProblemDetails, el JSON salía sin `errors` y quien enviaba
+        // un formulario no sabía qué campo estaba mal.
+        await httpContext.Response.WriteAsJsonAsync(problem, problem.GetType(), cancellationToken);
 
         return true;
     }
@@ -110,7 +115,7 @@ public sealed class GlobalExceptionHandler(
             .GroupBy(e => e.PropertyName)
             .ToDictionary(
                 g => g.Key,
-                g => g.Select(e => e.ErrorMessage).ToArray());
+                g => g.Select(e => Texts.Translate(e.ErrorMessage)).ToArray());
 
         return new ValidationProblemDetails(errors)
         {

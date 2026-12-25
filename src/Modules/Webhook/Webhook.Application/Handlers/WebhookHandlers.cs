@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Domain;
 using Webhook.Application.Abstractions;
 using Webhook.Application.Abstractions.Repositories;
@@ -121,7 +122,7 @@ public sealed class SendWebhookTestHandler(
         var now = timeProvider.GetUtcNow().UtcDateTime;
         var delivery = WebhookDelivery.Create(now, request.TenantId, subscription.Id, WebhookEventCatalog.Test,
             id => WebhookPayload.Build(id, WebhookEventCatalog.Test, request.TenantId, now,
-                new { message = "Prueba enviada desde la administración" }, null));
+                new { message = Texts.Translate("Prueba enviada desde la administración") }, null));
 
         await deliveries.AddAsync(delivery, ct);
         await unitOfWork.SaveChangesAsync(ct);

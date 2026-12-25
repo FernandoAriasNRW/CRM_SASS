@@ -29,7 +29,7 @@ public sealed class TeamMember : Entity, ISoftDeletable
 
     public void ChangeRole(ValueObjects.TeamRole newRole)
     {
-        if (IsDeleted) throw new InvalidOperationException("Member is deleted.");
+        if (IsDeleted) throw new InvalidOperationException("El miembro está eliminado.");
         Role = newRole;
     }
 

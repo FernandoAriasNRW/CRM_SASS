@@ -44,7 +44,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
             catchError((refreshError) => {
               isRefreshing = false;
               authStore.logout();
-              toast.error($localize`Sesión expirada`, 'Por favor, inicia sesión nuevamente.');
+              toast.error($localize`Sesión expirada`, $localize`Por favor, inicia sesión nuevamente.`);
               return throwError(() => refreshError);
             })
           );

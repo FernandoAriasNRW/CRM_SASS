@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Application.Abstractions;
 using BuildingBlocks.Domain;
 using Reporting.Application.Abstractions;
@@ -21,4 +23,4 @@ namespace Reporting.Application.Definitions;
 /// informe sin datos. Es la misma clase de fallo que este módulo ya ha tenido tres veces.
 /// </param>
 public sealed record FieldDto(
-    string Key, string Name, string Type, IReadOnlyList<string> Operators, IReadOnlyList<string> Values);
+    string Key, [property: JsonConverter(typeof(TranslatedTextConverter))] string Name, string Type, IReadOnlyList<string> Operators, IReadOnlyList<string> Values);

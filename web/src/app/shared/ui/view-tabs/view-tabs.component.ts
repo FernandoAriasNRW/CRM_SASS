@@ -91,7 +91,7 @@ export interface BuiltInView {
             class="absolute right-1 p-1 rounded text-muted-foreground opacity-0 transition-opacity
                    group-hover:opacity-100 focus:opacity-100 hover:text-destructive
                    focus:outline-none focus:ring-2 focus:ring-ring"
-            i18n-title [title]="'Borrar la vista ' + view.viewName">
+            i18n-title title="Borrar la vista {{ view.viewName }}">
             <ng-icon name="lucideTrash2" size="12" />
           </button>
         </div>
@@ -221,7 +221,7 @@ export class ViewTabsComponent {
    * pestañas están pegadas: un aspa a un centímetro de la vista que quieres abrir se pulsa sola.
    */
   requestDelete(view: SavedView): void {
-    if (confirm(`¿Borrar la vista «${view.viewName}»?`)) {
+    if (confirm($localize`¿Borrar la vista «${view.viewName}»?`)) {
       this.remove.emit(view);
     }
   }

@@ -14,7 +14,7 @@ public class SaveAsTemplateHandler(TimeProvider timeProvider, IDocumentRepositor
     {
         var sourceDoc = await repository.GetByIdAsync(request.DocumentId, cancellationToken);
         if (sourceDoc == null)
-            return Result<Guid>.Failure("Source document not found");
+            return Result<Guid>.Failure("No existe el documento de origen");
 
         var templateTitle = !string.IsNullOrWhiteSpace(request.CustomTitle) 
             ? request.CustomTitle 

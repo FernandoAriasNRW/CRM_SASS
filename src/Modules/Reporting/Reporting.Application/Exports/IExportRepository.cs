@@ -23,7 +23,7 @@ public interface IExportRepository
     /// La misma exportación ya pedida y sin terminar, si la hay. Evita duplicar el trabajo cuando
     /// alguien pulsa dos veces.
     /// </summary>
-    Task<Export?> InProgressAsync(Guid tenantId, Guid reportId, int formatValue, Guid requestedById, CancellationToken ct = default);
+    Task<Export?> InProgressAsync(Guid tenantId, Guid reportId, int formatValue, string language, Guid requestedById, CancellationToken ct = default);
 
     /// <summary>
     /// Lo que hay por generar, **de todos los inquilinos**.

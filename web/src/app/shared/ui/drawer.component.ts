@@ -55,14 +55,14 @@ import { lucideX, lucideMaximize2, lucideMinimize2 } from '@ng-icons/lucide';
               <button 
                 (click)="toggleExpand()" 
                 class="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-                [title]="isExpanded ? 'Restaurar tamaño' : 'Maximizar'"
+                [title]="expandTitle"
               >
                 <ng-icon [name]="isExpanded ? 'lucideMinimize2' : 'lucideMaximize2'" size="16" />
               </button>
               <button 
                 (click)="close()" 
                 class="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-                title="Cerrar (Esc)"
+                i18n-title title="Cerrar (Esc)"
               >
                 <ng-icon name="lucideX" size="18" />
               </button>
@@ -118,6 +118,10 @@ export class DrawerComponent {
   @Output() isOpenChange = new EventEmitter<boolean>();
 
   isExpanded = false;
+
+  get expandTitle(): string {
+    return this.isExpanded ? $localize`Restaurar tamaño` : $localize`Maximizar`;
+  }
 
   /** Identificador propio de cada cajón: puede haber más de uno montado a la vez. */
   protected readonly titleId = `titulo-del-cajon-${DrawerComponent.next++}`;

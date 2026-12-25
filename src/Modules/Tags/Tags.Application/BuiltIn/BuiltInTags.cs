@@ -1,3 +1,4 @@
+using BuildingBlocks.Application.Localization;
 using Tags.Domain.ValueObjects;
 
 namespace Tags.Application.BuiltIn;
