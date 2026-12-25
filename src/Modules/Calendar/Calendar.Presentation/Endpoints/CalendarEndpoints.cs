@@ -101,7 +101,7 @@ public static class CalendarEndpoints
       // PUT y no PATCH: se manda el juego entero de enlaces, incluidos los que van en nulo. Con
       // PATCH no habría forma de distinguir «quita el enlace» de «no toques este campo».
       var result = await mediator.Send(
-          new LinkEventCommand(currentUser.TenantId, id, body.ProjectId, body.TaskId, body.TicketId));
+          new LinkEventCommand(currentUser.TenantId, id, currentUser.UserId, body.ProjectId, body.TaskId, body.TicketId));
 
       return result.IsSuccess ? Results.Ok(result.Value) : Results.BadRequest(result.Error);
     });

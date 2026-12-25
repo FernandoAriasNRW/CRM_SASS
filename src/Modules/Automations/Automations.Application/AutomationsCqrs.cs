@@ -1,6 +1,7 @@
 using Automations.Application.Abstractions;
 using Automations.Domain.Entities;
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Authorization;
 using BuildingBlocks.Domain;
 
 namespace Automations.Application;
@@ -23,12 +24,21 @@ public sealed record AutomationRuleDto(
 
 // ---------------------------------------------------------------- Comandos
 
+// Los cuatro piden gestionar la configuración de la organización. Una regla actúa sobre las tareas
+// de todos, así que quien puede escribirla puede cambiar lo que sus permisos no le dejan: un
+// invitado cerraba las tareas de los demás con una automatización.
+
 public sealed record DefineAutomationRuleCommand(
     Guid TenantId,
     string Name,
     string Trigger,
     IReadOnlyList<ConditionDto>? Conditions,
-    IReadOnlyList<ActionDto> Actions) : ICommand<AutomationRuleDto>;
+    IReadOnlyList<ActionDto> Actions) : ICommand<AutomationRuleDto>, IAuthorizeEntity
+{
+    public string EntityType => "Settings";
+    public Guid EntityId => Guid.Empty;
+    public string RequiredPermission => "Admin";
+}
 
 public sealed record UpdateAutomationRuleCommand(
     Guid TenantId,
@@ -36,12 +46,27 @@ public sealed record UpdateAutomationRuleCommand(
     string Name,
     string Trigger,
     IReadOnlyList<ConditionDto>? Conditions,
-    IReadOnlyList<ActionDto> Actions) : ICommand<bool>;
+    IReadOnlyList<ActionDto> Actions) : ICommand<bool>, IAuthorizeEntity
+{
+    public string EntityType => "Settings";
+    public Guid EntityId => Guid.Empty;
+    public string RequiredPermission => "Admin";
+}
 
 public sealed record SetAutomationRuleActiveCommand(
-    Guid TenantId, Guid Id, bool IsActive) : ICommand<bool>;
+    Guid TenantId, Guid Id, bool IsActive) : ICommand<bool>, IAuthorizeEntity
+{
+    public string EntityType => "Settings";
+    public Guid EntityId => Guid.Empty;
+    public string RequiredPermission => "Admin";
+}
 
-public sealed record RemoveAutomationRuleCommand(Guid TenantId, Guid Id) : ICommand<bool>;
+public sealed record RemoveAutomationRuleCommand(Guid TenantId, Guid Id) : ICommand<bool>, IAuthorizeEntity
+{
+    public string EntityType => "Settings";
+    public Guid EntityId => Guid.Empty;
+    public string RequiredPermission => "Admin";
+}
 
 // ---------------------------------------------------------------- Consultas
 
