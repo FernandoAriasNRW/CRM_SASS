@@ -1458,14 +1458,6 @@
           <context context-type="linenumber">42,43</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6996685918505846670" datatype="html">
-        <source>Toda la organización</source>
-        <target state="final">Whole organization</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/tasks/tasks.component.html</context>
-          <context context-type="linenumber">44,45</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="2191265931479838731" datatype="html">
         <source>Tablero de un proyecto</source>
         <target state="final">Project board</target>
@@ -3214,28 +3206,12 @@
           <context context-type="linenumber">11,12</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="1955307960850323388" datatype="html">
-        <source>admin@acme.com</source>
-        <target state="final">admin@acme.com</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/login/login.component.html</context>
-          <context context-type="linenumber">13,14</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="7132730488496169673" datatype="html">
         <source>Contraseña</source>
         <target state="final">Password</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/login/login.component.html</context>
           <context context-type="linenumber">16,17</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7286231060710166297" datatype="html">
-        <source>Demo: admin@acme.com / admin123</source>
-        <target state="final">Demo: admin@acme.com / admin123</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/login/login.component.html</context>
-          <context context-type="linenumber">32,33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5901803137426162802" datatype="html">
@@ -10469,6 +10445,62 @@ Pending</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/tickets/tickets.component.ts</context>
           <context context-type="linenumber">439</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6186186029654671847" datatype="html">
+        <source>Ver el evento</source>
+        <target state="final">View event</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
+          <context context-type="linenumber">133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8584626505856151020" datatype="html">
+        <source>Este día no tiene eventos que puedas borrar.</source>
+        <target state="final">This day has no events you can delete.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/calendar/calendar.component.ts</context>
+          <context context-type="linenumber">412</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5239708694946884860" datatype="html">
+        <source> Sólo quien organiza el evento o un administrador puede modificarlo. </source>
+        <target state="final"> Only the event organizer or an administrator can change it. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/calendar/event-drawer.component.ts</context>
+          <context context-type="linenumber">54,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4858055985596352114" datatype="html">
+        <source>tu@empresa.com</source>
+        <target state="final">you@company.com</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/login/login.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6106220562996027279" datatype="html">
+        <source>Demasiados intentos. Espera unos minutos y vuelve a probar.</source>
+        <target state="final">Too many attempts. Wait a few minutes and try again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/login/login.component.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8759845632444960308" datatype="html">
+        <source>No se pudo iniciar sesión. Vuelve a intentarlo en un momento.</source>
+        <target state="final">Could not sign in. Try again in a moment.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/login/login.component.ts</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4030076799559469157" datatype="html">
+        <source>Todas</source>
+        <target state="final">All</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/tasks/tasks.component.html</context>
+          <context context-type="linenumber">44,45</context>
         </context-group>
       </trans-unit>
     </body>

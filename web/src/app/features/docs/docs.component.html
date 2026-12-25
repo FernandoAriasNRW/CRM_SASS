@@ -16,16 +16,16 @@
   
   @if (activeDocument() && activePage()) {
     <!-- Document Editor Mode -->
-    <div class="h-14 flex items-center justify-between px-6 border-b border-border">
+    <div class="min-h-14 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-2 border-b border-border">
       
       <!-- Breadcrumb & Back -->
-      <div class="flex items-center gap-2 text-sm">
+      <div class="flex min-w-0 items-center gap-2 text-sm">
         <button (click)="closeEditorView()" i18n-aria-label aria-label="Volver a todos los documentos" class="p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground transition-colors" i18n-title title="Volver a todos los documentos">
           <ng-icon name="lucideChevronRight" class="w-4 h-4 rotate-180"></ng-icon>
         </button>
         <button type="button" (click)="closeEditorView()" class="text-muted-foreground font-medium hover:underline cursor-pointer" i18n>Documentos</button>
         <span class="text-muted-foreground">/</span>
-        <span class="text-foreground font-semibold">{{ activeDocument()?.title }}</span>
+        <span class="max-w-64 truncate text-foreground font-semibold" [title]="activeDocument()?.title">{{ activeDocument()?.title }}</span>
         <span class="text-muted-foreground">/</span>
         <input 
           type="text" 
@@ -37,7 +37,7 @@
       </div>
 
       <!-- Right Actions -->
-      <div class="flex items-center gap-3">
+      <div class="ml-auto flex flex-wrap items-center justify-end gap-3">
         @if (uploading()) {
           <span class="text-xs text-muted-foreground flex items-center gap-1.5">
             <ng-icon name="lucideUpload" class="w-3.5 h-3.5"></ng-icon>
@@ -81,6 +81,7 @@
           }
         }
         <div class="w-px h-4 bg-secondary"></div>
+        <app-share-button class="relative" kind="Document" [entityId]="activeDocument()!.id" />
         <button 
           (click)="openSaveAsTemplateModal(activeDocument()!)"
           class="text-xs font-medium text-primary-subtle-fg bg-primary-subtle dark:bg-primary-subtle/50 hover:bg-primary-subtle dark:hover:bg-primary-subtle/60 px-3 py-1.5 rounded-md border border-primary dark:border-primary/50 transition-colors flex items-center gap-1.5">

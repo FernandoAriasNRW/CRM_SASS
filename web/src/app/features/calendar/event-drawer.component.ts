@@ -49,7 +49,14 @@ const EVENT_TYPES: { key: string; label: string }[] = [
 
       <ng-icon drawer-icon name="lucideCalendarDays" size="20" class="text-primary" />
 
-      <div class="space-y-4">
+      @if (readOnly()) {
+        <p class="mb-4 rounded-md bg-muted px-3 py-2 text-sm text-muted-foreground" i18n>
+          Sólo quien organiza el evento o un administrador puede modificarlo.
+        </p>
+      }
+
+      <!-- Un fieldset desactivado apaga de una vez todos los campos y botones de dentro. -->
+      <fieldset class="min-w-0 space-y-4" [disabled]="readOnly()">
         <div>
           <label for="titulo" class="mb-1 block text-sm font-medium" i18n>Título</label>
           <input id="titulo" [(ngModel)]="title" required
@@ -153,7 +160,7 @@ const EVENT_TYPES: { key: string; label: string }[] = [
             }
           </div>
         </div>
-      </div>
+      </fieldset>
 
       <div drawer-footer class="flex items-center gap-3">
         <button type="button" (click)="closed.emit()"
@@ -162,13 +169,15 @@ const EVENT_TYPES: { key: string; label: string }[] = [
           Cancelar
         </button>
 
-        <button type="button" (click)="save()" [disabled]="!canSave() || saving()"
-          class="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium
-                 text-primary-foreground hover:bg-primary/90 disabled:opacity-50
-                 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-ring">
-          @if (saving()) { <ng-icon name="lucideLoaderCircle" size="14" class="animate-spin" /> }
-          <span i18n>Guardar</span>
-        </button>
+        @if (!readOnly()) {
+          <button type="button" (click)="save()" [disabled]="!canSave() || saving()"
+            class="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium
+                   text-primary-foreground hover:bg-primary/90 disabled:opacity-50
+                   disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-ring">
+            @if (saving()) { <ng-icon name="lucideLoaderCircle" size="14" class="animate-spin" /> }
+            <span i18n>Guardar</span>
+          </button>
+        }
       </div>
     </app-drawer>
   `
@@ -187,6 +196,9 @@ export class EventDrawerComponent {
 
   /** El día y la hora que se proponen al crear: los del sitio donde se pulsó. */
   readonly proposedTime = input<Date | null>(null);
+
+  /** Si sólo se puede mirar: el evento es de otra persona y quien mira no administra. */
+  readonly readOnly = input(false);
 
   readonly closed = output<void>();
   readonly saved = output<CalendarEvent>();
@@ -249,6 +261,7 @@ export class EventDrawerComponent {
    * invertidas, y la plantilla del componente también: escrito ahí, la cierra a media frase.
    */
   drawerTitle(): string {
+    if (this.readOnly()) return $localize`Evento`;
     return this.calendarEvent() ? $localize`Modificar evento` : $localize`Nuevo evento`;
   }
 

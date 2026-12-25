@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -8,7 +9,7 @@ import { InputComponent } from '../../shared/ui/input.component';
 import { LabelComponent } from '../../shared/ui/label.component';
 import {
   CardComponent, CardHeaderComponent, CardTitleComponent,
-  CardDescriptionComponent, CardContentComponent, CardFooterComponent
+  CardDescriptionComponent, CardContentComponent
 } from '../../shared/ui/card.component';
 
 interface LoginResponse {
@@ -22,13 +23,13 @@ interface LoginResponse {
   imports: [
     FormsModule, ButtonComponent, InputComponent, LabelComponent,
     CardComponent, CardHeaderComponent, CardTitleComponent,
-    CardDescriptionComponent, CardContentComponent, CardFooterComponent
+    CardDescriptionComponent, CardContentComponent
   ],
   templateUrl: './login.component.html',
 })
 export class LoginComponent {
-  email = 'admin@acme.com';
-  password = 'admin123';
+  email = '';
+  password = '';
   error = signal('');
   loading = signal(false);
 
@@ -40,7 +41,8 @@ export class LoginComponent {
     this.loading.set(true);
     this.error.set('');
 
-    this.api.post<LoginResponse>('/auth/login', { email: this.email, password: this.password })
+    this.api.post<LoginResponse>('/auth/login', { email: this.email, password: this.password },
+      { silent: true })
       .subscribe({
         next: (res) => {
           const expiresAt = new Date(res.accessTokenExpiresAtUtc);
@@ -57,10 +59,22 @@ export class LoginComponent {
               }
             });
         },
-        error: () => {
-          this.error.set($localize`Credenciales inválidas`);
+        error: (failure: HttpErrorResponse) => {
+          this.error.set(this.explain(failure.status));
           this.loading.set(false);
         },
       });
+  }
+
+  /**
+   * Sólo un 401 dice que la contraseña está mal. Decirlo también con el límite de intentos, o con
+   * la API caída, manda a cambiar una contraseña que era buena.
+   */
+  private explain(status: number): string {
+    switch (status) {
+      case 401: return $localize`Credenciales inválidas`;
+      case 429: return $localize`Demasiados intentos. Espera unos minutos y vuelve a probar.`;
+      default: return $localize`No se pudo iniciar sesión. Vuelve a intentarlo en un momento.`;
+    }
   }
 }

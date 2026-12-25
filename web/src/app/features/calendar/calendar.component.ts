@@ -8,6 +8,7 @@ import {
   lucidePencil, lucideRotateCcw, lucideSettings, lucideSquareCheck, lucideTicket, lucideTrash2
 } from '@ng-icons/lucide';
 
+import { AuthSignalStore } from '../../core/auth-signal.store';
 import { ToastService } from '../../shared/services/toast.service';
 import { ContextMenuComponent, type MenuOption } from '../../shared/ui/context-menu.component';
 import { ExpandedDayComponent } from './expanded-day.component';
@@ -52,6 +53,7 @@ export class CalendarComponent implements OnInit {
   private readonly calendar = inject(CalendarService);
   private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthSignalStore);
 
   private readonly menu = viewChild.required(ContextMenuComponent);
 
@@ -117,10 +119,19 @@ export class CalendarComponent implements OnInit {
     return days;
   });
 
+  /** La misma regla que aplica el servidor: quien organiza el evento o un administrador. */
+  canManage(calendarEvent: CalendarEvent): boolean {
+    return this.auth.isAdmin() || calendarEvent.organizerId === this.auth.userInfo()?.id;
+  }
+
   /** Lo que ofrece el menú del botón derecho. Depende de si se pulsó sobre un evento. */
   readonly menuOptions = computed<MenuOption[]>(() => {
     const target = this.menuTarget();
     const calendarEvent = target?.calendarEvent ?? null;
+
+    if (calendarEvent && !this.canManage(calendarEvent)) {
+      return [{ key: 'edit', label: $localize`Ver el evento`, icon: 'lucideEye' }];
+    }
 
     if (calendarEvent) {
       return [
@@ -394,10 +405,11 @@ export class CalendarComponent implements OnInit {
    * que se puede contestar; «¿estás seguro?» no dice cuánto se va a llevar por delante.
    */
   private async trashDayEvents(day: Date): Promise<void> {
-    const dayEvents = this.events().filter(e => isSameDay(new Date(e.startTime), day));
+    const dayEvents = this.events()
+      .filter(e => isSameDay(new Date(e.startTime), day) && this.canManage(e));
 
     if (dayEvents.length === 0) {
-      this.toast.info($localize`Nada que enviar`, 'Este día no tiene eventos.');
+      this.toast.info($localize`Nada que enviar`, $localize`Este día no tiene eventos que puedas borrar.`);
       return;
     }
 

@@ -36,12 +36,12 @@
       (create)="createView($event)"
       (remove)="deleteView($event)" />
 
-    <!-- De quién son las tareas: de toda la organización, mías, de un proyecto o de un equipo.
+    <!-- De quién son las tareas: todas las que veo, mías, de un proyecto o de un equipo.
          Queda en los filtros de la vista, así que guardar la vista guarda también su ámbito. -->
     <div class="flex flex-wrap items-center gap-2 px-4 py-2 border-t border-border" role="group"
          i18n-aria-label aria-label="Ámbito del tablero">
       <button uiButton size="sm" [variant]="scope() === 'all' ? 'default' : 'outline'"
-              [attr.aria-pressed]="scope() === 'all'" (click)="setScope('all')" i18n>Toda la organización</button>
+              [attr.aria-pressed]="scope() === 'all'" (click)="setScope('all')" i18n>Todas</button>
       <button uiButton size="sm" [variant]="scope() === 'mine' ? 'default' : 'outline'"
               [attr.aria-pressed]="scope() === 'mine'" (click)="setScope('mine')" i18n>Mis tareas</button>
 
