@@ -38,8 +38,12 @@ RUN for idioma in es en; do \
 
 # Y que ninguno lleve escrita la dirección del equipo de desarrollo: la web cargaría bien y no
 # podría hablar con la API desde ningún otro sitio.
-RUN if grep -rlE 'https?://localhost' --include='*.js' dist/web/browser; then \
-      echo "ERROR: el bundle llama a localhost"; exit 1; \
+#
+# Con `find` y no con `grep --include`: el `grep` de Alpine no conoce esa opción, y dentro de un `if`
+# su error se confunde con «no hay coincidencias», así que la comprobación pasaba siempre.
+RUN encontrados=$(find dist/web/browser -name '*.js' -exec grep -lE 'https?://localhost' {} +) || true; \
+    if [ -n "$encontrados" ]; then \
+      echo "ERROR: el bundle llama a localhost:"; echo "$encontrados"; exit 1; \
     fi
 
 # ═══════════════════════════════════════════════════════════════════════ EJECUCIÓN ═════
