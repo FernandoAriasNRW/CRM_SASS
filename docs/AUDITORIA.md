@@ -2698,5 +2698,14 @@ temporizadores:
 | La web de producción llamaba a `http://localhost:8080` | Dirección escrita a mano, sin proxy en nginx | El CI y el Dockerfile rechazan un bundle con `localhost` |
 | El script de limpieza borraba datos buenos | Ver §21.1 | `CleanupScriptTests` |
 
-**Lo que sigue abierto.** Dos personas editando la misma página a la vez se siguen pisando: gana la
-última que guarda. Hace falta una versión en `Pages` y que el servidor rechace la que llegue tarde.
+### 46.1 Lo que quedaba abierto
+
+| Qué pasaba | Qué se ha hecho | Qué lo vigila ahora |
+|---|---|---|
+| Dos personas en la misma página: ganaba la última en guardar y borraba lo de la otra | `Pages.Version`: el guardado que llega tarde se rechaza y la pantalla ofrece guardarlo aparte o sustituir | `PageVersionFlowTests`, `document-save.service.spec.ts` y `docs.spec.ts` |
+| El compose de producción buscaba las imágenes en `crm-saas-suite` y el CI las publica en `crm_sass` | Corregido el valor por defecto | — |
+| La API se caía una vez al crear la base: MySQL se daba por sano con el servidor provisional | La comprobación va por red y no por el socket | — |
+| El script de limpieza borraba enteras las organizaciones sin usuarios | Se conservan salvo con `@borrar_organizaciones = 1` | `CleanupScriptTests` |
+
+Los guardados sin versión se siguen aceptando sin comprobar nada, por las integraciones que ya
+existían. La fusión automática de dos textos no está hecha: decide la persona.

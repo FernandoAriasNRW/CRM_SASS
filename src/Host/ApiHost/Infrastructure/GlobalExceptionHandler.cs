@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace ApiHost.Infrastructure;
 
@@ -51,6 +52,15 @@ public sealed class GlobalExceptionHandler(
                 Status = StatusCodes.Status409Conflict,
                 Title = "Operación no válida",
                 Detail = invalidOperation.Message
+            },
+
+            // Otra persona cambió la misma fila entre que se leyó y se escribió. No es un fallo del
+            // servidor: repetir la operación funciona.
+            DbUpdateConcurrencyException => new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = "Cambio simultáneo",
+                Detail = "Otra persona acaba de cambiar esto. Vuelve a intentarlo."
             },
 
             ArgumentException argumentException => new ProblemDetails

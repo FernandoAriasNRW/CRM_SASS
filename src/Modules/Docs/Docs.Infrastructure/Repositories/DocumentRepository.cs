@@ -135,4 +135,17 @@ public class DocumentRepository(TimeProvider timeProvider, DocsDbContext dbConte
     {
         await dbContext.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task<bool> TrySaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return false;
+        }
+    }
 }

@@ -181,9 +181,15 @@ public static class DocsEndpointsExtensions
 
         group.MapPut("/pages/{pageId:guid}", async (Guid pageId, [FromBody] UpdatePageRequest req, IMediator mediator) =>
         {
-            var command = new Docs.Application.Handlers.Commands.UpdatePageCommand(pageId, req.Title, req.Content);
+            var command = new Docs.Application.Handlers.Commands.UpdatePageCommand(pageId, req.Title, req.Content, req.Version);
             var result = await mediator.Send(command);
-            return result.IsSuccess ? Results.Ok() : Results.BadRequest(result.Error);
+            if (!result.IsSuccess) return Results.BadRequest(result.Error);
+
+            // Con un código propio: el 409 también lo usa cualquier regla de negocio incumplida, y la
+            // pantalla tiene que distinguir «otra persona guardó antes» de todo lo demás.
+            return result.Value!.IsConflict
+                ? Results.Conflict(new { code = "page-version-conflict" })
+                : Results.Ok(new { version = result.Value.Version });
         });
 
         // ── Comentarios en línea ────────────────────────────────────────────────────────────
@@ -270,7 +276,10 @@ public static class DocsEndpointsExtensions
 
 public record CreateDocumentRequest(string Title, string Description, int Type, Guid? TeamId, Guid? ProjectId, string? InitialContent = null);
 public record CreatePageRequest(Guid? ParentPageId, string Title);
-public record UpdatePageRequest(string Title, string Content);
+
+/// <summary>La versión es la que devolvió la última lectura o el último guardado de esa página.</summary>
+public record UpdatePageRequest(string Title, string Content, int? Version = null);
+
 
 /// <summary>La descripción es opcional: renombrar desde el título no debe borrarla.</summary>
 public record RenameDocumentRequest(string Title, string? Description);

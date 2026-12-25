@@ -29,7 +29,9 @@ services:
       - db_data:/var/lib/mysql
     networks: [crm_network]
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      # Por red y no por `localhost`, que usa el socket: al crear la base, MySQL levanta un servidor
+      # provisional que sólo atiende al socket, se daba por sano y la API arrancaba para caerse.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -62,7 +64,7 @@ services:
     # Por digestión o por `sha-<commit>`, nunca por `latest`: una etiqueta móvil hace que
     # dos servidores que arrancaron con un día de diferencia ejecuten binarios distintos, y
     # que nadie pueda decir qué hay desplegado.
-    image: ghcr.io/${GITHUB_REPOSITORY:-fernandoariasnrw/crm-saas-suite}/api:${IMAGE_TAG:?falta IMAGE_TAG}
+    image: ghcr.io/${GITHUB_REPOSITORY:-fernandoariasnrw/crm_sass}/api:${IMAGE_TAG:?falta IMAGE_TAG}
     container_name: crm_saas_api
     restart: unless-stopped
     environment:
@@ -120,7 +122,7 @@ services:
           memory: 1g
 
   web:
-    image: ghcr.io/${GITHUB_REPOSITORY:-fernandoariasnrw/crm-saas-suite}/web:${IMAGE_TAG:?falta IMAGE_TAG}
+    image: ghcr.io/${GITHUB_REPOSITORY:-fernandoariasnrw/crm_sass}/web:${IMAGE_TAG:?falta IMAGE_TAG}
     container_name: crm_saas_web
     restart: unless-stopped
     ports:

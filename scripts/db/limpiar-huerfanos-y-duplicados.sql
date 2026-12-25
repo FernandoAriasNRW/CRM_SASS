@@ -25,6 +25,8 @@
 --   1. Copia:     mysqldump --single-transaction BASE > copia.sql
 --   2. Mirar:     mysql --table BASE < limpiar-huerfanos-y-duplicados.sql
 --   3. Aplicar:   mysql --table --init-command="SET @aplicar = 1" BASE < limpiar-huerfanos-y-duplicados.sql
+-- Las organizaciones sin ningún usuario se enseñan pero se conservan. Para borrarlas también, en los
+-- pasos 2 y 3:   --init-command="SET @borrar_organizaciones = 1"   (junto a `@aplicar = 1` en el 3).
 -- No usar `--force`: seguiría adelante después de un error.
 -- ═══════════════════════════════════════════════════════════════════════════════════════════
 
@@ -44,13 +46,16 @@ EXECUTE comprobacion;
 DEALLOCATE PREPARE comprobacion;
 
 -- ── A. Organizaciones sin ningún usuario ─────────────────────────────────────────────────
--- Nadie puede iniciar sesión en ellas, así que nadie vuelve a ver esas filas. Las tablas hijas
+-- Nadie puede iniciar sesión en ellas, pero dentro puede haber trabajo de verdad que alguien quiera
+-- recuperar. **Sólo se enseñan**; para borrarlas hay que pedirlo aparte. Las tablas hijas
 -- sin inquilino (páginas, miembros, responsables…) caen por sus claves ajenas en cascada.
 
 CREATE TEMPORARY TABLE org_viva AS SELECT DISTINCT TenantId FROM `User`;
 
--- Antes de borrarlas, cuáles son y cuánto trabajo tienen dentro.
-SELECT TenantId AS `Organización sin usuarios, se borra entera`, SUM(Proyectos) AS Proyectos, SUM(Tareas) AS Tareas,
+SET @borrar_organizaciones = COALESCE(@borrar_organizaciones, 0);
+
+-- Cuáles son y cuánto trabajo tienen dentro.
+SELECT TenantId AS `Organización sin usuarios`, IF(@borrar_organizaciones = 1, 'se borra entera', 'se conserva') AS `Qué se hace`, SUM(Proyectos) AS Proyectos, SUM(Tareas) AS Tareas,
        SUM(Tickets) AS Tickets, SUM(Documentos) AS Documentos
 FROM (SELECT TenantId, 1 AS Proyectos, 0 AS Tareas, 0 AS Tickets, 0 AS Documentos FROM Projects
       UNION ALL SELECT TenantId, 0, 1, 0, 0 FROM Tasks
@@ -59,44 +64,44 @@ FROM (SELECT TenantId, 1 AS Proyectos, 0 AS Tareas, 0 AS Tickets, 0 AS Documento
 WHERE TenantId NOT IN (SELECT TenantId FROM org_viva)
 GROUP BY TenantId;
 
-DELETE FROM AttachedDocuments       WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM WebhookDeliveries       WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM CustomTagCategories     WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM ProvisionedBuiltInTags  WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM OrganizationSettings    WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM AutomationExecutions    WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM AutomationRules         WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Comments                WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM ExportContents WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Exports           WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM ReportSchedules          WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Dashboards              WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Reports                 WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM CustomFieldValues       WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM CustomFieldDefinitions  WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM DocumentAnnotations     WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM DocumentMentions        WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM TemplateUsages          WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Documents               WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM EntityPermissions       WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Favorites               WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM SavedViews              WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM NotificationPreferences WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Notifications           WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Messages                WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Conversations           WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM TaskDependencies        WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Tasks                   WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Projects                WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Folders                 WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Spaces                  WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM TicketAttachments       WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Tickets                 WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM IntakeKeys              WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Tags                    WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Teams                   WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM calendar_events         WHERE tenant_id NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM WebhookSubscriptions   WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM AttachedDocuments       WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM WebhookDeliveries       WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM CustomTagCategories     WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM ProvisionedBuiltInTags  WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM OrganizationSettings    WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM AutomationExecutions    WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM AutomationRules         WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Comments                WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM ExportContents WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Exports           WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM ReportSchedules          WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Dashboards              WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Reports                 WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM CustomFieldValues       WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM CustomFieldDefinitions  WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM DocumentAnnotations     WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM DocumentMentions        WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM TemplateUsages          WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Documents               WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM EntityPermissions       WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Favorites               WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM SavedViews              WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM NotificationPreferences WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Notifications           WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Messages                WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Conversations           WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM TaskDependencies        WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Tasks                   WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Projects                WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Folders                 WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Spaces                  WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM TicketAttachments       WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Tickets                 WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM IntakeKeys              WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Tags                    WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Teams                   WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM calendar_events         WHERE @borrar_organizaciones = 1 AND tenant_id NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM WebhookSubscriptions   WHERE @borrar_organizaciones = 1 AND TenantId NOT IN (SELECT TenantId FROM org_viva);
 
 -- ── B. Copias de lo sembrado ──────────────────────────────────────────────────────────────
 -- Primero se apuntan y se enseñan; se borran al final de la sección. Va antes que la C porque la

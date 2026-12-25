@@ -16,7 +16,7 @@ public class GetPagesHandler(IDocumentRepository repository) : IRequestHandler<G
         var pages = document.Pages
             .Where(p => !p.IsDeleted)
             .OrderBy(p => p.Order)
-            .Select(p => new PageDto(p.Id, p.DocumentId, p.ParentPageId, p.Title, p.Content, p.Order))
+            .Select(p => new PageDto(p.Id, p.DocumentId, p.ParentPageId, p.Title, p.Content, p.Order, p.Version))
             .ToList();
 
         return Result<List<PageDto>>.Success(pages);

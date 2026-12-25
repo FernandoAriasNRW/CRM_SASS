@@ -10475,6 +10475,38 @@ Pending</target>
         <source>Hay cambios que no se pudieron guardar. Si sales ahora, se pierden. ¿Salir de todas formas?</source>
         <target state="translated">Some changes could not be saved. If you leave now, they will be lost. Leave anyway?</target>
       </trans-unit>
+      <trans-unit id="3029593073403413881" datatype="html">
+        <source>Sin guardar</source>
+        <target state="translated">Not saved</target>
+      </trans-unit>
+      <trans-unit id="7880558917557187184" datatype="html">
+        <source>Otra persona ha cambiado la página «<x id="INTERPOLATION" equiv-text="{{ mine.title }}"/>» mientras escribías. Lo tuyo todavía no está guardado.</source>
+        <target state="translated">Someone else changed the page “<x id="INTERPOLATION" equiv-text="{{ mine.title }}"/>” while you were writing. Your changes are not saved yet.</target>
+      </trans-unit>
+      <trans-unit id="8607627208153351760" datatype="html">
+        <source>Guardar lo mío en una página nueva</source>
+        <target state="translated">Save mine to a new page</target>
+      </trans-unit>
+      <trans-unit id="8455560412177481386" datatype="html">
+        <source>Sustituir por lo mío</source>
+        <target state="translated">Replace with mine</target>
+      </trans-unit>
+      <trans-unit id="6281633905223906713" datatype="html">
+        <source><x id="pageTitle" equiv-text="conflict.title"/> (mi versión)</source>
+        <target state="translated"><x id="pageTitle" equiv-text="conflict.title"/> (my version)</target>
+      </trans-unit>
+      <trans-unit id="5885912674744944552" datatype="html">
+        <source>Tu versión se ha guardado en una página nueva</source>
+        <target state="translated">Your version was saved to a new page</target>
+      </trans-unit>
+      <trans-unit id="2542050918358576127" datatype="html">
+        <source>No se pudo guardar tu versión</source>
+        <target state="translated">Your version could not be saved</target>
+      </trans-unit>
+      <trans-unit id="5655307627713871109" datatype="html">
+        <source>Se perderá lo que guardó la otra persona en esta página. ¿Sustituirlo por lo tuyo?</source>
+        <target state="translated">What the other person saved on this page will be lost. Replace it with yours?</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

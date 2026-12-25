@@ -35,4 +35,7 @@ public interface IDocumentRepository
     Task RemoveAnnotationAsync(DocumentAnnotation annotation, CancellationToken cancellationToken = default);
 
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Guarda, o devuelve <c>false</c> sin escribir nada si otra persona cambió antes lo mismo.</summary>
+    Task<bool> TrySaveChangesAsync(CancellationToken cancellationToken = default);
 }
