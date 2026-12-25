@@ -5,7 +5,11 @@
 #     docker build -t crm-web ./web
 #
 # ══════════════════════════════════════════════════════════════════════ CONSTRUCCIÓN ═══
-FROM node:22-alpine AS build
+#
+# `--platform=$BUILDPLATFORM`: se compila siempre en la arquitectura de la máquina que construye. Lo
+# que sale son ficheros estáticos, iguales para amd64 y arm64; compilarlos también emulando arm64 no
+# aporta nada y en el CI tardaba varias veces más o se quedaba colgado.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
