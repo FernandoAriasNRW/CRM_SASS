@@ -49,7 +49,7 @@ export type UrlKind = 'image' | 'video' | 'attachment' | 'link';
             </label>
             <input #field id="pedir-url-campo" type="url" [value]="value()"
                    (input)="onInput($event)"
-                   placeholder="https://"
+                   [placeholder]="'https://'"
                    [attr.aria-invalid]="error() ? 'true' : null"
                    [attr.aria-describedby]="error() ? 'pedir-url-error' : null"
                    class="w-full px-3 py-2 text-sm bg-muted border border-border rounded-lg

@@ -78,6 +78,13 @@ namespace Reporting.Infrastructure.Persistence.Migrations
                     b.Property<int>("FormatValue")
                         .HasColumnType("int");
 
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(2)
+                        .HasColumnType("varchar(2)")
+                        .HasDefaultValue("es");
+
                     b.Property<Guid>("ReportId")
                         .HasColumnType("char(36)");
 
@@ -202,6 +209,13 @@ namespace Reporting.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(2)
+                        .HasColumnType("varchar(2)")
+                        .HasDefaultValue("es");
 
                     b.Property<DateOnly?>("LastGeneratedDay")
                         .HasColumnType("date");

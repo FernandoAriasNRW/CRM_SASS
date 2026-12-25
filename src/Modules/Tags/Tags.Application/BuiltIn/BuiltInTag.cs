@@ -1,3 +1,5 @@
+using BuildingBlocks.Application.Localization;
+
 namespace Tags.Application.BuiltIn;
 
 /// <summary>Una etiqueta que trae el producto, con su nombre en los dos idiomas de la aplicación.</summary>

@@ -19,7 +19,7 @@ public class CreatePageHandler(TimeProvider timeProvider, IDocumentRepository do
     {
         var document = await documentRepository.GetByIdAsync(request.DocumentId, cancellationToken);
         if (document == null)
-            return Result<Guid>.Failure("The document was not found.");
+            return Result<Guid>.Failure("El documento no existe.");
 
         var order = document.Pages.Count;
         if (request.ParentPageId.HasValue)
@@ -28,7 +28,7 @@ public class CreatePageHandler(TimeProvider timeProvider, IDocumentRepository do
             // La página madre tiene que ser de este mismo documento: si no, la nueva colgaría de
             // un árbol ajeno y no aparecería en ninguno de los dos.
             if (parentPage == null || parentPage.DocumentId != document.Id)
-                return Result<Guid>.Failure("The parent page was not found.");
+                return Result<Guid>.Failure("La página superior no existe.");
             order = parentPage.SubPages.Count;
         }
 

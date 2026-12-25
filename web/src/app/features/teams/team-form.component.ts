@@ -16,6 +16,10 @@ import { lucideX } from '@ng-icons/lucide';
 })
 export class TeamFormComponent implements OnInit {
   @Input() team: TeamDto | null = null;
+
+  get drawerTitle(): string {
+    return this.team ? $localize`Editar Equipo` : $localize`Nuevo Equipo`;
+  }
   @Input() isOpen = false;
   @Output() close = new EventEmitter<void>();
   @Output() saved = new EventEmitter<void>();

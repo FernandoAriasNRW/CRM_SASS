@@ -18,13 +18,13 @@ public sealed class NotificationContent : ValueObject
   public static Result<NotificationContent> Create(string subject, string body)
   {
     if (string.IsNullOrWhiteSpace(subject))
-      return Result<NotificationContent>.Failure("Subject is required");
+      return Result<NotificationContent>.Failure("El asunto es obligatorio");
 
     if (subject.Length > 200)
-      return Result<NotificationContent>.Failure("Subject must not exceed 200 characters");
+      return Result<NotificationContent>.Failure("El asunto no puede pasar de 200 caracteres");
 
     if (string.IsNullOrWhiteSpace(body))
-      return Result<NotificationContent>.Failure("Body is required");
+      return Result<NotificationContent>.Failure("El texto es obligatorio");
 
     return Result<NotificationContent>.Success(new NotificationContent(subject, body));
   }

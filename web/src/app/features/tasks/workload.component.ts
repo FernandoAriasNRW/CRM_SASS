@@ -3,6 +3,7 @@ import { UsersService } from '../../core/users.service';
 import { dateOfDay, type Day } from './gantt';
 import { workloadOf } from './workload';
 import type { TaskItem } from './task-create-modal.component';
+import { currentLanguage } from '../../core/language';
 
 /**
  * Carga de trabajo por persona y semana.
@@ -34,7 +35,7 @@ export class WorkloadComponent {
   }
 
   weekLabel(week: Day): string {
-    return dateOfDay(week).toLocaleDateString(undefined, {
+    return dateOfDay(week).toLocaleDateString(currentLanguage(), {
       day: '2-digit', month: 'short', timeZone: 'UTC',
     });
   }

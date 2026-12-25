@@ -185,41 +185,41 @@ export class EmptyStateComponent {
   private readonly presets: Record<EmptyStateType, EmptyStateConfig> = {
     'general': {
       icon: 'lucideInbox',
-      title: 'No hay elementos',
-      description: 'No hay nada que mostrar aquí todavía.'
+      title: $localize`No hay elementos`,
+      description: $localize`No hay nada que mostrar aquí todavía.`
     },
     'inbox': {
       icon: 'lucideInbox',
-      title: 'Tu bandeja está vacía',
-      description: 'Cuando recibas notificaciones, aparecerán aquí.'
+      title: $localize`Tu bandeja está vacía`,
+      description: $localize`Cuando recibas notificaciones, aparecerán aquí.`
     },
     'search': {
       icon: 'lucideSearch',
-      title: 'Sin resultados',
-      description: 'No encontramos nada con esos criterios de búsqueda. Intenta con otros términos.'
+      title: $localize`Sin resultados`,
+      description: $localize`No encontramos nada con esos criterios de búsqueda. Intenta con otros términos.`
     },
     'no-data': {
       icon: 'lucideFileQuestion',
-      title: 'Sin datos disponibles',
-      description: 'Aún no hay datos para mostrar. Los datos aparecerán cuando estén disponibles.'
+      title: $localize`Sin datos disponibles`,
+      description: $localize`Aún no hay datos para mostrar. Los datos aparecerán cuando estén disponibles.`
     },
     'no-projects': {
       icon: 'lucideFolderOpen',
-      title: 'Sin proyectos',
-      description: 'Aún no tienes proyectos. Crea tu primer proyecto para comenzar a organizar tu trabajo.',
-      actionLabel: 'Crear proyecto'
+      title: $localize`Sin proyectos`,
+      description: $localize`Aún no tienes proyectos. Crea tu primer proyecto para comenzar a organizar tu trabajo.`,
+      actionLabel: $localize`Crear proyecto`
     },
     'no-users': {
       icon: 'lucideUsers',
-      title: 'Sin usuarios',
-      description: 'Aún no hay usuarios registrados en este tenant.',
-      actionLabel: 'Invitar usuario'
+      title: $localize`Sin usuarios`,
+      description: $localize`Aún no hay usuarios registrados en este tenant.`,
+      actionLabel: $localize`Invitar usuario`
     },
     'no-events': {
       icon: 'lucideCalendar',
-      title: 'Sin eventos',
-      description: 'No hay eventos programados para este período.',
-      actionLabel: 'Crear evento'
+      title: $localize`Sin eventos`,
+      description: $localize`No hay eventos programados para este período.`,
+      actionLabel: $localize`Crear evento`
     }
   };
 
@@ -270,5 +270,5 @@ export class EmptyStateComponent {
   `]
 })
 export class EmptyInlineComponent {
-  @Input() message = 'No hay datos';
+  @Input() message = $localize`No hay datos`;
 }

@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Application.Abstractions;
 using Webhook.Domain.Entities;
 
@@ -42,7 +44,7 @@ public sealed record WebhookDeliveryDto(
     DateTime? CompletedAtUtc,
     DateTime? NextAttemptAtUtc,
     int? LastStatusCode,
-    string? LastError)
+    [property: JsonConverter(typeof(TranslatedTextConverter))] string? LastError)
 {
     public static WebhookDeliveryDto From(WebhookDelivery d) =>
         new(d.Id, d.EventName, d.Status.ToString(), d.Attempts, d.CreatedAtUtc, d.CompletedAtUtc,

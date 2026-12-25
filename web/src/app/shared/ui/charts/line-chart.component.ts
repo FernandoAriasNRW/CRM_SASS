@@ -1,5 +1,6 @@
 import { Component, input, effect, ElementRef, viewChild, OnDestroy } from '@angular/core';
 import { Chart } from 'chart.js/auto';
+import { currentLanguage } from '../../../core/language';
 
 export interface BurndownDataPoint {
   date: string;
@@ -51,7 +52,7 @@ export class LineChartComponent implements OnDestroy {
 
     const labels = chartData.map(d => {
       const date = new Date(d.date);
-      return date.toLocaleDateString('es-ES', { month: 'short', day: 'numeric' });
+      return date.toLocaleDateString(currentLanguage(), { month: 'short', day: 'numeric' });
     });
 
     const remainingData = chartData.map(d => d.remainingTasks);
@@ -63,7 +64,7 @@ export class LineChartComponent implements OnDestroy {
         labels,
         datasets: [
           {
-            label: 'Real',
+            label: $localize`Real`,
             data: remainingData,
             borderColor: '#3b82f6',
             backgroundColor: 'rgba(59, 130, 246, 0.1)',
@@ -73,7 +74,7 @@ export class LineChartComponent implements OnDestroy {
             pointHoverRadius: 5,
           },
           {
-            label: 'Ideal',
+            label: $localize`Ideal`,
             data: idealData,
             borderColor: '#22c55e',
             backgroundColor: 'transparent',
@@ -101,8 +102,8 @@ export class LineChartComponent implements OnDestroy {
           },
           tooltip: {
             callbacks: {
-              title: (items) => `Fecha: ${items[0].label}`,
-              label: (context) => `${context.dataset.label}: ${context.raw} tareas`
+              title: (items) => $localize`Fecha: ${items[0].label}:fecha:`,
+              label: (context) => $localize`${context.dataset.label}:serie:: ${context.raw}:cuantas: tareas`
             }
           }
         },
@@ -113,7 +114,7 @@ export class LineChartComponent implements OnDestroy {
           },
           y: {
             beginAtZero: true,
-            title: { display: true, text: 'Tareas restantes' },
+            title: { display: true, text: $localize`Tareas restantes` },
             grid: { color: 'rgba(0,0,0,0.05)' }
           }
         }

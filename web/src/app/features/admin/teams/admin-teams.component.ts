@@ -61,6 +61,14 @@ export class AdminTeamsComponent implements OnInit {
   formDescription = '';
   selectedMemberIds = signal<string[]>([]);
 
+  readonly formTitle = computed(() =>
+    this.editingTeam() ? $localize`Editar Equipo` : $localize`Nuevo Equipo`);
+
+  readonly formSubtitle = computed(() =>
+    this.editingTeam()
+      ? $localize`Modifica el nombre, descripción y miembros del equipo`
+      : $localize`Organiza usuarios en un nuevo equipo de trabajo`);
+
   filteredTeams = computed(() => {
     const q = this.searchQuery().toLowerCase().trim();
     if (!q) return this.teams();
@@ -125,7 +133,7 @@ export class AdminTeamsComponent implements OnInit {
 
   saveTeam(): void {
     if (!this.formName.trim()) {
-      alert('El nombre del equipo es requerido');
+      alert($localize`El nombre del equipo es requerido`);
       return;
     }
 
@@ -141,7 +149,7 @@ export class AdminTeamsComponent implements OnInit {
           this.closeFormModal();
           this.loadData();
         },
-        error: (err) => alert(err?.error || 'Error al actualizar equipo')
+        error: (err) => alert(err?.error || $localize`Error al actualizar equipo`)
       });
     } else {
       this.api.post('/teams', payload).subscribe({
@@ -149,18 +157,18 @@ export class AdminTeamsComponent implements OnInit {
           this.closeFormModal();
           this.loadData();
         },
-        error: (err) => alert(err?.error || 'Error al crear equipo')
+        error: (err) => alert(err?.error || $localize`Error al crear equipo`)
       });
     }
   }
 
   deleteTeam(team: TeamDto): void {
-    if (!confirm(`¿Estás seguro de eliminar el equipo "${team.name}"?`)) return;
+    if (!confirm($localize`¿Estás seguro de eliminar el equipo "${team.name}"?`)) return;
     this.api.delete(`/teams/${team.id}`).subscribe({
       next: () => {
         this.teams.update(list => list.filter(t => t.id !== team.id));
       },
-      error: (err) => alert(err?.error || 'Error al eliminar equipo')
+      error: (err) => alert(err?.error || $localize`Error al eliminar equipo`)
     });
   }
 

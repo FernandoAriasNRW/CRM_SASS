@@ -1,3 +1,4 @@
+using BuildingBlocks.Application.Localization;
 using Notifications.Domain.Entities;
 
 namespace Notifications.Application.DTOs;
@@ -42,4 +43,16 @@ public sealed record NotificationDto(
             notification.EntityId
         );
     }
+
+    /// <summary>
+    /// El aviso en el idioma de quien lo lee: se guardan en español.
+    ///
+    /// Sólo se traduce lo que escribió la aplicación. Un aviso sin tipo lo redactó una persona, y el
+    /// cuerpo de un comentario, una mención o un mensaje del chat es lo que alguien dijo.
+    /// </summary>
+    public NotificationDto In(string language) => Kind is null ? this : this with
+    {
+        Subject = Texts.Translate(Subject, language),
+        Body = NotificationCatalog.QuotesSomeone(Kind) ? Body : Texts.Translate(Body, language),
+    };
 }

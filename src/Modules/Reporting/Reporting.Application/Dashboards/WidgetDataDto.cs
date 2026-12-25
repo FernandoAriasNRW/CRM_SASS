@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Application.Abstractions;
 using BuildingBlocks.Domain;
 using Reporting.Application.Abstractions;
@@ -25,4 +27,4 @@ public sealed record WidgetDataDto(
     string? Subtitle,
     IReadOnlyList<string> Columns,
     IReadOnlyList<IReadOnlyList<string>> Rows,
-    string? Error);
+    [property: JsonConverter(typeof(TranslatedTextConverter))] string? Error);

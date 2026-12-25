@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using BuildingBlocks.Application.Localization;
 using ClosedXML.Excel;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
@@ -97,7 +98,7 @@ public sealed class PdfWriter : IReportWriter
                 if (table.IsEmpty)
                 {
                     page.Footer().PaddingTop(10)
-                        .Text("No hay datos para este informe.")
+                        .Text(Texts.Translate("No hay datos para este informe."))
                         .FontColor(Colors.Grey.Darken1).Italic();
                 }
                 else
@@ -105,7 +106,7 @@ public sealed class PdfWriter : IReportWriter
                     page.Footer().AlignRight().Text(text =>
                     {
                         text.CurrentPageNumber();
-                        text.Span(" de ");
+                        text.Span($" {Texts.Translate("de")} ");
                         text.TotalPages();
                     });
                 }

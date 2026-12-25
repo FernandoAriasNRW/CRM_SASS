@@ -61,7 +61,8 @@
               "src/styles.scss"
             ],
             "scripts": [],
-            "localize": true
+            "localize": true,
+            "i18nMissingTranslation": "error"
           },
           "configurations": {
             "production": {

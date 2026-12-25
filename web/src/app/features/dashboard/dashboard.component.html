@@ -3,29 +3,29 @@
     <div>
       <h2 class="text-2xl font-semibold tracking-tight">
         @if (viewType() === 'default') {
-          Dashboard General
+          <span i18n>Dashboard General</span>
         } @else if (viewType() === 'public') {
-          Dashboards Públicos
+          <span i18n>Dashboards Públicos</span>
         } @else if (viewType() === 'all') {
-          Todos los Dashboards
+          <span i18n>Todos los Dashboards</span>
         } @else if (viewType() === 'private') {
-          Mis Dashboards Privados
+          <span i18n>Mis Dashboards Privados</span>
         } @else {
-          Dashboards Públicos
+          <span i18n>Dashboards Públicos</span>
         }
       </h2>
       <p class="text-sm text-muted-foreground">
         @if (viewType() === 'default') {
-          Resumen de métricas y estadísticas del workspace
+          <span i18n>Resumen de métricas y estadísticas del workspace</span>
         } @else {
-          Gestiona tus dashboards personalizados
+          <span i18n>Gestiona tus dashboards personalizados</span>
         }
       </p>
     </div>
     
     <button uiButton (click)="openCreateModal()" variant="default" class="flex items-center gap-2">
       <ng-icon name="lucidePlus" size="16"></ng-icon>
-      Nuevo Dashboard
+      <span i18n>Nuevo Dashboard</span>
     </button>
   </div>
 
@@ -226,7 +226,7 @@
               </div>
             </div>
             <p class="text-sm text-muted-foreground mb-2">
-              Creado el @if (dashboard.createdById === authStore.userInfo()?.id) { <span i18n>Por ti</span> } @else { <span i18n>Por otro usuario</span> }
+              @if (dashboard.createdById === authStore.userInfo()?.id) { <span i18n>Creado por ti</span> } @else { <span i18n>Creado por otra persona</span> }
             </p>
             <div class="mb-2 min-h-5">
               <app-tag-chips [tagIds]="dashboard.tagIds" />
@@ -234,7 +234,7 @@
             <div class="flex items-center justify-between mt-4">
               <button uiButton variant="outline" size="sm" class="w-full">
                 <ng-icon name="lucideLayout" size="14" class="mr-2"></ng-icon>
-                Ver
+                <span i18n>Ver</span>
               </button>
               @if (canEditDashboard(dashboard)) {
                 <button uiButton variant="ghost" size="sm" class="ml-2" (click)="$event.stopPropagation(); dashboardTagging.set(dashboard)"
@@ -274,7 +274,7 @@
   [isOpen]="showCreateModal"
   (closed)="showCreateModal = false"
   i18n-title title="Nuevo Dashboard Personalizado"
-  subtitle="Crea un tablero de métricas personalizado para tu equipo"
+  i18n-subtitle subtitle="Crea un tablero de métricas personalizado para tu equipo"
   size="md"
 >
   <div class="space-y-4 py-2">

@@ -60,10 +60,37 @@ module.exports = tseslint.config(
       // ── Deuda heredada: plantillas ──────────────────────────────────────
       '@angular-eslint/template/prefer-control-flow': 'warn',        // 33
 
+      // ── Español e inglés ────────────────────────────────────────────────
+      // Un texto sin marcar no entra en el catálogo: sale en español en la versión inglesa y ni
+      // la extracción ni la compilación lo notan.
+      '@angular-eslint/template/i18n': [
+        'error',
+        {
+          checkId: false,
+          checkText: true,
+          checkAttributes: true,
+          boundTextAllowedPattern: 'h', // «3h»: la abreviatura es la misma en los dos.
+          ignoreTags: ['kbd'],
+          // Lo que no lee nadie: valores de una lista, identificadores y dibujo.
+          ignoreAttributes: [
+            'variant', 'size', 'data-testid', 'entityType', 'targetType', 'entity', 'kind', 'form', 'accept',
+            'aria-labelledby', 'aria-controls', 'aria-autocomplete', 'aria-live', 'aria-haspopup',
+            'rel', 'd', 'stroke-linejoin', 'stroke-linecap', 'orient', 'marker-end',
+            'preload', 'loading', 'inputmode', 'content',
+          ],
+        },
+      ],
+
       // ── Accesibilidad: 64 avisos, el grueso del trabajo WCAG ────────────
       '@angular-eslint/template/click-events-have-key-events': 'warn', // 23
       '@angular-eslint/template/interactive-supports-focus': 'warn',   // 23
       '@angular-eslint/template/label-has-associated-control': 'warn', // 18
     },
+  },
+  {
+    // La página que envuelve la aplicación no pasa por el catálogo, y las plantillas de las pruebas
+    // no las ve nadie.
+    files: ['src/index.html', '**/*.spec.ts/**'],
+    rules: { '@angular-eslint/template/i18n': 'off' },
   },
 );

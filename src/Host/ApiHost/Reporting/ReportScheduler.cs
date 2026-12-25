@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using Microsoft.EntityFrameworkCore;
 using Reporting.Application.Exports;
 using Reporting.Application.Schedules;
@@ -132,7 +133,7 @@ public sealed class ReportScheduler(
 
         var export = Export.Request(
             timeProvider.GetUtcNow().UtcDateTime,
-            schedule.TenantId, schedule.ReportId, schedule.RecipientId, schedule.Format);
+            schedule.TenantId, schedule.ReportId, schedule.RecipientId, schedule.Format, schedule.Language);
 
         if (export.IsFailure)
             throw new InvalidOperationException(export.Error);
@@ -182,14 +183,17 @@ public sealed class ReportScheduler(
             return;
         }
 
+        using var language = Languages.Use(schedule.Language);
+
         try
         {
             await email.SendAsync(
                 address,
-                $"Tu informe programado: {reportName}",
-                $"<p>El informe <strong>{System.Net.WebUtility.HtmlEncode(reportName)}</strong> "
-                + $"({schedule.Format.Name}) se está generando.</p>"
-                + "<p>Lo encontrarás en la pantalla de informes en cuanto esté listo.</p>",
+                Texts.Format("Tu informe programado: {0}", reportName),
+                Texts.Format(
+                    "<p>El informe <strong>{0}</strong> ({1}) se está generando.</p>"
+                    + "<p>Lo encontrarás en la pantalla de informes en cuanto esté listo.</p>",
+                    System.Net.WebUtility.HtmlEncode(reportName), schedule.Format.Name),
                 ct);
         }
         catch (Exception ex)

@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Domain;
 using Reporting.Application.Abstractions;
 using Reporting.Application.Abstractions.Repositories;
@@ -43,7 +44,7 @@ public sealed class GetDashboardDataHandler(
 
     private async Task<WidgetDataDto> SingleWidgetAsync(Guid tenantId, Widget widget, CancellationToken ct)
     {
-        var title = widget.Title ?? "Informe";
+        var title = widget.Title ?? Texts.Translate("Informe");
         var visualization = widget.Visualization ?? "table";
 
         var report = await reports.GetByIdAsync(tenantId, widget.ReportId, ct);

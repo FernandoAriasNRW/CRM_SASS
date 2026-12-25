@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Domain;
 using Reporting.Application.Abstractions;
 using Reporting.Application.Abstractions.Repositories;
@@ -28,12 +29,16 @@ public sealed class GetMyDashboardHandler(
         // Primera vez: se crea el panel con los informes de partida. Cada uno es un informe de
         // verdad, guardado y editable, no un recuadro fijo: quien no lo quiera lo cambia o lo
         // quita, en vez de mirar algo que no puede tocar.
-        var dashboard = Dashboard.CreatePersonal(request.TenantId, request.UserId);
+        var dashboard = Dashboard.CreatePersonal(request.TenantId, request.UserId, Texts.Translate("Mi panel"));
 
         var created = new List<(Guid ReportId, StarterDashboard.SuggestedWidget Suggested)>();
 
-        foreach (var suggested in StarterDashboard.Reports())
+        // Los nombres se guardan en el idioma de quien estrena el panel: a partir de ahí son suyos y
+        // los cambia si quiere.
+        foreach (var starter in StarterDashboard.Reports())
         {
+            var suggested = starter with { Name = Texts.Translate(starter.Name) };
+
             var report = Report.Create(
                 timeProvider.GetUtcNow().UtcDateTime,
                 request.TenantId, request.UserId, suggested.Name,

@@ -18,7 +18,7 @@
       <!-- Pinned -->
       <div>
         <div class="text-sm font-semibold mb-3 flex items-center justify-between">
-          <span>Anclados ({{ pinnedItems.length }}/6)</span>
+          <span i18n>Anclados ({{ pinnedItems.length }}/6)</span>
           @if (pinnedItems.length > 6) {
             <span class="text-xs text-destructive" i18n>¡Supera el límite!</span>
           }
@@ -85,7 +85,7 @@
         Cancelar
       </button>
       <button (click)="save()" [disabled]="pinnedItems.length > 6" class="px-4 py-2 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-        Guardar cambios
+        <span i18n>Guardar cambios</span>
       </button>
     </div>
   </div>

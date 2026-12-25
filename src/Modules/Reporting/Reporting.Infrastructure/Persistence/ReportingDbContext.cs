@@ -1,4 +1,5 @@
 using BuildingBlocks.Application.Abstractions;
+using BuildingBlocks.Application.Localization;
 using BuildingBlocks.Application.Visibility;
 using BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -66,6 +67,11 @@ public sealed class ReportingDbContext(DbContextOptions<ReportingDbContext> opti
     modelBuilder.Entity<ExportContent>()
         .Property(c => c.Bytes)
         .HasColumnType("LONGBLOB");
+
+    // Lo que ya estaba pedido o programado antes de guardar el idioma se queda en español, que es
+    // como salía.
+    modelBuilder.Entity<Export>().Property(e => e.Language).HasMaxLength(2).HasDefaultValue(Languages.Spanish);
+    modelBuilder.Entity<ReportSchedule>().Property(p => p.Language).HasMaxLength(2).HasDefaultValue(Languages.Spanish);
 
     // El trabajador pregunta por las activas cada pocos minutos y sobre todos los inquilinos.
     modelBuilder.Entity<ReportSchedule>()

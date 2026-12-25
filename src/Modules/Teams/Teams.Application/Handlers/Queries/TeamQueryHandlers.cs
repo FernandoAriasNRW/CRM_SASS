@@ -30,7 +30,7 @@ public sealed class GetTeamByIdQueryHandler(ITeamRepository repository) : IQuery
     public async Task<Result<TeamDto>> Handle(GetTeamByIdQuery request, CancellationToken cancellationToken)
     {
         var team = await repository.GetByIdAsync(request.TenantId, request.TeamId, cancellationToken);
-        if (team is null) return Result<TeamDto>.Failure("Team not found");
+        if (team is null) return Result<TeamDto>.Failure("Equipo no encontrado");
         
         var dto = TeamDto.FromDomain(team);
         return Result<TeamDto>.Success(dto);

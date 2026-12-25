@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, input, output } from '@angular/core';
+import { Component, inject, OnInit, computed, signal, input, output } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/api.service';
@@ -69,6 +69,23 @@ export class GranularPermissionsModalComponent implements OnInit {
   loading = signal(false);
   saving = signal(false);
   error = signal('');
+
+  /** Una frase entera por tipo: en español cambia el artículo y no se puede componer. */
+  readonly subtitle = computed(() => {
+    switch (this.targetType()) {
+      case 'User': return $localize`Define los niveles de acceso a recursos para esta persona`;
+      case 'Team': return $localize`Define los niveles de acceso a recursos para este equipo`;
+      case 'Role': return $localize`Define los niveles de acceso a recursos para este rol`;
+    }
+  });
+
+  readonly targetLabel = computed(() => {
+    switch (this.targetType()) {
+      case 'User': return $localize`Persona`;
+      case 'Team': return $localize`Equipo`;
+      case 'Role': return $localize`Rol`;
+    }
+  });
   successMsg = signal('');
 
   // Las claves van en singular porque es lo que preguntan los comandos al autorizar. En plural
@@ -77,57 +94,57 @@ export class GranularPermissionsModalComponent implements OnInit {
   resources = signal<ResourcePermissionItem[]>([
     {
       key: 'Project',
-      name: 'Proyectos & Espacios',
-      description: 'Crear, editar, borrar y administrar proyectos y espacios del workspace',
+      name: $localize`Proyectos & Espacios`,
+      description: $localize`Crear, editar, borrar y administrar proyectos y espacios del workspace`,
       icon: 'lucideFolderKanban',
       level: 'Edit'
     },
     {
       key: 'Task',
-      name: 'Tareas & Elementos',
-      description: 'Gestión de tareas, asignaciones, estados y tableros',
+      name: $localize`Tareas & Elementos`,
+      description: $localize`Gestión de tareas, asignaciones, estados y tableros`,
       icon: 'lucideCheckSquare',
       level: 'Edit'
     },
     {
       key: 'Ticket',
-      name: 'Tickets & Soporte',
-      description: 'Abrir, asignar, cambiar de estado y cerrar tickets',
+      name: $localize`Tickets & Soporte`,
+      description: $localize`Abrir, asignar, cambiar de estado y cerrar tickets`,
       icon: 'lucideCheckSquare',
       level: 'Edit'
     },
     {
       key: 'Document',
-      name: 'Documentación & Wikis',
-      description: 'Crear, editar, compartir y eliminar documentos y plantillas',
+      name: $localize`Documentación & Wikis`,
+      description: $localize`Crear, editar, compartir y eliminar documentos y plantillas`,
       icon: 'lucideFileText',
       level: 'Edit'
     },
     {
       key: 'Webhook',
-      name: 'Webhooks & Integraciones',
-      description: 'Configurar suscripciones de webhook, secretos HMAC y eventos globales',
+      name: $localize`Webhooks & Integraciones`,
+      description: $localize`Configurar suscripciones de webhook, secretos HMAC y eventos globales`,
       icon: 'lucideWebhook',
       level: 'View'
     },
     {
       key: 'Team',
-      name: 'Equipos & Miembros',
-      description: 'Gestión de grupos de trabajo y asignación de usuarios',
+      name: $localize`Equipos & Miembros`,
+      description: $localize`Gestión de grupos de trabajo y asignación de usuarios`,
       icon: 'lucideUsers',
       level: 'View'
     },
     {
       key: 'Report',
-      name: 'Reportes & Analíticas',
-      description: 'Visualización de tableros de rendimiento, exportación y métricas',
+      name: $localize`Reportes & Analíticas`,
+      description: $localize`Visualización de tableros de rendimiento, exportación y métricas`,
       icon: 'lucideBarChart3',
       level: 'View'
     },
     {
       key: 'Settings',
-      name: 'Configuración del Workspace',
-      description: 'Administración global de tenant, facturación y preferencias',
+      name: $localize`Configuración del Workspace`,
+      description: $localize`Administración global de tenant, facturación y preferencias`,
       icon: 'lucideSettings',
       level: 'None'
     }
@@ -189,7 +206,7 @@ export class GranularPermissionsModalComponent implements OnInit {
     this.api.post('/permissions', payload).subscribe({
       next: () => {
         this.saving.set(false);
-        this.successMsg.set('Permisos granulares actualizados correctamente');
+        this.successMsg.set($localize`Permisos granulares actualizados correctamente`);
         setTimeout(() => {
           this.saved.emit();
           this.closeModal.emit();
@@ -197,7 +214,7 @@ export class GranularPermissionsModalComponent implements OnInit {
       },
       error: (err) => {
         this.saving.set(false);
-        this.error.set(err?.error || 'Error al guardar permisos');
+        this.error.set(err?.error || $localize`Error al guardar permisos`);
       }
     });
   }

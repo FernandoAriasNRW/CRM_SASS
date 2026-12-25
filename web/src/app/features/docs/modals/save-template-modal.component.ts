@@ -27,7 +27,7 @@ import { DocsService, type DocumentDto } from '../docs.service';
             <div class="w-8 h-8 rounded-lg bg-primary-subtle text-primary-subtle-fg flex items-center justify-center">
               <ng-icon name="lucideLayoutTemplate" class="w-4 h-4" aria-hidden="true" />
             </div>
-            <h3 id="titulo-guardar-plantilla" class="text-base font-bold text-foreground" i18n>Save as Template</h3>
+            <h3 id="titulo-guardar-plantilla" class="text-base font-bold text-foreground" i18n>Guardar como plantilla</h3>
           </div>
           <button type="button" (click)="closed.emit()"
                   i18n-aria-label aria-label="Cerrar"
@@ -37,12 +37,12 @@ import { DocsService, type DocumentDto } from '../docs.service';
         </div>
 
         <p class="text-xs text-muted-foreground mb-4" i18n>
-          Convert this document into a reusable template for your workspace.
+          Convierte este documento en una plantilla que se puede reutilizar en la organización.
         </p>
 
         <div class="space-y-3">
           <div>
-            <label for="plantilla-titulo" class="block text-xs font-medium text-muted-foreground mb-1" i18n>Template Title</label>
+            <label for="plantilla-titulo" class="block text-xs font-medium text-muted-foreground mb-1" i18n>Título de la plantilla</label>
             <input id="plantilla-titulo" type="text" [(ngModel)]="title"
                    class="w-full px-3 py-2 text-sm bg-muted border border-border rounded-lg
                           focus:outline-none focus:ring-2 focus:ring-ring" />
@@ -51,7 +51,7 @@ import { DocsService, type DocumentDto } from '../docs.service';
           <div>
             <label for="plantilla-descripcion" class="block text-xs font-medium text-muted-foreground mb-1" i18n>Descripción</label>
             <textarea id="plantilla-descripcion" rows="2" [(ngModel)]="description"
-                      i18n-placeholder placeholder="Briefly describe what this template is used for..."
+                      i18n-placeholder placeholder="Explica en pocas palabras para qué sirve esta plantilla…"
                       class="w-full px-3 py-2 text-sm bg-muted border border-border rounded-lg
                              focus:outline-none focus:ring-2 focus:ring-ring"></textarea>
           </div>
@@ -71,7 +71,7 @@ import { DocsService, type DocumentDto } from '../docs.service';
                   class="px-4 py-2 text-xs font-medium text-primary-foreground bg-primary rounded-lg shadow-sm
                          hover:bg-primary/90 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-ring">
             @if (saving()) { <ng-container i18n>Guardando…</ng-container> }
-            @else { <ng-container i18n>Save Template</ng-container> }
+            @else { <ng-container i18n>Guardar plantilla</ng-container> }
           </button>
         </div>
       </div>
@@ -98,7 +98,7 @@ export class SaveTemplateModalComponent {
     // así el modal es utilizable desde cualquier sitio sin preparar nada antes.
     effect(() => {
       const doc = this.document();
-      this.title = `${doc.title} Template`;
+      this.title = $localize`Plantilla de ${doc.title}:documento:`;
       this.description = doc.description ?? '';
       this.error.set('');
     });

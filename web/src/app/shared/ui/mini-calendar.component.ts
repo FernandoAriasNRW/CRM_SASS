@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft, lucideChevronRight } from '@ng-icons/lucide';
+import { currentLanguage } from '../../core/language';
 
 export interface CalendarEvent {
   date: Date;
@@ -24,7 +25,9 @@ export class MiniCalendarComponent implements OnInit {
   year = 0;
   
   weeks: (Date | null)[][] = [];
-  weekDays = ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'];
+  weekDays = [
+    $localize`Do`, $localize`Lu`, $localize`Ma`, $localize`Mi`, $localize`Ju`, $localize`Vi`, $localize`Sa`
+  ];
 
   ngOnInit() {
     this.generateCalendar();
@@ -33,7 +36,7 @@ export class MiniCalendarComponent implements OnInit {
   generateCalendar() {
     this.year = this.currentDate.getFullYear();
     const month = this.currentDate.getMonth();
-    this.monthName = new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(this.currentDate);
+    this.monthName = new Intl.DateTimeFormat(currentLanguage(), { month: 'long' }).format(this.currentDate);
 
     const firstDayOfMonth = new Date(this.year, month, 1).getDay();
     const daysInMonth = new Date(this.year, month + 1, 0).getDate();

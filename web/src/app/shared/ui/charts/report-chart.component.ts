@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
 import type { EChartsOption } from 'echarts';
 
+import { currentLanguage } from '../../../core/language';
 import { echarts } from './echarts-modules';
 
 /**
@@ -34,13 +35,15 @@ export interface WidgetData {
  * no migrar los informes que la gente haya construido.
  */
 /**
- * Una celda de la tabla como número. Llega formateada en español —«1.234,5»— y la raya «—»
- * significa que no hay nada que promediar: es un hueco, no un cero.
+ * Una celda de la tabla como número. Llega formateada en el idioma de la pantalla —«1.234,5» en
+ * español, «1,234.5» en inglés— y la raya «—» significa que no hay nada que promediar: es un hueco,
+ * no un cero.
  */
-function toNumber(raw: string | undefined): number | null {
+export function toNumber(raw: string | undefined, language = currentLanguage()): number | null {
   if (!raw || raw === '—') return null;
 
-  const num = Number(raw.replace(/\./g, '').replace(',', '.').replace(/[^\d.-]/g, ''));
+  const plain = language === 'en' ? raw.replace(/,/g, '') : raw.replace(/\./g, '').replace(',', '.');
+  const num = Number(plain.replace(/[^\d.-]/g, ''));
   return Number.isFinite(num) ? num : null;
 }
 

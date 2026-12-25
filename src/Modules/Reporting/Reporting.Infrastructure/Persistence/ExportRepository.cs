@@ -16,11 +16,12 @@ public sealed class ExportRepository(TimeProvider timeProvider, ReportingDbConte
             .ToListAsync(ct);
 
     public Task<Export?> InProgressAsync(
-        Guid tenantId, Guid reportId, int formatValue, Guid requestedById, CancellationToken ct = default)
+        Guid tenantId, Guid reportId, int formatValue, string language, Guid requestedById, CancellationToken ct = default)
         => db.Exports.AsNoTracking()
             .Where(e => e.TenantId == tenantId
                         && e.ReportId == reportId
                         && e.FormatValue == formatValue
+                        && e.Language == language
                         && e.RequestedById == requestedById
                         && (e.StatusValue == 1 || e.StatusValue == 2))
             .OrderByDescending(e => e.RequestedAtUtc)

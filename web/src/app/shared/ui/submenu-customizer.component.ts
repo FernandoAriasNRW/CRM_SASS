@@ -28,12 +28,12 @@ export class SubmenuCustomizerComponent implements OnInit {
   selectedTemplate: any = null;
 
   commonLinks = [
-    { label: 'Calendario', route: '/calendar' },
-    { label: 'Chat', route: '/chat' },
-    { label: 'Reportes', route: '/reports' },
-    { label: 'Tareas Completadas', route: '/tasks', queryParams: { filter: 'done' } },
-    { label: 'Tickets Cerrados', route: '/tickets', queryParams: { filter: 'closed' } },
-    { label: 'Mi Perfil', route: '/profile' }
+    { label: $localize`Calendario`, route: '/calendar' },
+    { label: $localize`Chat`, route: '/chat' },
+    { label: $localize`Reportes`, route: '/reports' },
+    { label: $localize`Tareas Completadas`, route: '/tasks', queryParams: { filter: 'done' } },
+    { label: $localize`Tickets Cerrados`, route: '/tickets', queryParams: { filter: 'closed' } },
+    { label: $localize`Mi Perfil`, route: '/profile' }
   ];
 
   applyTemplate() {

@@ -17,8 +17,8 @@ import { Component, input } from '@angular/core';
         </div>
       </div>
       <div class="flex justify-between text-xs text-muted-foreground">
-        <span>{{ doneCount() }} completadas</span>
-        <span>{{ totalCount() }} total</span>
+        <span i18n>{{ doneCount() }} completadas</span>
+        <span i18n>{{ totalCount() }} en total</span>
       </div>
     </div>
   `

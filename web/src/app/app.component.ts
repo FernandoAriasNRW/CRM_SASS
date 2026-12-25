@@ -107,14 +107,14 @@ export class AppComponent implements OnInit {
         const fullUrl = e.urlAfterRedirects || e.url || '';
         const cleanPath = fullUrl.split('?')[0];
         const seg = cleanPath.split('/')[1] || '';
-        if (seg.toLowerCase() === 'admin') return 'Admin';
+        if (seg.toLowerCase() === 'admin') return $localize`Administración`;
         const item = this.navStore.allItems().find(i => i.route === `/${seg}`);
         if (item) return item.label;
-        if (!seg || seg.toLowerCase() === 'home') return 'Home';
+        if (!seg || seg.toLowerCase() === 'home') return $localize`Inicio`;
         return seg.charAt(0).toUpperCase() + seg.slice(1);
       })
     ),
-    { initialValue: 'Dashboard' }
+    { initialValue: $localize`Inicio` }
   );
 
   // ── El panel de navegación del módulo ──────────────────────────────────────

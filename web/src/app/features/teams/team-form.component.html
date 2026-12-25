@@ -1,4 +1,4 @@
-<app-drawer [isOpen]="true" (closed)="close.emit()" [title]="team ? 'Editar Equipo' : 'Nuevo Equipo'" subtitle="Configuración de equipo y permisos">
+<app-drawer [isOpen]="true" (closed)="close.emit()" [title]="drawerTitle" i18n-subtitle subtitle="Configuración de equipo y permisos">
   <div class="py-2 space-y-4">
     <div class="space-y-1.5">
       <label for="team-form-nombre" class="text-sm font-medium" i18n>Nombre</label>
