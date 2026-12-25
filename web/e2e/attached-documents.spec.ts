@@ -66,6 +66,9 @@ test('a document is attached from the task and can be removed', async ({ page })
     }
     if (/\/docs(\?|$)/.test(url)) return r.fulfill(json([DOC]));
     if (/\/tasks(\?|$)/.test(url)) return r.fulfill(json({ items: [TASK], totalCount: 1 }));
+    // La ficha vuelve a pedir la tarea al abrirse. Contestarle con una lista vacía la dejaba sin
+    // identificador si llegaba antes de adjuntar, y la prueba fallaba unas veces sí y otras no.
+    if (/\/tasks\/[^/]+$/.test(url)) return r.fulfill(json(TASK));
     return r.fulfill(json({ items: [], totalCount: 0 }));
   });
 
