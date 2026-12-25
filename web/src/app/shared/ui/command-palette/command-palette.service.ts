@@ -9,6 +9,9 @@ import {
 } from '@ng-icons/lucide';
 import { DEFAULT_NAV_ITEMS, NAV_ICONS, type NavItem } from '../../../core/navigation-signal.store';
 import { LANGUAGES, currentLanguage, urlInLanguage } from '../../../core/language';
+import { projectStatusLabel } from '../../../features/projects/project-vocabulary';
+import { taskStatusLabel } from '../../../features/tasks/task-vocabulary';
+import { statusLabel } from '../../../features/tickets/ticket-vocabulary';
 
 export type CommandGroup = 'Ir a' | 'Acciones' | 'Proyectos' | 'Tareas' | 'Tickets';
 
@@ -102,7 +105,7 @@ export class CommandPaletteService {
     })),
     {
       id: 'accion-nuevo-proyecto',
-      label: 'Nuevo proyecto',
+      label: $localize`Nuevo proyecto`,
       group: 'Acciones',
       icon: 'lucideFolderPlus',
       keywords: 'crear añadir project',
@@ -110,7 +113,7 @@ export class CommandPaletteService {
     },
     {
       id: 'accion-nueva-tarea',
-      label: 'Nueva tarea',
+      label: $localize`Nueva tarea`,
       group: 'Acciones',
       icon: 'lucidePlus',
       keywords: 'crear añadir task',
@@ -118,7 +121,7 @@ export class CommandPaletteService {
     },
     {
       id: 'accion-nuevo-ticket',
-      label: 'Nuevo ticket',
+      label: $localize`Nuevo ticket`,
       group: 'Acciones',
       icon: 'lucideTicket',
       keywords: 'crear añadir incidencia soporte',
@@ -126,7 +129,7 @@ export class CommandPaletteService {
     },
     {
       id: 'accion-mis-tareas',
-      label: 'Mis tareas',
+      label: $localize`Mis tareas`,
       group: 'Acciones',
       icon: 'lucideCheckSquare',
       keywords: 'asignadas mí',
@@ -134,7 +137,7 @@ export class CommandPaletteService {
     },
     {
       id: 'accion-perfil',
-      label: 'Mi perfil',
+      label: $localize`Mi perfil`,
       group: 'Acciones',
       icon: 'lucideUser',
       keywords: 'cuenta ajustes preferencias',
@@ -142,7 +145,7 @@ export class CommandPaletteService {
     },
     {
       id: 'accion-design-system',
-      label: 'Sistema de diseño',
+      label: $localize`Sistema de diseño`,
       group: 'Acciones',
       icon: 'lucidePalette',
       keywords: 'componentes guia estilos tokens color',
@@ -161,11 +164,11 @@ export class CommandPaletteService {
     })),
     {
       id: 'accion-tema',
-      label: 'Cambiar tema claro / oscuro',
+      label: $localize`Cambiar tema claro / oscuro`,
       group: 'Acciones',
       icon: 'lucideMoon',
       keywords: 'dark light modo oscuro claro',
-      hint: 'Alterna',
+      hint: $localize`Alterna`,
       run: () => document.documentElement.classList.toggle('dark'),
     },
   ]);
@@ -228,9 +231,9 @@ export class CommandPaletteService {
         if (normalize(this.query()) !== normalize(term)) return;
 
         this.remote.set([
-          ...projects.map(p => this.command('Proyectos', 'lucideFolderKanban', p.id, p.name, p.status, '/projects')),
-          ...tasks.map(t => this.command('Tareas', 'lucideCheckSquare', t.id, t.title, t.status, '/tasks')),
-          ...tickets.map(t => this.command('Tickets', 'lucideTicket', t.id, t.title, t.status, '/tickets')),
+          ...projects.map(p => this.command('Proyectos', 'lucideFolderKanban', p.id, p.name, p.status && projectStatusLabel(p.status), '/projects')),
+          ...tasks.map(t => this.command('Tareas', 'lucideCheckSquare', t.id, t.title, t.status && taskStatusLabel(t.status), '/tasks')),
+          ...tickets.map(t => this.command('Tickets', 'lucideTicket', t.id, t.title, t.status && statusLabel(t.status), '/tickets')),
         ]);
         this.searching.set(false);
       },

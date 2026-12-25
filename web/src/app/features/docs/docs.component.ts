@@ -765,7 +765,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
     if (event) event.stopPropagation();
     this.isNewDocDropdownOpen.set(false);
 
-    const title = type === 2 ? $localize`Untitled Wiki` : $localize`Untitled Document`;
+    const title = type === 2 ? $localize`Wiki sin título` : $localize`Documento sin título`;
     this.docsService.createDocument({
       title,
       description: '',
@@ -783,7 +783,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
       },
       error: (err) => {
         console.error('Error creating doc:', err);
-        alert('Error creating document');
+        alert($localize`No se pudo crear el documento`);
       }
     });
   }
@@ -1115,9 +1115,9 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
   getTypeLabel(type: number): string {
     switch (type) {
       case 2: return 'Wiki';
-      case 3: return 'Meeting Note';
-      case 4: return 'Template';
-      default: return 'List';
+      case 3: return $localize`Nota de reunión`;
+      case 4: return $localize`Plantilla`;
+      default: return $localize`Documento`;
     }
   }
 

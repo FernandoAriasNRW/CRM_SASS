@@ -114,8 +114,8 @@ export class TicketsComponent implements OnInit {
 
   // Advanced Filters definition
   filterFields = computed<FilterField[]>(() => [
-    { key: 'priority', label: 'Priority', type: 'select', options: this.priorities().map(p => ({ label: p, value: p })) },
-    { key: 'status', label: 'Status', type: 'select', options: this.statuses.map(s => ({ label: s, value: s })) },
+    { key: 'priority', label: $localize`Prioridad`, type: 'select', options: this.priorities().map(p => ({ label: this.priorityLabel(p), value: p })) },
+    { key: 'status', label: $localize`Estado`, type: 'select', options: this.statuses.map(s => ({ label: this.statusLabel(s), value: s })) },
     { key: 'startDate', label: $localize`Desde`, type: 'date' },
     { key: 'endDate', label: $localize`Hasta`, type: 'date' }
   ]);

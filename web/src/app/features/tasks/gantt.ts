@@ -1,4 +1,5 @@
 import type { TaskItem } from './task-create-modal.component';
+import { currentLanguage } from '../../core/language';
 
 /**
  * Los cálculos del diagrama de Gantt, sin Angular ni DOM.
@@ -138,7 +139,7 @@ export function axisTicks(range: Range): { day: Day; label: string }[] {
     if (day === range.firstDay || date.getUTCDate() === 1) {
       ticks.push({
         day,
-        label: date.toLocaleDateString(undefined, {
+        label: date.toLocaleDateString(currentLanguage(), {
           month: 'short', year: 'numeric', timeZone: 'UTC',
         }),
       });

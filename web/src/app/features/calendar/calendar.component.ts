@@ -16,6 +16,7 @@ import {
   CalendarService, toIsoDate,
   type DailyAgenda, type AgendaItem, type CalendarEvent
 } from './calendar.service';
+import { currentLanguage } from '../../core/language';
 
 /** Un día de la rejilla del mes. `null` en los huecos de antes del día 1. */
 interface MonthDay {
@@ -83,7 +84,7 @@ export class CalendarComponent implements OnInit {
   ];
 
   readonly monthLabel = computed(() =>
-    this.currentMonth().toLocaleDateString('es', { month: 'long', year: 'numeric' }));
+    this.currentMonth().toLocaleDateString(currentLanguage(), { month: 'long', year: 'numeric' }));
 
   /**
    * La rejilla del mes, empezando en lunes.
@@ -152,7 +153,7 @@ export class CalendarComponent implements OnInit {
 
     return target.calendarEvent
       ? target.calendarEvent.title
-      : target.day.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+      : target.day.toLocaleDateString(currentLanguage(), { weekday: 'long', day: 'numeric', month: 'long' });
   });
 
   ngOnInit(): void {
@@ -366,10 +367,10 @@ export class CalendarComponent implements OnInit {
   }
 
   private async cancel(calendarEvent: CalendarEvent): Promise<void> {
-    const reason = prompt(`¿Por qué se anula «${calendarEvent.title}»?`) ?? null;
+    const reason = prompt($localize`¿Por qué se anula «${calendarEvent.title}»?`) ?? null;
 
     await this.calendar.cancel(calendarEvent.id, reason);
-    this.toast.success($localize`Evento anulado`, 'Sigue en el calendario, tachado.');
+    this.toast.success($localize`Evento anulado`, $localize`Sigue en el calendario, tachado.`);
     await this.refresh();
   }
 
@@ -380,10 +381,10 @@ export class CalendarComponent implements OnInit {
   }
 
   private async moveToTrash(calendarEvent: CalendarEvent): Promise<void> {
-    if (!confirm(`¿Enviar «${calendarEvent.title}» a la papelera?`)) return;
+    if (!confirm($localize`¿Enviar «${calendarEvent.title}» a la papelera?`)) return;
 
     await this.calendar.moveToTrash(calendarEvent.id);
-    this.toast.success($localize`En la papelera`, 'Se puede recuperar desde la papelera.');
+    this.toast.success($localize`En la papelera`, $localize`Se puede recuperar desde la papelera.`);
     await this.refresh();
   }
 
@@ -397,11 +398,13 @@ export class CalendarComponent implements OnInit {
     const dayEvents = this.events().filter(e => isSameDay(new Date(e.startTime), day));
 
     if (dayEvents.length === 0) {
-      this.toast.info($localize`Nada que enviar`, 'Este día no tiene eventos.');
+      this.toast.info($localize`Nada que enviar`, $localize`Este día no tiene eventos.`);
       return;
     }
 
-    if (!confirm(`¿Enviar ${dayEvents.length} evento${dayEvents.length > 1 ? 's' : ''} a la papelera?`)) return;
+    if (!confirm(dayEvents.length === 1
+      ? $localize`¿Enviar 1 evento a la papelera?`
+      : $localize`¿Enviar ${dayEvents.length}:cuantos: eventos a la papelera?`)) return;
 
     // En serie y no en paralelo: son varias escrituras sobre el mismo agregado y lanzarlas a la
     // vez complica saber cuál falló si falla alguna.
@@ -409,7 +412,9 @@ export class CalendarComponent implements OnInit {
       await this.calendar.moveToTrash(calendarEvent.id);
     }
 
-    this.toast.success($localize`En la papelera`, `${dayEvents.length} evento${dayEvents.length > 1 ? 's' : ''}.`);
+    this.toast.success($localize`En la papelera`, dayEvents.length === 1
+      ? $localize`1 evento.`
+      : $localize`${dayEvents.length}:cuantos: eventos.`);
     await this.refresh();
   }
 

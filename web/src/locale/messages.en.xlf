@@ -5186,7 +5186,7 @@ Pending</target>
       </trans-unit>
       <trans-unit id="6231488788918865804" datatype="html">
         <source>Cargando…</source>
-        <target state="final">Loadingâ€¦</target>
+        <target state="final">Loading…</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/custom-fields/admin-custom-fields.component.html</context>
           <context context-type="linenumber">130,131</context>
@@ -5824,7 +5824,7 @@ Pending</target>
       </trans-unit>
       <trans-unit id="2138383669327533175" datatype="html">
         <source>Cargando comentarios…</source>
-        <target state="final">Loading commentsâ€¦</target>
+        <target state="final">Loading comments…</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/comentarios.component.html</context>
           <context context-type="linenumber">5,6</context>
@@ -5848,7 +5848,7 @@ Pending</target>
       </trans-unit>
       <trans-unit id="486025792742582932" datatype="html">
         <source>Escribe un comentario… (Ctrl+Enter para enviar)</source>
-        <target state="final">Write a commentâ€¦ (Ctrl+Enter to send)</target>
+        <target state="final">Write a comment… (Ctrl+Enter to send)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/ui/comentarios.component.html</context>
           <context context-type="linenumber">42,43</context>
@@ -10470,6 +10470,1054 @@ Pending</target>
           <context context-type="sourcefile">src/app/features/tickets/tickets.component.ts</context>
           <context context-type="linenumber">439</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="2874407596643567198" datatype="html">
+        <source>Administración</source>
+        <target>Administration</target>
+      </trans-unit>
+      <trans-unit id="558443185104442232" datatype="html">
+        <source>Por favor, inicia sesión nuevamente.</source>
+        <target>Please sign in again.</target>
+      </trans-unit>
+      <trans-unit id="1764307431256477360" datatype="html">
+        <source> Control total </source>
+        <target> Full control </target>
+      </trans-unit>
+      <trans-unit id="7241821498793991560" datatype="html">
+        <source>Control total</source>
+        <target>Full control</target>
+      </trans-unit>
+      <trans-unit id="8004596122736779338" datatype="html">
+        <source>Puede editar</source>
+        <target>Can edit</target>
+      </trans-unit>
+      <trans-unit id="2828869122708766792" datatype="html">
+        <source>Puede ver</source>
+        <target>Can view</target>
+      </trans-unit>
+      <trans-unit id="7004657999060784398" datatype="html">
+        <source>Sin acceso</source>
+        <target>No access</target>
+      </trans-unit>
+      <trans-unit id="1808612284118513409" datatype="html">
+        <source>Proyectos &amp; Espacios</source>
+        <target>Projects &amp; Spaces</target>
+      </trans-unit>
+      <trans-unit id="7866093963300545365" datatype="html">
+        <source>Crear, editar, eliminar y configurar proyectos del workspace</source>
+        <target>Create, edit, delete and configure workspace projects</target>
+      </trans-unit>
+      <trans-unit id="197866642954400868" datatype="html">
+        <source>Tareas &amp; Elementos</source>
+        <target>Tasks &amp; Items</target>
+      </trans-unit>
+      <trans-unit id="2295886336839357160" datatype="html">
+        <source>Creación, edición de estado, asignaciones y comentarios</source>
+        <target>Creation, status changes, assignments and comments</target>
+      </trans-unit>
+      <trans-unit id="343947455610149537" datatype="html">
+        <source>Tickets &amp; Soporte</source>
+        <target>Tickets &amp; Support</target>
+      </trans-unit>
+      <trans-unit id="5350571031469233585" datatype="html">
+        <source>Abrir, asignar, cambiar de estado y cerrar tickets</source>
+        <target>Open, assign, change the status of and close tickets</target>
+      </trans-unit>
+      <trans-unit id="384753200577817457" datatype="html">
+        <source>Documentación &amp; Wikis</source>
+        <target>Documentation &amp; Wikis</target>
+      </trans-unit>
+      <trans-unit id="4025786268530538505" datatype="html">
+        <source>Creación, edición y compartido de documentos TippTap</source>
+        <target>Creating, editing and sharing documents</target>
+      </trans-unit>
+      <trans-unit id="7170952780310574541" datatype="html">
+        <source>Webhooks &amp; Integraciones API</source>
+        <target>Webhooks &amp; API Integrations</target>
+      </trans-unit>
+      <trans-unit id="4377434540514525236" datatype="html">
+        <source>Configuración de webhooks, llaves HMAC y eventos de integración</source>
+        <target>Webhook settings, HMAC keys and integration events</target>
+      </trans-unit>
+      <trans-unit id="510665072177495630" datatype="html">
+        <source>Gestión de Equipos &amp; Miembros</source>
+        <target>Team &amp; Member Management</target>
+      </trans-unit>
+      <trans-unit id="5061078220224780565" datatype="html">
+        <source>Creación de equipos y asignación de usuarios</source>
+        <target>Creating teams and assigning users</target>
+      </trans-unit>
+      <trans-unit id="1288115085430489168" datatype="html">
+        <source>Reportes &amp; Analíticas</source>
+        <target>Reports &amp; Analytics</target>
+      </trans-unit>
+      <trans-unit id="1937376070332873466" datatype="html">
+        <source>Acceso a tableros de métricas y exportaciones</source>
+        <target>Access to metrics dashboards and exports</target>
+      </trans-unit>
+      <trans-unit id="9061474073287625693" datatype="html">
+        <source>Configuración Global del Workspace</source>
+        <target>Global Workspace Settings</target>
+      </trans-unit>
+      <trans-unit id="1182075570565740168" datatype="html">
+        <source>Ajustes del tenant, seguridad y facturación</source>
+        <target>Organization settings, security and billing</target>
+      </trans-unit>
+      <trans-unit id="8578319655904217186" datatype="html">
+        <source>Matriz de permisos de roles actualizada correctamente</source>
+        <target>Role permission matrix updated</target>
+      </trans-unit>
+      <trans-unit id="7651511884150409350" datatype="html">
+        <source>Error al guardar permisos de invitados</source>
+        <target>Could not save guest permissions</target>
+      </trans-unit>
+      <trans-unit id="2563562065186032660" datatype="html">
+        <source>Error al guardar permisos de miembros</source>
+        <target>Could not save member permissions</target>
+      </trans-unit>
+      <trans-unit id="5915287617703658226" datatype="html">
+        <source> Total </source>
+        <target> Full </target>
+      </trans-unit>
+      <trans-unit id="4458579094492352778" datatype="html">
+        <source>Define los niveles de acceso a recursos para esta persona</source>
+        <target>Set the resource access levels for this person</target>
+      </trans-unit>
+      <trans-unit id="6239661724125959619" datatype="html">
+        <source>Define los niveles de acceso a recursos para este equipo</source>
+        <target>Set the resource access levels for this team</target>
+      </trans-unit>
+      <trans-unit id="5103578037295480241" datatype="html">
+        <source>Define los niveles de acceso a recursos para este rol</source>
+        <target>Set the resource access levels for this role</target>
+      </trans-unit>
+      <trans-unit id="6459338148967667237" datatype="html">
+        <source>Rol</source>
+        <target>Role</target>
+      </trans-unit>
+      <trans-unit id="6298101104962558593" datatype="html">
+        <source>Crear, editar, borrar y administrar proyectos y espacios del workspace</source>
+        <target>Create, edit, delete and manage workspace projects and spaces</target>
+      </trans-unit>
+      <trans-unit id="4828600393242612655" datatype="html">
+        <source>Gestión de tareas, asignaciones, estados y tableros</source>
+        <target>Managing tasks, assignments, statuses and boards</target>
+      </trans-unit>
+      <trans-unit id="5214744918820062971" datatype="html">
+        <source>Crear, editar, compartir y eliminar documentos y plantillas</source>
+        <target>Create, edit, share and delete documents and templates</target>
+      </trans-unit>
+      <trans-unit id="2689647366693430318" datatype="html">
+        <source>Webhooks &amp; Integraciones</source>
+        <target>Webhooks &amp; Integrations</target>
+      </trans-unit>
+      <trans-unit id="2996224966758936772" datatype="html">
+        <source>Configurar suscripciones de webhook, secretos HMAC y eventos globales</source>
+        <target>Configure webhook subscriptions, HMAC secrets and global events</target>
+      </trans-unit>
+      <trans-unit id="4812086598890002695" datatype="html">
+        <source>Equipos &amp; Miembros</source>
+        <target>Teams &amp; Members</target>
+      </trans-unit>
+      <trans-unit id="6282129599590692808" datatype="html">
+        <source>Gestión de grupos de trabajo y asignación de usuarios</source>
+        <target>Managing work groups and assigning users</target>
+      </trans-unit>
+      <trans-unit id="4162852200254048799" datatype="html">
+        <source>Visualización de tableros de rendimiento, exportación y métricas</source>
+        <target>Viewing performance dashboards, exports and metrics</target>
+      </trans-unit>
+      <trans-unit id="4757706835688714288" datatype="html">
+        <source>Configuración del Workspace</source>
+        <target>Workspace Settings</target>
+      </trans-unit>
+      <trans-unit id="3249855026806677748" datatype="html">
+        <source>Administración global de tenant, facturación y preferencias</source>
+        <target>Global administration of the organization, billing and preferences</target>
+      </trans-unit>
+      <trans-unit id="1671850967167873013" datatype="html">
+        <source>Permisos granulares actualizados correctamente</source>
+        <target>Granular permissions updated</target>
+      </trans-unit>
+      <trans-unit id="3980402233391964117" datatype="html">
+        <source>Error al guardar permisos</source>
+        <target>Could not save permissions</target>
+      </trans-unit>
+      <trans-unit id="8027111866763695628" datatype="html">
+        <source>Miembro</source>
+        <target>Member</target>
+      </trans-unit>
+      <trans-unit id="6964010700919034946" datatype="html">
+        <source>Invitado</source>
+        <target>Guest</target>
+      </trans-unit>
+      <trans-unit id="6179615375113554229" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 equipo registrado} other {<x id="INTERPOLATION"/> equipos registrados}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 registered team} other {<x id="INTERPOLATION"/> registered teams}}</target>
+      </trans-unit>
+      <trans-unit id="4223327844864860409" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 miembro} other {<x id="INTERPOLATION"/> miembros}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 member} other {<x id="INTERPOLATION"/> members}}</target>
+      </trans-unit>
+      <trans-unit id="4257610236100226778" datatype="html">
+        <source>Sin descripción asignada.</source>
+        <target>No description.</target>
+      </trans-unit>
+      <trans-unit id="5294214572631650379" datatype="html">
+        <source>Modifica el nombre, descripción y miembros del equipo</source>
+        <target>Change the team's name, description and members</target>
+      </trans-unit>
+      <trans-unit id="4482375238636843444" datatype="html">
+        <source>Organiza usuarios en un nuevo equipo de trabajo</source>
+        <target>Organize users into a new team</target>
+      </trans-unit>
+      <trans-unit id="9070811555221272110" datatype="html">
+        <source>El nombre del equipo es requerido</source>
+        <target>The team name is required</target>
+      </trans-unit>
+      <trans-unit id="2547733723552049126" datatype="html">
+        <source>Error al actualizar equipo</source>
+        <target>Could not update the team</target>
+      </trans-unit>
+      <trans-unit id="8862604154772291497" datatype="html">
+        <source>Error al crear equipo</source>
+        <target>Could not create the team</target>
+      </trans-unit>
+      <trans-unit id="2337809972232092951" datatype="html">
+        <source>¿Estás seguro de eliminar el equipo &quot;<x id="PH" equiv-text="team.name"/>&quot;?</source>
+        <target>Are you sure you want to delete the team "<x id="PH" equiv-text="team.name"/>"?</target>
+      </trans-unit>
+      <trans-unit id="3456558883260596419" datatype="html">
+        <source>Error al eliminar equipo</source>
+        <target>Could not delete the team</target>
+      </trans-unit>
+      <trans-unit id="1456727077432700741" datatype="html">
+        <source>Empresa</source>
+        <target>Company</target>
+      </trans-unit>
+      <trans-unit id="8013744119479468097" datatype="html">
+        <source>Asunto</source>
+        <target>Subject</target>
+      </trans-unit>
+      <trans-unit id="6181392829528060012" datatype="html">
+        <source>Mensaje</source>
+        <target>Message</target>
+      </trans-unit>
+      <trans-unit id="1896093879997026163" datatype="html">
+        <source>Enviar</source>
+        <target>Send</target>
+      </trans-unit>
+      <trans-unit id="6281319829331064166" datatype="html">
+        <source>Hemos recibido tu solicitud</source>
+        <target>We have received your request</target>
+      </trans-unit>
+      <trans-unit id="278711059062759081" datatype="html">
+        <source>No se pudo enviar</source>
+        <target>It could not be sent</target>
+      </trans-unit>
+      <trans-unit id="8912511167957575501" datatype="html">
+        <source>No puedo descargar la factura</source>
+        <target>I can't download the invoice</target>
+      </trans-unit>
+      <trans-unit id="4599481445793445167" datatype="html">
+        <source>Al pulsar en descargar no pasa nada</source>
+        <target>Nothing happens when I click download</target>
+      </trans-unit>
+      <trans-unit id="7557744807562453853" datatype="html">
+        <source>Nuevo Usuario</source>
+        <target>New User</target>
+      </trans-unit>
+      <trans-unit id="6632777142199804295" datatype="html">
+        <source>Editar Usuario</source>
+        <target>Edit User</target>
+      </trans-unit>
+      <trans-unit id="7510255399035927202" datatype="html">
+        <source>Modifica los datos del usuario y asigna su rol</source>
+        <target>Change the user's details and assign their role</target>
+      </trans-unit>
+      <trans-unit id="1214471118180320782" datatype="html">
+        <source>Agrega un nuevo miembro a tu espacio de trabajo</source>
+        <target>Add a new member to your workspace</target>
+      </trans-unit>
+      <trans-unit id="8790164663082976363" datatype="html">
+        <source>Error al actualizar usuario</source>
+        <target>Could not update the user</target>
+      </trans-unit>
+      <trans-unit id="2033592898249818009" datatype="html">
+        <source>Error al crear usuario</source>
+        <target>Could not create the user</target>
+      </trans-unit>
+      <trans-unit id="2442381185739788702" datatype="html">
+        <source>¿Estás seguro de eliminar este usuario?</source>
+        <target>Are you sure you want to delete this user?</target>
+      </trans-unit>
+      <trans-unit id="6278938063151452567" datatype="html">
+        <source>¿Estás seguro de generar data falsa? Esto añadirá usuarios, equipos, proyectos y tareas aleatorias a la base de datos.</source>
+        <target>Are you sure you want to generate sample data? This will add random users, teams, projects and tasks to the database.</target>
+      </trans-unit>
+      <trans-unit id="6964997112837936557" datatype="html">
+        <source>Data falsa generada correctamente</source>
+        <target>Sample data generated</target>
+      </trans-unit>
+      <trans-unit id="2662114992773279972" datatype="html">
+        <source>Error al generar data</source>
+        <target>Could not generate the data</target>
+      </trans-unit>
+      <trans-unit id="5949760207241884151" datatype="html">
+        <source>¿Por qué se anula «<x id="PH" equiv-text="calendarEvent.title"/>»?</source>
+        <target>Why is “<x id="PH" equiv-text="calendarEvent.title"/>” being cancelled?</target>
+      </trans-unit>
+      <trans-unit id="2888908421249819020" datatype="html">
+        <source>Sigue en el calendario, tachado.</source>
+        <target>It stays on the calendar, crossed out.</target>
+      </trans-unit>
+      <trans-unit id="905206259787911022" datatype="html">
+        <source>¿Enviar «<x id="PH" equiv-text="calendarEvent.title"/>» a la papelera?</source>
+        <target>Move “<x id="PH" equiv-text="calendarEvent.title"/>” to the trash?</target>
+      </trans-unit>
+      <trans-unit id="6050057207320319179" datatype="html">
+        <source>Se puede recuperar desde la papelera.</source>
+        <target>You can restore it from the trash.</target>
+      </trans-unit>
+      <trans-unit id="5543094803304118409" datatype="html">
+        <source>Este día no tiene eventos.</source>
+        <target>This day has no events.</target>
+      </trans-unit>
+      <trans-unit id="4494475560269475821" datatype="html">
+        <source>¿Enviar 1 evento a la papelera?</source>
+        <target>Move 1 event to the trash?</target>
+      </trans-unit>
+      <trans-unit id="3741806545075088098" datatype="html">
+        <source>¿Enviar <x id="cuantos" equiv-text="dayEvents.length"/> eventos a la papelera?</source>
+        <target>Move <x id="cuantos" equiv-text="dayEvents.length"/> events to the trash?</target>
+      </trans-unit>
+      <trans-unit id="3845227783916862269" datatype="html">
+        <source>1 evento.</source>
+        <target>1 event.</target>
+      </trans-unit>
+      <trans-unit id="1223304072511699352" datatype="html">
+        <source><x id="cuantos" equiv-text="dayEvents.length"/> eventos.</source>
+        <target><x id="cuantos" equiv-text="dayEvents.length"/> events.</target>
+      </trans-unit>
+      <trans-unit id="7964438412094135536" datatype="html">
+        <source>Sala, enlace…</source>
+        <target>Room, link…</target>
+      </trans-unit>
+      <trans-unit id="3272579729750730233" datatype="html">
+        <source>Este evento está anulado</source>
+        <target>This event is cancelled</target>
+      </trans-unit>
+      <trans-unit id="6136978034720601263" datatype="html">
+        <source>1 evento</source>
+        <target>1 event</target>
+      </trans-unit>
+      <trans-unit id="2495952515580807160" datatype="html">
+        <source><x id="cuantos" equiv-text="a.events.length"/> eventos</source>
+        <target><x id="cuantos" equiv-text="a.events.length"/> events</target>
+      </trans-unit>
+      <trans-unit id="554646954554324137" datatype="html">
+        <source>1 tarea que vence</source>
+        <target>1 task due</target>
+      </trans-unit>
+      <trans-unit id="1058592018529645819" datatype="html">
+        <source><x id="cuantos" equiv-text="a.tasksDue.length"/> tareas que vencen</source>
+        <target><x id="cuantos" equiv-text="a.tasksDue.length"/> tasks due</target>
+      </trans-unit>
+      <trans-unit id="3006015322299581115" datatype="html">
+        <source>1 ticket</source>
+        <target>1 ticket</target>
+      </trans-unit>
+      <trans-unit id="4064556861300305450" datatype="html">
+        <source><x id="cuantos" equiv-text="a.ticketsOpened.length"/> tickets</source>
+        <target><x id="cuantos" equiv-text="a.ticketsOpened.length"/> tickets</target>
+      </trans-unit>
+      <trans-unit id="167706881444649570" datatype="html">
+        <source>1 proyecto que termina</source>
+        <target>1 project ending</target>
+      </trans-unit>
+      <trans-unit id="1571039816964671541" datatype="html">
+        <source><x id="cuantos" equiv-text="a.projectsEnding.length"/> proyectos que terminan</source>
+        <target><x id="cuantos" equiv-text="a.projectsEnding.length"/> projects ending</target>
+      </trans-unit>
+      <trans-unit id="4230858348038079621" datatype="html">
+        <source>Nada en el calendario este día</source>
+        <target>Nothing on the calendar this day</target>
+      </trans-unit>
+      <trans-unit id="7644784995692354904" datatype="html">
+        <source>Mensaje en #<x id="INTERPOLATION" equiv-text="{{ channel.name }}"/></source>
+        <target>Message #<x id="INTERPOLATION" equiv-text="{{ channel.name }}"/></target>
+      </trans-unit>
+      <trans-unit id="6977387329589087408" datatype="html">
+        <source>Directo</source>
+        <target>Direct</target>
+      </trans-unit>
+      <trans-unit id="8005537332900367381" datatype="html">
+        <source>Grupo</source>
+        <target>Group</target>
+      </trans-unit>
+      <trans-unit id="6254525022265217477" datatype="html">
+        <source>Canal</source>
+        <target>Channel</target>
+      </trans-unit>
+      <trans-unit id="1830668011922160506" datatype="html">
+        <source>Dashboard General</source>
+        <target>General Dashboard</target>
+      </trans-unit>
+      <trans-unit id="8164441668609648334" datatype="html">
+        <source>Dashboards Públicos</source>
+        <target>Public Dashboards</target>
+      </trans-unit>
+      <trans-unit id="3297994008869628618" datatype="html">
+        <source>Todos los Dashboards</source>
+        <target>All Dashboards</target>
+      </trans-unit>
+      <trans-unit id="7872173496220769477" datatype="html">
+        <source>Mis Dashboards Privados</source>
+        <target>My Private Dashboards</target>
+      </trans-unit>
+      <trans-unit id="2471539652173064764" datatype="html">
+        <source>Resumen de métricas y estadísticas del workspace</source>
+        <target>Overview of workspace metrics and statistics</target>
+      </trans-unit>
+      <trans-unit id="4256515323646647877" datatype="html">
+        <source>Gestiona tus dashboards personalizados</source>
+        <target>Manage your custom dashboards</target>
+      </trans-unit>
+      <trans-unit id="2667753357300267821" datatype="html">
+        <source>Nuevo Dashboard</source>
+        <target>New Dashboard</target>
+      </trans-unit>
+      <trans-unit id="5329397674097625094" datatype="html">
+        <source>Creado por ti</source>
+        <target>Created by you</target>
+      </trans-unit>
+      <trans-unit id="1199777511606804335" datatype="html">
+        <source>Creado por otra persona</source>
+        <target>Created by someone else</target>
+      </trans-unit>
+      <trans-unit id="3405916157734059785" datatype="html">
+        <source>Crea un tablero de métricas personalizado para tu equipo</source>
+        <target>Create a custom metrics dashboard for your team</target>
+      </trans-unit>
+      <trans-unit id="5796142927855877178" datatype="html">
+        <source>¿Seguro que deseas eliminar este dashboard?</source>
+        <target>Are you sure you want to delete this dashboard?</target>
+      </trans-unit>
+      <trans-unit id="2971934273244551777" datatype="html">
+        <source>Sistema de diseño</source>
+        <target>Design system</target>
+      </trans-unit>
+      <trans-unit id="3132099030798501463" datatype="html">
+        <source> Los componentes de esta página son los mismos que usa la aplicación, no copias. Si uno se rompe, se ve aquí. </source>
+        <target> The components on this page are the same ones the application uses, not copies. If one breaks, it shows here. </target>
+      </trans-unit>
+      <trans-unit id="4359961047184476257" datatype="html">
+        <source> Cada color semántico tiene cuatro tokens. El par <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em&gt;"/>tenue<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em&gt;"/> lleva su propio texto porque un fondo translúcido del mismo tono nunca alcanza el contraste que exige WCAG AA: escribir <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>bg-primary/10 text-primary<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> parece razonable y falla siempre. </source>
+        <target> Each semantic color has four tokens. The <x id="START_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;em&gt;"/>subtle<x id="CLOSE_EMPHASISED_TEXT" ctype="x-em" equiv-text="&lt;/em&gt;"/> pair has its own text color because a translucent background of the same hue never reaches the contrast WCAG AA requires: writing <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>bg-primary/10 text-primary<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> looks reasonable and always fails. </target>
+      </trans-unit>
+      <trans-unit id="7173579247596466194" datatype="html">
+        <source> Relleno sólido — botones, barras </source>
+        <target> Solid fill — buttons, bars </target>
+      </trans-unit>
+      <trans-unit id="8472807486694064983" datatype="html">
+        <source> Fondo tenue — etiquetas, avisos </source>
+        <target> Subtle background — tags, notices </target>
+      </trans-unit>
+      <trans-unit id="9033936670294261936" datatype="html">
+        <source>Botones</source>
+        <target>Buttons</target>
+      </trans-unit>
+      <trans-unit id="8536004592360734207" datatype="html">
+        <source>Tarjetas</source>
+        <target>Cards</target>
+      </trans-unit>
+      <trans-unit id="7307033077876190444" datatype="html">
+        <source>Título de tarjeta</source>
+        <target>Card title</target>
+      </trans-unit>
+      <trans-unit id="1989791423415322128" datatype="html">
+        <source>Con nivel de encabezado configurable</source>
+        <target>With a configurable heading level</target>
+      </trans-unit>
+      <trans-unit id="8877892769803018384" datatype="html">
+        <source> El título emite un encabezado real. Ajusta el nivel al lugar que ocupa la tarjeta: fijarlo produciría jerarquías incorrectas. </source>
+        <target> The title renders a real heading. Set the level to match where the card sits: hard-coding it would produce incorrect hierarchies. </target>
+      </trans-unit>
+      <trans-unit id="2703991076859925548" datatype="html">
+        <source>Carga y vacío</source>
+        <target>Loading and empty</target>
+      </trans-unit>
+      <trans-unit id="6620371255896492786" datatype="html">
+        <source>Esqueletos</source>
+        <target>Skeletons</target>
+      </trans-unit>
+      <trans-unit id="5524561433864386377" datatype="html">
+        <source>Estados vacíos</source>
+        <target>Empty states</target>
+      </trans-unit>
+      <trans-unit id="3225227844759760049" datatype="html">
+        <source>Sin elementos</source>
+        <target>No items</target>
+      </trans-unit>
+      <trans-unit id="772621741661156205" datatype="html">
+        <source>Nada coincide</source>
+        <target>Nothing matches</target>
+      </trans-unit>
+      <trans-unit id="2781883135719370090" datatype="html">
+        <source>Prueba con otros filtros</source>
+        <target>Try other filters</target>
+      </trans-unit>
+      <trans-unit id="2080197703460888448" datatype="html">
+        <source>Interacción por teclado</source>
+        <target>Keyboard interaction</target>
+      </trans-unit>
+      <trans-unit id="7456014196979743458" datatype="html">
+        <source><x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>appClickable<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> hace accesible un elemento no interactivo que lleva <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>(click)<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/>. Prefiere <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>&lt;button&gt;<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> cuando el elemento sea de verdad un botón; esto es para filas, tarjetas y etiquetas. </source>
+        <target><x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>appClickable<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> makes a non-interactive element with <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>(click)<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> accessible. Prefer <x id="START_TAG_CODE" ctype="x-code" equiv-text="&lt;code&gt;"/>&lt;button&gt;<x id="CLOSE_TAG_CODE" ctype="x-code" equiv-text="&lt;/code&gt;"/> when the element really is a button; this is for rows, cards and tags. </target>
+      </trans-unit>
+      <trans-unit id="6693231760249335135" datatype="html">
+        <source> Actívame con el ratón, con Enter o con Espacio — <x id="INTERPOLATION" equiv-text="{{ clicks() }}"/> </source>
+        <target> Activate me with the mouse, Enter or Space — <x id="INTERPOLATION" equiv-text="{{ clicks() }}"/> </target>
+      </trans-unit>
+      <trans-unit id="7353385131861602621" datatype="html">
+        <source>Ejemplo de botón de icono</source>
+        <target>Icon button example</target>
+      </trans-unit>
+      <trans-unit id="621491522948661414" datatype="html">
+        <source>acción principal</source>
+        <target>primary action</target>
+      </trans-unit>
+      <trans-unit id="5808883274464893598" datatype="html">
+        <source>error, borrado</source>
+        <target>error, deletion</target>
+      </trans-unit>
+      <trans-unit id="2484476407750077094" datatype="html">
+        <source>confirmación</source>
+        <target>confirmation</target>
+      </trans-unit>
+      <trans-unit id="1376937151059406570" datatype="html">
+        <source>aviso</source>
+        <target>warning</target>
+      </trans-unit>
+      <trans-unit id="5734538816500772333" datatype="html">
+        <source>informativo</source>
+        <target>informational</target>
+      </trans-unit>
+      <trans-unit id="4891489693568385595" datatype="html">
+        <source>No hay documentos</source>
+        <target>No documents found</target>
+      </trans-unit>
+      <trans-unit id="363161483834981411" datatype="html">
+        <source>Crear documento</source>
+        <target>Create document</target>
+      </trans-unit>
+      <trans-unit id="9133705409190101199" datatype="html">
+        <source>Wiki sin título</source>
+        <target>Untitled wiki</target>
+      </trans-unit>
+      <trans-unit id="5498418184791474349" datatype="html">
+        <source>Documento sin título</source>
+        <target>Untitled document</target>
+      </trans-unit>
+      <trans-unit id="7420625402529356701" datatype="html">
+        <source>No se pudo crear el documento</source>
+        <target>Could not create the document</target>
+      </trans-unit>
+      <trans-unit id="850607305601385882" datatype="html">
+        <source>Nota de reunión</source>
+        <target>Meeting note</target>
+      </trans-unit>
+      <trans-unit id="6096781725676139448" datatype="html">
+        <source>documento</source>
+        <target>document</target>
+      </trans-unit>
+      <trans-unit id="367790244671409035" datatype="html">
+        <source>Nada que mencionar</source>
+        <target>Nothing to mention</target>
+      </trans-unit>
+      <trans-unit id="8150016896866570193" datatype="html">
+        <source> Elige un fichero (.md, .txt, .html) </source>
+        <target> Select a file (.md, .txt, .html) </target>
+      </trans-unit>
+      <trans-unit id="3723963587192897844" datatype="html">
+        <source> Vista previa del contenido, o pega el texto </source>
+        <target> Content preview, or paste text </target>
+      </trans-unit>
+      <trans-unit id="9053587897093190356" datatype="html">
+        <source> Convierte este documento en una plantilla que se puede reutilizar en la organización. </source>
+        <target> Turn this document into a reusable template for your organization. </target>
+      </trans-unit>
+      <trans-unit id="414165476170763726" datatype="html">
+        <source>Título de la plantilla</source>
+        <target>Template title</target>
+      </trans-unit>
+      <trans-unit id="4342581451418231158" datatype="html">
+        <source>Explica en pocas palabras para qué sirve esta plantilla…</source>
+        <target>Briefly describe what this template is used for…</target>
+      </trans-unit>
+      <trans-unit id="2841673965505190754" datatype="html">
+        <source>Guardar plantilla</source>
+        <target>Save template</target>
+      </trans-unit>
+      <trans-unit id="7275805108484235209" datatype="html">
+        <source>Plantilla de <x id="documento" equiv-text="doc.title"/></source>
+        <target><x id="documento" equiv-text="doc.title"/> template</target>
+      </trans-unit>
+      <trans-unit id="2233980335763858325" datatype="html">
+        <source>¡Hola, <x id="INTERPOLATION" equiv-text="{{ name }}"/>!</source>
+        <target>Hello, <x id="INTERPOLATION" equiv-text="{{ name }}"/>!</target>
+      </trans-unit>
+      <trans-unit id="7742648837998739970" datatype="html">
+        <source>¡Hola!</source>
+        <target>Hello!</target>
+      </trans-unit>
+      <trans-unit id="7061754697709936343" datatype="html">
+        <source>Recientes</source>
+        <target>Recent</target>
+      </trans-unit>
+      <trans-unit id="2216469656904612457" datatype="html">
+        <source>Mi Trabajo</source>
+        <target>My Work</target>
+      </trans-unit>
+      <trans-unit id="1744447689214641829" datatype="html">
+        <source>Agenda</source>
+        <target>Agenda</target>
+      </trans-unit>
+      <trans-unit id="3885845640733601632" datatype="html">
+        <source>Crea un nuevo proyecto en tu espacio de trabajo</source>
+        <target>Create a new project in your workspace</target>
+      </trans-unit>
+      <trans-unit id="8143238747163383988" datatype="html">
+        <source>Sin descripción ingresada.</source>
+        <target>No description.</target>
+      </trans-unit>
+      <trans-unit id="535559777544936866" datatype="html">
+        <source>No definida</source>
+        <target>Not set</target>
+      </trans-unit>
+      <trans-unit id="8080516099405956450" datatype="html">
+        <source>Sin folder</source>
+        <target>No folder</target>
+      </trans-unit>
+      <trans-unit id="7527073169785972151" datatype="html">
+        <source>Editar Proyecto</source>
+        <target>Edit Project</target>
+      </trans-unit>
+      <trans-unit id="7346365876994432720" datatype="html">
+        <source>Modifica los campos del proyecto</source>
+        <target>Edit the project's fields</target>
+      </trans-unit>
+      <trans-unit id="7615315676502914910" datatype="html">
+        <source>Detalles del proyecto y configuración</source>
+        <target>Project details and settings</target>
+      </trans-unit>
+      <trans-unit id="7339771327617477741" datatype="html">
+        <source>El nombre del proyecto es obligatorio</source>
+        <target>The project name is required</target>
+      </trans-unit>
+      <trans-unit id="4060082643790624916" datatype="html">
+        <source>&quot;<x id="PH" equiv-text="updated.name"/>&quot; se ha actualizado correctamente</source>
+        <target>"<x id="PH" equiv-text="updated.name"/>" has been updated</target>
+      </trans-unit>
+      <trans-unit id="412260164367695618" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ (projects$ | async)?.length ?? 0 }}"/> proyectos en total</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ (projects$ | async)?.length ?? 0 }}"/> projects in total</target>
+      </trans-unit>
+      <trans-unit id="7776873252561096935" datatype="html">
+        <source>Nuevo</source>
+        <target>New</target>
+      </trans-unit>
+      <trans-unit id="3979096691198983658" datatype="html">
+        <source>Informe</source>
+        <target>Report</target>
+      </trans-unit>
+      <trans-unit id="3914487824564603227" datatype="html">
+        <source>Error al solicitar el reporte</source>
+        <target>Could not request the report</target>
+      </trans-unit>
+      <trans-unit id="6541502465083313272" datatype="html">
+        <source>Nuevo Reporte</source>
+        <target>New Report</target>
+      </trans-unit>
+      <trans-unit id="8359394179684313568" datatype="html">
+        <source>Exportar a <x id="INTERPOLATION" equiv-text="{{ format }}"/></source>
+        <target>Export to <x id="INTERPOLATION" equiv-text="{{ format }}"/></target>
+      </trans-unit>
+      <trans-unit id="8609778340953085237" datatype="html">
+        <source>Parámetros</source>
+        <target>Parameters</target>
+      </trans-unit>
+      <trans-unit id="2832790092052712176" datatype="html">
+        <source>Crea una nueva tarea en tu proyecto</source>
+        <target>Create a new task in your project</target>
+      </trans-unit>
+      <trans-unit id="6968180866627183697" datatype="html">
+        <source>Guardado</source>
+        <target>Saved</target>
+      </trans-unit>
+      <trans-unit id="6990772992131835184" datatype="html">
+        <source>Título actualizado</source>
+        <target>Title updated</target>
+      </trans-unit>
+      <trans-unit id="550434684702172186" datatype="html">
+        <source>Nueva tarea</source>
+        <target>New task</target>
+      </trans-unit>
+      <trans-unit id="2855787984564895809" datatype="html">
+        <source>Sin tareas</source>
+        <target>No tasks</target>
+      </trans-unit>
+      <trans-unit id="4788506747846346582" datatype="html">
+        <source>Mostrar <x id="INTERPOLATION" equiv-text="{{ col.pending.length &lt; 25 ? col.pending.length : 25 }}"/> más</source>
+        <target>Show <x id="INTERPOLATION" equiv-text="{{ col.pending.length &lt; 25 ? col.pending.length : 25 }}"/> more</target>
+      </trans-unit>
+      <trans-unit id="3775563075236397275" datatype="html">
+        <source>(<x id="INTERPOLATION" equiv-text="{{ col.pending.length }}"/> sin mostrar)</source>
+        <target>(<x id="INTERPOLATION" equiv-text="{{ col.pending.length }}"/> not shown)</target>
+      </trans-unit>
+      <trans-unit id="5765678300479246246" datatype="html">
+        <source>Sin descripción</source>
+        <target>No description</target>
+      </trans-unit>
+      <trans-unit id="2664855507652908554" datatype="html">
+        <source>Configuración de equipo y permisos</source>
+        <target>Team and permission settings</target>
+      </trans-unit>
+      <trans-unit id="2632555888613288026" datatype="html">
+        <source>Ver Detalles</source>
+        <target>View Details</target>
+      </trans-unit>
+      <trans-unit id="2134182476672368260" datatype="html">
+        <source>Crea un nuevo ticket de soporte</source>
+        <target>Create a new support ticket</target>
+      </trans-unit>
+      <trans-unit id="7790596142984946108" datatype="html">
+        <source>Detalle del ticket de soporte y seguimiento</source>
+        <target>Support ticket details and follow-up</target>
+      </trans-unit>
+      <trans-unit id="2250283081431124499" datatype="html">
+        <source>Nuevo ticket</source>
+        <target>New ticket</target>
+      </trans-unit>
+      <trans-unit id="8447843486665066908" datatype="html">
+        <source>Sin cliente</source>
+        <target>No customer</target>
+      </trans-unit>
+      <trans-unit id="1222756552194656303" datatype="html">
+        <source>Sin tickets</source>
+        <target>No tickets</target>
+      </trans-unit>
+      <trans-unit id="8599488405401851635" datatype="html">
+        <source>Algo salió mal</source>
+        <target>Something went wrong</target>
+      </trans-unit>
+      <trans-unit id="8427774406350754500" datatype="html">
+        <source> Lo sentimos, ocurrió un error inesperado. Por favor intenta de nuevo. </source>
+        <target> Sorry, an unexpected error occurred. Please try again. </target>
+      </trans-unit>
+      <trans-unit id="21982140045789480" datatype="html">
+        <source>Detalles del error</source>
+        <target>Error details</target>
+      </trans-unit>
+      <trans-unit id="2006026752453001779" datatype="html">
+        <source>Traza de la pila:</source>
+        <target>Stack trace:</target>
+      </trans-unit>
+      <trans-unit id="5722812753802663076" datatype="html">
+        <source>Recargar página</source>
+        <target>Reload page</target>
+      </trans-unit>
+      <trans-unit id="6501520771517510461" datatype="html">
+        <source>Ir al inicio</source>
+        <target>Go to home</target>
+      </trans-unit>
+      <trans-unit id="8615535635324013183" datatype="html">
+        <source> Si el problema persiste, <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;mailto:soporte@acme.com&quot; class=&quot;text-primary hover:underline&quot;&gt;"/> contacta al soporte <x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
+        <target> If the problem persists, <x id="START_LINK" ctype="x-a" equiv-text="&lt;a href=&quot;mailto:soporte@acme.com&quot; class=&quot;text-primary hover:underline&quot;&gt;"/> contact support <x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
+      </trans-unit>
+      <trans-unit id="163784962001656977" datatype="html">
+        <source>Sin conexión</source>
+        <target>No connection</target>
+      </trans-unit>
+      <trans-unit id="4254683959694007728" datatype="html">
+        <source>No se pudo conectar con el servidor. Verifica tu conexión a internet.</source>
+        <target>Could not connect to the server. Check your internet connection.</target>
+      </trans-unit>
+      <trans-unit id="653157904524483807" datatype="html">
+        <source>No tienes permisos para realizar esta acción.</source>
+        <target>You don't have permission to do this.</target>
+      </trans-unit>
+      <trans-unit id="7550517781853746680" datatype="html">
+        <source>No encontrado</source>
+        <target>Not found</target>
+      </trans-unit>
+      <trans-unit id="454576792489475822" datatype="html">
+        <source>El recurso solicitado no existe.</source>
+        <target>The requested resource does not exist.</target>
+      </trans-unit>
+      <trans-unit id="373241620121074128" datatype="html">
+        <source>Demasiadas solicitudes</source>
+        <target>Too many requests</target>
+      </trans-unit>
+      <trans-unit id="4495424860970959512" datatype="html">
+        <source>Has superado el límite de solicitudes. Intenta más tarde.</source>
+        <target>You have exceeded the request limit. Try again later.</target>
+      </trans-unit>
+      <trans-unit id="9088431649418975222" datatype="html">
+        <source>Error del servidor</source>
+        <target>Server error</target>
+      </trans-unit>
+      <trans-unit id="2611534909585671871" datatype="html">
+        <source>Ocurrió un error en el servidor. Intenta más tarde.</source>
+        <target>A server error occurred. Try again later.</target>
+      </trans-unit>
+      <trans-unit id="3763759100680433819" datatype="html">
+        <source>Ocurrió un error inesperado.</source>
+        <target>An unexpected error occurred.</target>
+      </trans-unit>
+      <trans-unit id="5980962858417084345" datatype="html">
+        <source>Real</source>
+        <target>Actual</target>
+      </trans-unit>
+      <trans-unit id="5424415261711939344" datatype="html">
+        <source>Ideal</source>
+        <target>Ideal</target>
+      </trans-unit>
+      <trans-unit id="7176091113869086771" datatype="html">
+        <source>Fecha: <x id="fecha" equiv-text="items[0].label"/></source>
+        <target>Date: <x id="fecha" equiv-text="items[0].label"/></target>
+      </trans-unit>
+      <trans-unit id="6187156748389297255" datatype="html">
+        <source><x id="serie" equiv-text="context.dataset.label"/>: <x id="cuantas" equiv-text="context.raw"/> tareas</source>
+        <target><x id="serie" equiv-text="context.dataset.label"/>: <x id="cuantas" equiv-text="context.raw"/> tasks</target>
+      </trans-unit>
+      <trans-unit id="7965420747324459814" datatype="html">
+        <source>Tareas restantes</source>
+        <target>Remaining tasks</target>
+      </trans-unit>
+      <trans-unit id="3628205056934600275" datatype="html">
+        <source>Paleta de comandos</source>
+        <target>Command palette</target>
+      </trans-unit>
+      <trans-unit id="8163537471142427882" datatype="html">
+        <source>Buscar comandos, proyectos, tareas y tickets</source>
+        <target>Search commands, projects, tasks and tickets</target>
+      </trans-unit>
+      <trans-unit id="264292872521757595" datatype="html">
+        <source>Buscar o ejecutar una acción…</source>
+        <target>Search or run an action…</target>
+      </trans-unit>
+      <trans-unit id="7747556587157668494" datatype="html">
+        <source>Resultados</source>
+        <target>Results</target>
+      </trans-unit>
+      <trans-unit id="6655365245238820051" datatype="html">
+        <source> Nada coincide con «<x id="INTERPOLATION" equiv-text="{{ svc.query() }}"/>». </source>
+        <target> Nothing matches “<x id="INTERPOLATION" equiv-text="{{ svc.query() }}"/>”. </target>
+      </trans-unit>
+      <trans-unit id="9096018066394218392" datatype="html">
+        <source>moverse</source>
+        <target>move</target>
+      </trans-unit>
+      <trans-unit id="3824396250500715178" datatype="html">
+        <source>abrir</source>
+        <target>open</target>
+      </trans-unit>
+      <trans-unit id="7791242060228388481" datatype="html">
+        <source>Nuevo proyecto</source>
+        <target>New project</target>
+      </trans-unit>
+      <trans-unit id="3351035445376350403" datatype="html">
+        <source>Cambiar tema claro / oscuro</source>
+        <target>Switch light / dark theme</target>
+      </trans-unit>
+      <trans-unit id="4409308656285606748" datatype="html">
+        <source>Alterna</source>
+        <target>Toggle</target>
+      </trans-unit>
+      <trans-unit id="879150423158191924" datatype="html">
+        <source>Añadir Columna</source>
+        <target>Add Column</target>
+      </trans-unit>
+      <trans-unit id="8394315452027271260" datatype="html">
+        <source>Selecciona Propiedad...</source>
+        <target>Select a property...</target>
+      </trans-unit>
+      <trans-unit id="5663673471852319941" datatype="html">
+        <source>Etiqueta visible (ej. Cliente)</source>
+        <target>Visible label (e.g. Customer)</target>
+      </trans-unit>
+      <trans-unit id="3121792108961431052" datatype="html">
+        <source> Añadir Columna </source>
+        <target> Add Column </target>
+      </trans-unit>
+      <trans-unit id="6934619803605457524" datatype="html">
+        <source>Cargando datos...</source>
+        <target>Loading data...</target>
+      </trans-unit>
+      <trans-unit id="4031780089553928761" datatype="html">
+        <source>Sin resultados</source>
+        <target>No results found</target>
+      </trans-unit>
+      <trans-unit id="3408061034707741836" datatype="html">
+        <source>Prueba a cambiar los filtros o la búsqueda.</source>
+        <target>Try adjusting your filters or search term.</target>
+      </trans-unit>
+      <trans-unit id="2476711299075801940" datatype="html">
+        <source>Cerrar (Esc)</source>
+        <target>Close (Esc)</target>
+      </trans-unit>
+      <trans-unit id="3906137730917476978" datatype="html">
+        <source>Restaurar tamaño</source>
+        <target>Restore size</target>
+      </trans-unit>
+      <trans-unit id="7190649993951481385" datatype="html">
+        <source>Maximizar</source>
+        <target>Maximize</target>
+      </trans-unit>
+      <trans-unit id="2279419715959615050" datatype="html">
+        <source>No hay elementos</source>
+        <target>No items</target>
+      </trans-unit>
+      <trans-unit id="3739152767622557376" datatype="html">
+        <source>No hay nada que mostrar aquí todavía.</source>
+        <target>There is nothing to show here yet.</target>
+      </trans-unit>
+      <trans-unit id="5573992165355068676" datatype="html">
+        <source>Tu bandeja está vacía</source>
+        <target>Your inbox is empty</target>
+      </trans-unit>
+      <trans-unit id="2583645922912349974" datatype="html">
+        <source>Cuando recibas notificaciones, aparecerán aquí.</source>
+        <target>Notifications will appear here when you receive them.</target>
+      </trans-unit>
+      <trans-unit id="9066911560631669091" datatype="html">
+        <source>No encontramos nada con esos criterios de búsqueda. Intenta con otros términos.</source>
+        <target>We found nothing matching that search. Try other terms.</target>
+      </trans-unit>
+      <trans-unit id="8323097279811585552" datatype="html">
+        <source>Sin datos disponibles</source>
+        <target>No data available</target>
+      </trans-unit>
+      <trans-unit id="1886414565811785857" datatype="html">
+        <source>Aún no hay datos para mostrar. Los datos aparecerán cuando estén disponibles.</source>
+        <target>There is no data to show yet. It will appear when available.</target>
+      </trans-unit>
+      <trans-unit id="1363217661477721715" datatype="html">
+        <source>Sin proyectos</source>
+        <target>No projects</target>
+      </trans-unit>
+      <trans-unit id="1987592225182594697" datatype="html">
+        <source>Aún no tienes proyectos. Crea tu primer proyecto para comenzar a organizar tu trabajo.</source>
+        <target>You have no projects yet. Create your first one to start organizing your work.</target>
+      </trans-unit>
+      <trans-unit id="6522871421343818161" datatype="html">
+        <source>Crear proyecto</source>
+        <target>Create project</target>
+      </trans-unit>
+      <trans-unit id="5418966018929548937" datatype="html">
+        <source>Sin usuarios</source>
+        <target>No users</target>
+      </trans-unit>
+      <trans-unit id="5941923626007530588" datatype="html">
+        <source>Aún no hay usuarios registrados en este tenant.</source>
+        <target>There are no users in this organization yet.</target>
+      </trans-unit>
+      <trans-unit id="2153492959073782071" datatype="html">
+        <source>Invitar usuario</source>
+        <target>Invite user</target>
+      </trans-unit>
+      <trans-unit id="6418512696460536484" datatype="html">
+        <source>Sin eventos</source>
+        <target>No events</target>
+      </trans-unit>
+      <trans-unit id="1950409850373268971" datatype="html">
+        <source>No hay eventos programados para este período.</source>
+        <target>There are no events scheduled for this period.</target>
+      </trans-unit>
+      <trans-unit id="184707470370040143" datatype="html">
+        <source>Crear evento</source>
+        <target>Create event</target>
+      </trans-unit>
+      <trans-unit id="6681156577254058090" datatype="html">
+        <source>No hay datos</source>
+        <target>No data</target>
+      </trans-unit>
+      <trans-unit id="6408870772587289662" datatype="html">
+        <source>Do</source>
+        <target>Su</target>
+      </trans-unit>
+      <trans-unit id="5687829930769380845" datatype="html">
+        <source>Lu</source>
+        <target>Mo</target>
+      </trans-unit>
+      <trans-unit id="1721926673043938674" datatype="html">
+        <source>Ma</source>
+        <target>Tu</target>
+      </trans-unit>
+      <trans-unit id="7915175571113450409" datatype="html">
+        <source>Mi</source>
+        <target>We</target>
+      </trans-unit>
+      <trans-unit id="8713532219182496682" datatype="html">
+        <source>Ju</source>
+        <target>Th</target>
+      </trans-unit>
+      <trans-unit id="4644041677153142204" datatype="html">
+        <source>Vi</source>
+        <target>Fr</target>
+      </trans-unit>
+      <trans-unit id="569007902695332072" datatype="html">
+        <source>Sa</source>
+        <target>Sa</target>
+      </trans-unit>
+      <trans-unit id="2170288912722411748" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ doneCount() }}"/> completadas</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ doneCount() }}"/> completed</target>
+      </trans-unit>
+      <trans-unit id="3949353428704523882" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ totalCount() }}"/> en total</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ totalCount() }}"/> total</target>
+      </trans-unit>
+      <trans-unit id="2108054242895520431" datatype="html">
+        <source>Anclados (<x id="INTERPOLATION" equiv-text="{{ pinnedItems.length }}"/>/6)</source>
+        <target>Pinned (<x id="INTERPOLATION" equiv-text="{{ pinnedItems.length }}"/>/6)</target>
+      </trans-unit>
+      <trans-unit id="1931762566997034883" datatype="html">
+        <source>Guardar cambios</source>
+        <target>Save changes</target>
+      </trans-unit>
+      <trans-unit id="5488971138528659091" datatype="html">
+        <source>--- Separador ---</source>
+        <target>--- Divider ---</target>
+      </trans-unit>
+      <trans-unit id="1839706007002868615" datatype="html">
+        <source>Agregar al menú</source>
+        <target>Add to menu</target>
+      </trans-unit>
+      <trans-unit id="1079177682990929524" datatype="html">
+        <source>Reportes</source>
+        <target>Reports</target>
+      </trans-unit>
+      <trans-unit id="6196084114329356461" datatype="html">
+        <source>Tareas Completadas</source>
+        <target>Completed Tasks</target>
+      </trans-unit>
+      <trans-unit id="6993526702933269297" datatype="html">
+        <source>Tickets Cerrados</source>
+        <target>Closed Tickets</target>
+      </trans-unit>
+      <trans-unit id="5162354752779078065" datatype="html">
+        <source>Cerrar notificación</source>
+        <target>Close notification</target>
+      </trans-unit>
+      <trans-unit id="2998846452504414313" datatype="html">
+        <source>Borrar la vista <x id="INTERPOLATION" equiv-text="{{ view.viewName }}"/></source>
+        <target>Delete the view <x id="INTERPOLATION" equiv-text="{{ view.viewName }}"/></target>
+      </trans-unit>
+      <trans-unit id="6797155402337855018" datatype="html">
+        <source>¿Borrar la vista «<x id="PH" equiv-text="view.viewName"/>»?</source>
+        <target>Delete the view “<x id="PH" equiv-text="view.viewName"/>”?</target>
       </trans-unit>
     </body>
   </file>

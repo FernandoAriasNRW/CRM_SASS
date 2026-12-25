@@ -207,7 +207,7 @@ export class DashboardComponent implements OnInit {
   }
 
   deleteDashboard(id: string): void {
-    if (!confirm('¿Seguro que deseas eliminar este dashboard?')) return;
+    if (!confirm($localize`¿Seguro que deseas eliminar este dashboard?`)) return;
     this.dashboardsService.deleteDashboard(id).subscribe({
       next: () => this.loadDashboards()
     });

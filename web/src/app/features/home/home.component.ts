@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthSignalStore } from '../../core/auth-signal.store';
 import { HierarchySignalStore } from '../../core/hierarchy-signal.store';
@@ -29,6 +29,9 @@ import { MiniCalendarComponent, CalendarEvent } from '../../shared/ui/mini-calen
 })
 export class HomeComponent {
   readonly authStore = inject(AuthSignalStore);
+
+  /** El nombre de pila para el saludo, o vacío si la sesión no lo trae. */
+  readonly firstName = computed(() => this.authStore.userInfo()?.name?.split(' ')[0] ?? '');
   readonly hierarchyStore = inject(HierarchySignalStore);
   readonly recentViewsStore = inject(RecentViewsService);
 

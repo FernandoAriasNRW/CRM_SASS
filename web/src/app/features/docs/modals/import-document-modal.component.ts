@@ -42,7 +42,7 @@ const DOCUMENT_TYPE = 1;
         <div class="space-y-4">
           <div>
             <label for="importar-fichero" class="block text-xs font-medium text-muted-foreground mb-1" i18n>
-              Select File (.md, .txt, .html)
+              Elige un fichero (.md, .txt, .html)
             </label>
             <input id="importar-fichero" type="file" accept=".md,.txt,.html"
                    (change)="onFileChosen($event)"
@@ -62,7 +62,7 @@ const DOCUMENT_TYPE = 1;
 
           <div>
             <label for="importar-contenido" class="block text-xs font-medium text-muted-foreground mb-1" i18n>
-              Content Preview / Paste Text
+              Vista previa del contenido, o pega el texto
             </label>
             <textarea id="importar-contenido" rows="5" [(ngModel)]="content"
                       i18n-placeholder placeholder="Pega aquí Markdown, HTML o texto sin formato…"

@@ -1,4 +1,4 @@
-import { Component, inject, input, output, signal, OnInit } from '@angular/core';
+import { Component, inject, input, output, computed, signal, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../core/api.service';
 import { ToastService } from '../../shared/services/toast.service';
@@ -30,6 +30,14 @@ export class ProjectDetailModalComponent implements OnInit {
 
   // Edit mode
   isEditing = signal(false);
+
+  readonly drawerTitle = computed(() =>
+    this.isEditing() ? $localize`Editar Proyecto` : this.project().name);
+
+  readonly drawerSubtitle = computed(() =>
+    this.isEditing()
+      ? $localize`Modifica los campos del proyecto`
+      : $localize`Detalles del proyecto y configuración`);
   editName = '';
   editDescription = '';
   editEstimatedEndDate = '';
@@ -78,7 +86,7 @@ export class ProjectDetailModalComponent implements OnInit {
   saveEdit(): void {
     if (!this.editName.trim()) {
       this.error.set($localize`El nombre es requerido`);
-      this.toast.warning($localize`Campo requerido`, 'El nombre del proyecto es obligatorio');
+      this.toast.warning($localize`Campo requerido`, $localize`El nombre del proyecto es obligatorio`);
       return;
     }
     this.loading.set(true);
@@ -97,7 +105,7 @@ export class ProjectDetailModalComponent implements OnInit {
         this.store.dispatch(projectUpdated({ item: updated }));
         this.isEditing.set(false);
         this.loading.set(false);
-        this.toast.success($localize`Proyecto actualizado`, `"${updated.name}" se ha actualizado correctamente`);
+        this.toast.success($localize`Proyecto actualizado`, $localize`"${updated.name}" se ha actualizado correctamente`);
       },
       error: response => {
         this.error.set($localize`Error al actualizar el proyecto`);

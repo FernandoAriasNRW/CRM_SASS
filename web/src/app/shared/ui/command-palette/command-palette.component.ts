@@ -34,7 +34,7 @@ import { CommandPaletteService, PALETTE_ICONS, type Command } from './command-pa
       <div class="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 pointer-events-none">
         <div role="dialog"
              aria-modal="true"
-             aria-label="Paleta de comandos"
+             i18n-aria-label aria-label="Paleta de comandos"
              (keydown)="onKeydown($event)"
              class="pointer-events-auto w-full max-w-xl overflow-hidden rounded-xl border border-border
                     bg-card shadow-2xl animate-fade-in">
@@ -47,18 +47,18 @@ import { CommandPaletteService, PALETTE_ICONS, type Command } from './command-pa
                    aria-expanded="true"
                    aria-controls="paleta-opciones"
                    [attr.aria-activedescendant]="activeId()"
-                   aria-label="Buscar comandos, proyectos, tareas y tickets"
+                   i18n-aria-label aria-label="Buscar comandos, proyectos, tareas y tickets"
                    [value]="svc.query()"
                    (input)="onInput($event)"
-                   placeholder="Buscar o ejecutar una acción…"
+                   i18n-placeholder placeholder="Buscar o ejecutar una acción…"
                    class="w-full bg-transparent py-4 text-sm outline-none placeholder:text-muted-foreground" />
             @if (svc.searching()) {
-              <span class="text-xs text-muted-foreground shrink-0">Buscando…</span>
+              <span class="text-xs text-muted-foreground shrink-0" i18n>Buscando…</span>
             }
             <kbd class="shrink-0 rounded border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">ESC</kbd>
           </div>
 
-          <div id="paleta-opciones" role="listbox" aria-label="Resultados"
+          <div id="paleta-opciones" role="listbox" i18n-aria-label aria-label="Resultados"
                class="max-h-[22rem] overflow-y-auto p-2">
             @for (group of svc.grouped(); track group.key) {
               <div class="px-2 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
@@ -83,7 +83,7 @@ import { CommandPaletteService, PALETTE_ICONS, type Command } from './command-pa
                 </div>
               }
             } @empty {
-              <p class="px-3 py-8 text-center text-sm text-muted-foreground">
+              <p class="px-3 py-8 text-center text-sm text-muted-foreground" i18n>
                 Nada coincide con «{{ svc.query() }}».
               </p>
             }
@@ -91,8 +91,8 @@ import { CommandPaletteService, PALETTE_ICONS, type Command } from './command-pa
 
           <div class="flex items-center gap-4 border-t border-border px-4 py-2 text-[11px] text-muted-foreground">
             <span><kbd class="rounded border border-border px-1">↑</kbd>
-                  <kbd class="rounded border border-border px-1">↓</kbd> moverse</span>
-            <span><kbd class="rounded border border-border px-1">↵</kbd> abrir</span>
+                  <kbd class="rounded border border-border px-1">↓</kbd> <span i18n>moverse</span></span>
+            <span><kbd class="rounded border border-border px-1">↵</kbd> <span i18n>abrir</span></span>
           </div>
         </div>
       </div>

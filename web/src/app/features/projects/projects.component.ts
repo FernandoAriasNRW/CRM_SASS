@@ -66,12 +66,12 @@ export class ProjectsComponent implements OnInit {
     description: { label: $localize`Descripción`, sortable: false, visible: false },
     status: { label: $localize`Estado`, type: 'custom' },
     ownerId: { label: $localize`Propietario`, type: 'user' },
-    spaceId: { label: 'Space ID', sortable: false, visible: false },
-    folderId: { label: 'Folder ID', sortable: false, visible: false },
+    spaceId: { label: $localize`Space ID`, sortable: false, visible: false },
+    folderId: { label: $localize`Folder ID`, sortable: false, visible: false },
     startDate: { label: $localize`Inicio`, type: 'date' },
     estimatedEndDate: { label: $localize`Fin estimado`, type: 'date' }
   }, [
-    { key: 'actions', label: 'Acciones', sortable: false, type: 'custom' }
+    { key: 'actions', label: $localize`Acciones`, sortable: false, type: 'custom' }
   ]);
 
   filterFields = computed<FilterField[]>(() => [

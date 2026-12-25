@@ -32,7 +32,7 @@
       <div class="px-4 py-3 border-b border-border flex items-center gap-2 shrink-0">
         <ng-icon name="lucideHash" size="14" class="text-muted-foreground" />
         <span class="font-medium text-sm">{{ channel.name }}</span>
-        <ui-badge variant="outline" class="ml-auto">{{ channel.type }}</ui-badge>
+        <ui-badge variant="outline" class="ml-auto">{{ channelTypeLabel(channel.type) }}</ui-badge>
       </div>
 
       <div class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
@@ -64,7 +64,7 @@
           <input uiInput
             [(ngModel)]="newMessage"
             (keydown)="onKeydown($event)"
-            [placeholder]="'Mensaje en #' + channel.name"
+            i18n-placeholder placeholder="Mensaje en #{{ channel.name }}"
             class="flex-1"
           />
           <button uiButton size="icon" i18n-aria-label aria-label="Enviar mensaje" (click)="send()" [disabled]="sending() || !newMessage().trim()">

@@ -96,7 +96,7 @@ const EVENT_TYPES: { key: string; label: string }[] = [
           </div>
           <div>
             <label for="sitio" class="mb-1 block text-sm font-medium" i18n>Dónde</label>
-            <input id="sitio" [(ngModel)]="location" placeholder="Sala, enlace…"
+            <input id="sitio" [(ngModel)]="location" i18n-placeholder placeholder="Sala, enlace…"
               class="h-9 w-full rounded-md border border-border bg-background px-3 text-sm
                      focus:outline-none focus:ring-2 focus:ring-ring" />
           </div>
@@ -254,7 +254,7 @@ export class EventDrawerComponent {
 
   subtitle(): string {
     const calendarEvent = this.calendarEvent();
-    return calendarEvent?.cancelledAtUtc ? 'Este evento está anulado' : '';
+    return calendarEvent?.cancelledAtUtc ? $localize`Este evento está anulado` : '';
   }
 
   titleTooShort(): boolean {

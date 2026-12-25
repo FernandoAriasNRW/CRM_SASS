@@ -15,7 +15,7 @@
       <h2 class="text-xl font-semibold tracking-tight" i18n>Tickets</h2>
       <div class="flex items-center gap-2">
         <button uiButton variant="outline" size="sm" (click)="loadTickets()">
-          <ng-icon name="lucideRefreshCw" size="14" class="mr-1.5" /> Actualizar
+          <ng-icon name="lucideRefreshCw" size="14" class="mr-1.5" /> <span i18n>Actualizar</span>
         </button>
         <!--
           Sin directiva de permisos, como el botón de tareas. La que tenía sólo se lo enseñaba a los
@@ -23,7 +23,7 @@
           API se lo permitiera. Quién puede crear lo decide el servidor con el nivel del rol.
         -->
         <button uiButton size="sm" (click)="showModal.set(true)">
-          <ng-icon name="lucidePlus" size="14" class="mr-1.5" /> Nuevo ticket
+          <ng-icon name="lucidePlus" size="14" class="mr-1.5" /> <span i18n>Nuevo ticket</span>
         </button>
       </div>
     </div>
@@ -78,20 +78,20 @@
 
                 <div class="flex flex-col gap-1.5 mt-2">
                   <div class="flex items-center justify-between text-xs text-muted-foreground">
-                    <span class="truncate pr-2">{{ ticket.customerId ?? 'Sin cliente' }}</span>
+                    <span class="truncate pr-2">@if (ticket.customerId; as value) { {{ value }} } @else { <span i18n>Sin cliente</span> }</span>
                     <span class="shrink-0">{{ ticket.createdAt | date:'MMM d' }}</span>
                   </div>
                   <div class="flex justify-between items-center mt-1">
                     <div class="flex items-center gap-1.5 text-xs text-muted-foreground">
                       <ng-icon name="lucideUser" size="12" />
-                      <span class="truncate max-w-[100px]">{{ ticket.assignedAgentId ?? 'Sin asignar' }}</span>
+                      <span class="truncate max-w-[100px]">@if (ticket.assignedAgentId; as value) { {{ value }} } @else { <span i18n>Sin asignar</span> }</span>
                     </div>
                     <ui-badge [variant]="statusBadge(ticket.status)" class="text-[10px]">{{ statusLabel(ticket.status) }}</ui-badge>
                   </div>
                 </div>
               </div>
               } @empty {
-              <app-empty-inline message="Sin tickets" />
+              <app-empty-inline i18n-message message="Sin tickets" />
             }
           </div>
           @if (col.pending.length) {
@@ -99,8 +99,8 @@
               class="w-full rounded-lg border border-dashed border-border py-2 text-xs
                      text-muted-foreground hover:bg-accent hover:text-accent-foreground
                      focus:outline-none focus:ring-2 focus:ring-ring transition-colors">
-              Mostrar {{ col.pending.length < 25 ? col.pending.length : 25 }} más
-              <span class="text-muted-foreground">({{ col.pending.length }} sin mostrar)</span>
+              <span i18n>Mostrar {{ col.pending.length < 25 ? col.pending.length : 25 }} más</span>
+              <span class="text-muted-foreground" i18n>({{ col.pending.length }} sin mostrar)</span>
             </button>
           }
         </div>

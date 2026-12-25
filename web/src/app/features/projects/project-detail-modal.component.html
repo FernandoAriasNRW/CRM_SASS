@@ -1,8 +1,8 @@
 <app-drawer 
   [isOpen]="true" 
   (closed)="close()" 
-  [title]="isEditing() ? 'Editar Proyecto' : project().name" 
-  [subtitle]="isEditing() ? 'Modifica los campos del proyecto' : 'Detalles del proyecto y configuración'"
+  [title]="drawerTitle()" 
+  [subtitle]="drawerSubtitle()"
   size="lg"
 >
   <!-- Badge Slot -->
@@ -32,7 +32,7 @@
       <div class="space-y-4">
         <div class="p-4 rounded-xl border border-border bg-muted/20 space-y-2">
           <h4 class="text-xs font-semibold text-muted-foreground uppercase tracking-wider" i18n>Descripción</h4>
-          <p class="text-sm text-foreground leading-relaxed">{{ project().description || 'Sin descripción ingresada.' }}</p>
+          <p class="text-sm text-foreground leading-relaxed">@if (project().description; as value) { {{ value }} } @else { <span i18n>Sin descripción ingresada.</span> }</p>
         </div>
 
         <div class="p-4 rounded-xl border border-border bg-card space-y-2">
@@ -52,11 +52,11 @@
         <div class="grid grid-cols-2 gap-4">
           <div class="p-3.5 rounded-xl border border-border bg-card">
             <p class="text-xs font-medium text-muted-foreground mb-1" i18n>Fecha de Inicio</p>
-            <p class="text-sm font-semibold text-foreground">{{ project().startDate || 'No definida' }}</p>
+            <p class="text-sm font-semibold text-foreground">@if (project().startDate; as value) { {{ value }} } @else { <span i18n>No definida</span> }</p>
           </div>
           <div class="p-3.5 rounded-xl border border-border bg-card">
             <p class="text-xs font-medium text-muted-foreground mb-1" i18n>Fecha Estimada de Fin</p>
-            <p class="text-sm font-semibold text-foreground">{{ project().estimatedEndDate || 'No definida' }}</p>
+            <p class="text-sm font-semibold text-foreground">@if (project().estimatedEndDate; as value) { {{ value }} } @else { <span i18n>No definida</span> }</p>
           </div>
         </div>
 
@@ -67,7 +67,7 @@
           </div>
           <div class="p-3.5 rounded-xl border border-border bg-card">
             <p class="text-xs font-medium text-muted-foreground mb-1" i18n>Folder ID</p>
-            <p class="text-xs font-mono text-foreground truncate" [title]="project().folderId || 'Sin folder'">{{ project().folderId || 'Sin folder' }}</p>
+            <p class="text-xs font-mono text-foreground truncate" [title]="project().folderId ?? ''">@if (project().folderId; as value) { {{ value }} } @else { <span i18n>Sin folder</span> }</p>
           </div>
         </div>
       </div>

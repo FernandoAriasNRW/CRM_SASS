@@ -1,7 +1,7 @@
 <div class="max-w-6xl mx-auto pb-12">
   <div class="flex items-center justify-between mb-8">
     <h1 class="text-3xl font-bold tracking-tight">
-      ¡Hola, {{ authStore.userInfo()?.name?.split(' ')?.[0] || 'Usuario' }}!
+      @if (firstName(); as name) { <span i18n>¡Hola, {{ name }}!</span> } @else { <span i18n>¡Hola!</span> }
     </h1>
     <button class="bg-primary-subtle text-primary-subtle-fg hover:bg-primary-subtle px-4 py-2 rounded-md text-sm font-medium transition-colors" i18n>
       Administrar tarjetas
@@ -17,7 +17,7 @@
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-xl font-semibold text-foreground/90 flex items-center gap-2">
             <ng-icon name="lucideClock" size="20" class="text-muted-foreground"></ng-icon>
-            Recientes
+            <span i18n>Recientes</span>
           </h2>
           @if (recentViewsStore.views().length > 5) {
             <button (click)="toggleRecents()" class="text-sm text-primary hover:underline font-medium">
@@ -52,7 +52,7 @@
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-xl font-semibold text-foreground/90 flex items-center gap-2">
             <ng-icon name="lucideCheckSquare" size="20" class="text-muted-foreground"></ng-icon>
-            Mi Trabajo
+            <span i18n>Mi Trabajo</span>
           </h2>
           <div class="flex items-center gap-2 text-xs">
             <span class="px-2 py-1 rounded bg-muted" i18n>3 Por hacer</span>
@@ -113,7 +113,7 @@
       <section>
         <h2 class="text-lg font-semibold mb-4 text-foreground/90 flex items-center gap-2">
           <ng-icon name="lucideCalendar" size="18" class="text-muted-foreground"></ng-icon>
-          Agenda
+          <span i18n>Agenda</span>
         </h2>
         <app-mini-calendar [events]="myEvents"></app-mini-calendar>
       </section>

@@ -25,7 +25,7 @@
     @if (saving()) {
       <span class="inline-flex items-center gap-1.5 text-xs text-muted-foreground ml-2">
         <ng-icon name="lucideLoader2" size="12" class="animate-spin" />
-        Guardando...
+        <span i18n>Guardando...</span>
       </span>
     }
   </div>
@@ -227,7 +227,7 @@
                            class="h-3.5 w-3.5 rounded border-border accent-primary cursor-pointer" />
                     <span class="text-sm flex-1 truncate" [class.line-through]="isCompleted(sub)"
                           [class.text-muted-foreground]="isCompleted(sub)">{{ sub.title }}</span>
-                    <ui-badge [variant]="statusBadge(sub.status)" class="text-[10px]">{{ sub.status }}</ui-badge>
+                    <ui-badge [variant]="statusBadge(sub.status)" class="text-[10px]">{{ statusLabel(sub.status) }}</ui-badge>
                   </div>
                 }
               </div>
@@ -303,7 +303,7 @@
                 <div class="flex items-center gap-2 rounded-md border border-border px-2 py-1.5">
                   <ng-icon name="lucideBan" size="12" class="text-destructive shrink-0" />
                   <span class="text-sm flex-1 truncate">{{ blocker.title }}</span>
-                  <ui-badge [variant]="statusBadge(blocker.status)" class="text-[10px]">{{ blocker.status }}</ui-badge>
+                  <ui-badge [variant]="statusBadge(blocker.status)" class="text-[10px]">{{ statusLabel(blocker.status) }}</ui-badge>
                   <button (click)="removeBlocker(blocker)"
                           i18n-aria-label aria-label="Quitar la dependencia"
                           class="text-muted-foreground hover:text-destructive transition-colors">
@@ -373,7 +373,7 @@
             class="flex-1 py-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground flex items-center justify-center gap-1.5"
           >
             <ng-icon name="lucideMessageSquare" size="13" />
-            Comentarios
+            <span i18n>Comentarios</span>
           </button>
           <button
             (click)="activeTab.set('activity')"

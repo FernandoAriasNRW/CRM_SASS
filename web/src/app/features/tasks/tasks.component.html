@@ -15,10 +15,10 @@
       <h2 class="text-xl font-semibold tracking-tight" i18n>Tareas</h2>
       <div class="flex items-center gap-2">
         <button uiButton variant="outline" size="sm" (click)="loadTasks()">
-          <ng-icon name="lucideRefreshCw" size="14" class="mr-1.5" /> Actualizar
+          <ng-icon name="lucideRefreshCw" size="14" class="mr-1.5" /> <span i18n>Actualizar</span>
         </button>
         <button uiButton size="sm" (click)="showModal.set(true)">
-          <ng-icon name="lucidePlus" size="14" class="mr-1.5" /> Nueva tarea
+          <ng-icon name="lucidePlus" size="14" class="mr-1.5" /> <span i18n>Nueva tarea</span>
         </button>
       </div>
     </div>
@@ -168,7 +168,7 @@
                 </div>
               </div>
             } @empty {
-              <app-empty-inline message="Sin tareas" />
+              <app-empty-inline i18n-message message="Sin tareas" />
             }
           </div>
           @if (col.pending.length) {
@@ -176,8 +176,8 @@
               class="w-full rounded-lg border border-dashed border-border py-2 text-xs
                      text-muted-foreground hover:bg-accent hover:text-accent-foreground
                      focus:outline-none focus:ring-2 focus:ring-ring transition-colors">
-              Mostrar {{ col.pending.length < 25 ? col.pending.length : 25 }} más
-              <span class="text-muted-foreground">({{ col.pending.length }} sin mostrar)</span>
+              <span i18n>Mostrar {{ col.pending.length < 25 ? col.pending.length : 25 }} más</span>
+              <span class="text-muted-foreground" i18n>({{ col.pending.length }} sin mostrar)</span>
             </button>
           }
         </div>

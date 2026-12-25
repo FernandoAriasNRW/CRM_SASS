@@ -43,7 +43,7 @@ export class ReportCreateModalComponent {
         this.closed.emit();
       },
       error: (err) => {
-        this.error.set(err?.error?.message || 'Error al solicitar el reporte');
+        this.error.set(err?.error?.message || $localize`Error al solicitar el reporte`);
         this.loading.set(false);
       },
     });
