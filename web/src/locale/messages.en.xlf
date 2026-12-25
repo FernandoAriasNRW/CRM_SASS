@@ -10471,6 +10471,10 @@ Pending</target>
           <context context-type="linenumber">439</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="8713395620325435170" datatype="html">
+        <source>Hay cambios que no se pudieron guardar. Si sales ahora, se pierden. ¿Salir de todas formas?</source>
+        <target state="translated">Some changes could not be saved. If you leave now, they will be lost. Leave anyway?</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

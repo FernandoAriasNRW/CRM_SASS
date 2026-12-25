@@ -17,7 +17,14 @@ export interface CallOptions {
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  private readonly baseUrl = 'http://localhost:8080/api/v1';
+  /**
+   * Relativa, para que la API sea siempre la del dominio desde el que se sirve la web.
+   *
+   * Aquí había `http://localhost:8080` escrito a mano, también en la versión de producción: desde
+   * cualquier equipo que no fuera el servidor no se podía ni iniciar sesión. Quien reenvía `/api`
+   * es nginx (`nginx.conf`) en la imagen y `proxy.conf.json` en desarrollo.
+   */
+  private readonly baseUrl = '/api/v1';
 
   constructor(
     private readonly http: HttpClient,
@@ -82,9 +89,9 @@ export class ApiService {
   /**
    * La dirección completa de un fichero guardado por el servidor.
    *
-   * Lo que devuelve la subida es una ruta relativa —`/almacen/…`—, y el navegador la resolvería
-   * contra el origen de la **aplicación**, no contra el de la API, que son distintos. La imagen
-   * quedaría rota dentro del documento.
+   * Lo que devuelve la subida es una ruta relativa —`/storage/…`—. Se guarda completa porque
+   * acaba dentro del contenido de un documento, que también se exporta a un fichero suelto: ahí
+   * una ruta relativa no apuntaría a ningún sitio.
    *
    * Una dirección absoluta se devuelve tal cual: cuando el almacenamiento es Cloudinary, lo que
    * llega ya es una URL completa a otro dominio.
@@ -95,14 +102,13 @@ export class ApiService {
    * la web del cliente apuntaría a su propio dominio.
    */
   apiUrl(path: string): string {
-    return `${this.baseUrl}${path}`;
+    return `${location.origin}${this.baseUrl}${path}`;
   }
 
   fileUrl(path: string): string {
     if (/^https?:\/\//i.test(path)) return path;
 
-    const origin = new URL(this.baseUrl).origin;
-    return `${origin}${path.startsWith('/') ? '' : '/'}${path}`;
+    return `${location.origin}${path.startsWith('/') ? '' : '/'}${path}`;
   }
 
   post<T>(path: string, payload: unknown, options?: CallOptions): Observable<T> {

@@ -1483,6 +1483,14 @@ está apagado y que el endpoint no existe.
 
 ### 21.1 La limpieza de la base
 
+> **Diciembre de 2026: la versión que se describe aquí borraba datos buenos** y se ha reescrito.
+> Daba por copia todo lo que tuviera el mismo nombre o texto, sin comprobar de quién era: con dos
+> equipos «Ventas» de verdad dejaba uno. Ahora sólo borra una copia si su dueño no existe en `User`
+> —la aplicación nunca borra esa fila—, hay otra igual con dueño real y no cuelga nada de ella.
+> Espacios, conversaciones y webhooks repetidos sólo se listan. Además no guarda nada si no se le
+> pide con `@aplicar = 1`, aborta con la tabla de usuarios vacía y `CleanupScriptTests` lo ejecuta
+> contra el esquema de cada versión. Las cifras de abajo son de la versión anterior.
+
 Lo que dejaron estos defectos y los anteriores (la siembra en cada arranque, los 695
 «admin@acme.com» que se borraron sin borrar lo que apuntaba a ellos, y las organizaciones vaciadas)
 se limpia con `scripts/db/limpiar-huerfanos-y-duplicados.sql`. No nombra ninguna organización, es
@@ -2677,3 +2685,18 @@ temporizadores:
   «ra … mi». Ahora el texto y el cursor se ponen en el momento.
 - `docs.spec.ts`, al comentar un texto: ProseMirror no atiende a la selección durante 50 ms después
   de tomar el foco, y la prueba seleccionaba dentro de ese margen. Ahora lo reintenta.
+
+---
+
+## 46. Los críticos de la auditoría de diciembre de 2026
+
+| Qué pasaba | Causa | Qué lo vigila ahora |
+|---|---|---|
+| Documentos borraba texto ya guardado: ir a otra página y volver enseñaba el viejo, y la siguiente tecla lo guardaba encima | La lista de páginas en memoria no se enteraba de lo escrito | `docs.spec.ts`, «going to another page and back…» |
+| Lo tecleado en el último segundo se perdía al salir | El guardado en espera se cancelaba con la pantalla | `docs.spec.ts`, «leaving right after typing…», y `document-save.service.spec.ts` |
+| Una tarea con 3 responsables y 20 puntos tardaba casi un minuto en abrirse | EF une las colecciones de la tarea cada vez que se lee un campo compuesto, y se multiplicaban | `TaskReadCostFlowTests`; `WorkItemsDbContext` parte todas sus consultas |
+| La web de producción llamaba a `http://localhost:8080` | Dirección escrita a mano, sin proxy en nginx | El CI y el Dockerfile rechazan un bundle con `localhost` |
+| El script de limpieza borraba datos buenos | Ver §21.1 | `CleanupScriptTests` |
+
+**Lo que sigue abierto.** Dos personas editando la misma página a la vez se siguen pisando: gana la
+última que guarda. Hace falta una versión en `Pages` y que el servidor rechace la que llegue tarde.

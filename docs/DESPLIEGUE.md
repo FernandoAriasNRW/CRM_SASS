@@ -32,7 +32,7 @@ Para obtener la digestión exacta de lo que vas a desplegar:
 docker buildx imagetools inspect ghcr.io/<owner>/<repo>/api:sha-<commit> --format '{{.Manifest.Digest}}'
 ```
 
-## Antes de desplegar, cuatro cosas
+## Antes de desplegar, seis cosas
 
 **1. Las migraciones se aplican solas al arrancar.** `Program.cs` ejecuta `Database.Migrate()`
 para todos los contextos antes de servir nada, y **si falla no arranca**: un esquema a medias
@@ -60,6 +60,22 @@ hacerlo: eso es cosa del balanceador.
 
 Usar `/health/ready` como *liveness* reinicia la aplicación cada vez que la base de datos
 tiene un problema, lo cual no arregla la base y sí tira las conexiones que aún funcionaban.
+
+**5. La web y la API van por el mismo dominio.** El navegador pide `/api`, `/hubs` y `/storage` al
+frontend, y su nginx lo reenvía a la dirección de `API_UPSTREAM` (por defecto `http://api:8080`, el
+servicio de Compose). Fuera de Compose hay que darle el nombre **completo** de la API —en
+Kubernetes, `http://api.<espacio>.svc.cluster.local:8080`—, porque nginx no aplica los sufijos de
+búsqueda del DNS. No hace falta configurar CORS.
+
+La API necesita `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` para ver la IP y el protocolo de quien
+visita, y **no debe ser accesible directamente desde fuera**: quien llegue sin pasar por el
+frontend puede inventarse su IP. Por eso `docker-compose.prod.yml` sólo la publica en `127.0.0.1`.
+Si algo externo usaba el puerto de la API —un formulario que manda tickets, por ejemplo—, su
+dirección pasa a ser la de la web: `https://<dominio>/api/v1/…`.
+
+**6. Una instalación nueva necesita su primer administrador.** `INITIAL_ADMIN_EMAIL` e
+`INITIAL_ADMIN_PASSWORD` (12 caracteres o más) lo crean si la base no tiene ningún usuario. Sin
+ellos arranca bien y nadie puede entrar.
 
 ## Docker Compose
 

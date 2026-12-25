@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal, computed, untracked, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit, Injector } from '@angular/core';
+import { Component, effect, inject, signal, computed, untracked, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewInit, HostListener, Injector } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -64,7 +64,7 @@ import { CommentMark } from './extensions/comment-mark';
 import { Column, Columns } from './extensions/columns';
 import { DocumentCommentsComponent } from './document-comments.component';
 import { EmojiPickerComponent } from './extensions/emoji-picker.component';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, from, map, switchMap } from 'rxjs';
 import { ClickableDirective } from '../../shared/directives/clickable.directive';
 import { SaveTemplateModalComponent } from './modals/save-template-modal.component';
 import { ImportDocumentModalComponent } from './modals/import-document-modal.component';
@@ -137,6 +137,9 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
   private readonly exports = inject(DocumentExportService);
   readonly saveState = this.saving.state;
   readonly savedAt = this.saving.savedAt;
+
+  /** Si se ha escrito algo en la página abierta desde que se abrió. */
+  private edited = false;
   readonly exporting = this.exports.exporting;
 
   /** Cuántas palabras lleva la página abierta. */
@@ -628,6 +631,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
       const page = this.activePage();
       const doc = this.activeDocument();
       if (page && doc) {
+        this.edited = true;
         this.saving.queuePage({
           pageId: page.id,
           title: page.title,
@@ -636,7 +640,10 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
 
         this.outlineVersion.update(v => v + 1);
       }
-    }
+    },
+    // Al soltar el editor —para pulsar un enlace, cerrar sesión o cambiar de pestaña— no se espera
+    // al segundo de respiro.
+    onBlur: () => this.saving.flush()
   });
 
   ngOnInit() {
@@ -714,6 +721,26 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
         element: this.bubbleMenuElement.nativeElement,
       }));
     }
+  }
+
+  /**
+   * Cerrar o recargar la pestaña con algo sin guardar. Se manda y además se pregunta: el navegador
+   * corta las peticiones al cerrar, y mientras la persona contesta el guardado llega.
+   */
+  @HostListener('window:beforeunload', ['$event'])
+  onBeforeUnload(event: BeforeUnloadEvent): void {
+    this.saving.flush();
+    if (this.saving.hasUnsaved()) event.preventDefault();
+  }
+
+  /**
+   * Si se puede salir de Documentos. Lo pendiente se manda solo al salir; lo que **ya falló** no,
+   * así que se pregunta antes de tirarlo.
+   */
+  canLeave(): boolean {
+    this.saving.flush();
+    return !this.saving.hasFailed()
+      || confirm($localize`Hay cambios que no se pudieron guardar. Si sales ahora, se pierden. ¿Salir de todas formas?`);
   }
 
   ngOnDestroy() {
@@ -886,9 +913,12 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
 
   /** Abre un documento en la página que se pida, o en la primera. */
   selectDocument(doc: DocumentDto, pageId?: string) {
+    this.keepEditedContent();
     this.activeDocument.set(doc);
-    
-    this.docsService.getPages(doc.id).subscribe(pages => {
+
+    this.readPages(doc.id).subscribe(pages => {
+      // Mientras llegaba la respuesta se pudo abrir otro documento.
+      if (this.activeDocument()?.id !== doc.id) return;
       this.pagesByDoc.update(dict => ({ ...dict, [doc.id]: pages }));
       if (pages.length > 0) {
         this.selectPage(pages.find(p => p.id === pageId) ?? pages[0]);
@@ -960,6 +990,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.docsService.deletePage(doc.id, page.id).subscribe({
       next: () => {
+        this.saving.discard(page.id);
         if (this.activePage()?.id === page.id) this.activePage.set(null);
         this.reloadPages(doc.id);
       },
@@ -970,9 +1001,46 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
+  /**
+   * Las páginas de un documento, sin que la lectura pise lo escrito.
+   *
+   * Se espera a que termine lo que se esté guardando, y lo que no se pudo guardar se conserva por
+   * encima de lo que diga el servidor: su copia es la anterior.
+   */
+  private readPages(documentId: string) {
+    return from(this.saving.whenIdle()).pipe(
+      switchMap(() => this.docsService.getPages(documentId)),
+      map(pages => pages.map(page => {
+        const local = this.saving.unsaved(page.id);
+        return local ? { ...page, title: local.title, content: local.content } : page;
+      })));
+  }
+
+  /**
+   * Pasa a la lista de páginas lo que hay en el editor antes de soltarlo.
+   *
+   * La lista es de donde se lee una página al abrirla, y no se enteraba de lo que se escribía: ir
+   * a otra página y volver enseñaba el texto viejo, y la siguiente tecla lo guardaba **encima del
+   * bueno**, que ya estaba en el servidor.
+   */
+  private keepEditedContent(): void {
+    const page = this.activePage();
+    if (!page || !this.edited) return;
+
+    this.edited = false;
+    this.saving.flush();
+
+    const content = this.editor.getHTML();
+    this.pagesByDoc.update(dict => {
+      const pages = dict[page.documentId];
+      if (!pages) return dict;
+      return { ...dict, [page.documentId]: pages.map(p => p.id === page.id ? { ...p, content } : p) };
+    });
+  }
+
   /** Vuelve a leer el árbol y deja abierta la página que se diga, o la que ya lo estaba. */
   private reloadPages(documentId: string, openId?: string) {
-    this.docsService.getPages(documentId).subscribe({
+    this.readPages(documentId).subscribe({
       next: (pages) => {
         this.pagesByDoc.update(dict => ({ ...dict, [documentId]: pages }));
 
@@ -989,6 +1057,11 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   selectPage(page: PageDto) {
+    // Volver a pulsar la página abierta no la recarga: lo que hay en el editor es lo más nuevo.
+    if (page.id === this.activePage()?.id && this.edited) return;
+    this.keepEditedContent();
+    this.edited = false;
+
     // Abrir una página no es editarla. Sin esta bandera, cargar el contenido en el editor
     // dispara `onUpdate`, y la cabecera pasaba a «Guardado a las HH:MM» **por haber abierto el
     // documento**, además de reescribir en el servidor lo mismo que acababa de leer.
@@ -1011,6 +1084,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   closeEditorView() {
+    this.keepEditedContent();
     this.activeDocument.set(null);
     this.activePage.set(null);
   }

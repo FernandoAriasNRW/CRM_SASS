@@ -36,6 +36,16 @@ RUN for idioma in es en; do \
         || { echo "ERROR: falta el bundle del idioma $idioma"; exit 1; }; \
     done
 
+# Y que ninguno lleve escrita la dirección del equipo de desarrollo: la web cargaría bien y no
+# podría hablar con la API desde ningún otro sitio.
+#
+# Con `find` y no con `grep --include`: el `grep` de Alpine no conoce esa opción, y dentro de un `if`
+# su error se confunde con «no hay coincidencias», así que la comprobación pasaba siempre.
+RUN encontrados=$(find dist/web/browser -name '*.js' -exec grep -lE 'https?://localhost' {} +) || true; \
+    if [ -n "$encontrados" ]; then \
+      echo "ERROR: el bundle llama a localhost:"; echo "$encontrados"; exit 1; \
+    fi
+
 # ═══════════════════════════════════════════════════════════════════════ EJECUCIÓN ═════
 #
 # `nginx-unprivileged` en vez de `nginx`: la imagen oficial arranca su proceso maestro como
@@ -48,7 +58,15 @@ USER root
 RUN rm -rf /usr/share/nginx/html/*
 USER nginx
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Como plantilla: el arranque de la imagen sustituye `API_UPSTREAM` y el DNS del contenedor, y deja
+# el resultado en `conf.d/default.conf`. Las variables propias de nginx (`$uri`…) no las toca.
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+COPY proxy_api.conf /etc/nginx/proxy_api.conf
+
+# Dónde está la API vista desde este contenedor. `api` es el servicio de docker-compose; en otra
+# plataforma se cambia aquí, con el nombre completo (en Kubernetes, `api.espacio.svc.cluster.local`).
+ENV API_UPSTREAM=http://api:8080
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 COPY --from=build /app/dist/web/browser /usr/share/nginx/html
 
 EXPOSE 8080

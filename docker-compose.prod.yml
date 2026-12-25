@@ -73,6 +73,15 @@ services:
       - Jwt__Key=${JWT_KEY:?falta JWT_KEY}
       - Jwt__Issuer=${JWT_ISSUER:-crm-saas-api}
       - Jwt__Audience=${JWT_AUDIENCE:-crm-saas-web}
+      # La IP y el protocolo reales los pone el nginx del frontend, que es quien habla con la API.
+      # Sin esto el límite de peticiones contaría a todos los usuarios como uno solo.
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
+
+      # Primer administrador, sólo si la base no tiene ningún usuario. Sin él, una instalación
+      # nueva arranca sin nadie que pueda entrar.
+      - InitialAdmin__Email=${INITIAL_ADMIN_EMAIL:-}
+      - InitialAdmin__Password=${INITIAL_ADMIN_PASSWORD:-}
+
       - RabbitMQ__Host=rabbitmq
       - RabbitMQ__Username=${RABBITMQ_USER:-guest}
       - RabbitMQ__Password=${RABBITMQ_PASSWORD}
@@ -87,7 +96,9 @@ services:
     volumes:
       - almacen_data:/var/storage
     ports:
-      - "${API_PORT:-8080}:8080"
+      # Sólo desde el propio servidor: de fuera se entra por la web, que reenvía `/api`. Abierta a
+      # la red, cualquiera podría inventarse su IP en `X-Forwarded-For` y saltarse el límite.
+      - "127.0.0.1:${API_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy

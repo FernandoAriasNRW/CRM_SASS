@@ -1,26 +1,47 @@
 -- ═══════════════════════════════════════════════════════════════════════════════════════════
--- Limpieza de datos huérfanos y duplicados (septiembre de 2026)
+-- Limpieza de datos huérfanos y duplicados
 --
--- Lo que dejaron tres defectos ya arreglados:
---   · la siembra que corría en cada arranque y duplicaba lo sembrado (46 copias de cada cosa);
---   · los 695 «admin@acme.com» de cuando el filtro de inquilino no veía a nadie al arrancar: se
---     borraron los usuarios, pero no lo que apuntaba a ellos;
---   · la siembra que se llevaba a la demostración los datos de otras organizaciones
---     (docs/AUDITORIA.md §21), que dejó organizaciones con datos y sin usuarios.
+-- Lo que dejaron tres defectos ya arreglados (docs/AUDITORIA.md §21):
+--   · la siembra que corría en cada arranque y duplicaba lo sembrado;
+--   · los 695 «admin@acme.com» que se borraron sin borrar lo que apuntaba a ellos;
+--   · la siembra que se llevaba a la demostración los datos de otras organizaciones, que dejó
+--     organizaciones con datos y sin usuarios.
 --
--- No nombra ninguna organización: vale para cualquier base. Es idempotente: una segunda pasada
--- no borra nada. Borra sólo lo que no tiene dueño o es una copia exacta, y **reasigna** —no borra—
--- lo que tiene contenido propio y un dueño que ya no existe.
+-- **La primera versión borraba datos buenos.** Agrupaba por nombre o por texto y dejaba una fila
+-- de cada grupo: de dos equipos «Ventas» con gente de verdad quedaba uno, y de dos tickets «No
+-- puedo entrar» de clientes distintos podía desaparecer el abierto. Tener el mismo texto no
+-- demuestra ser una copia.
 --
--- Uso (con copia antes, siempre):
---   mysqldump ... > copia.sql
---   mysql ... -e "START TRANSACTION; SOURCE limpiar-huerfanos-y-duplicados.sql; COMMIT;"
--- Para ver lo que haría sin hacerlo, cambiar COMMIT por ROLLBACK: las cuentas se imprimen igual.
+-- La prueba que se exige ahora es otra: la aplicación **nunca borra la fila de un usuario** (lo
+-- marca como borrado), así que un dueño que no existe en `User` sólo puede ser uno de aquellos
+-- administradores fantasma. Una copia se borra si su dueño es un fantasma, hay otra igual con un
+-- dueño real **y** no cuelga nada de ella. Lo que no lleva dueño —espacios, conversaciones,
+-- webhooks— no se puede demostrar, así que sólo se enseña para mirarlo a mano.
+--
+-- No nombra ninguna organización y es idempotente. Pide el esquema al día: con una migración sin
+-- aplicar falla en la primera tabla que no encuentre y no cambia nada.
+--
+-- Uso. Abre y cierra su propia transacción: **sin pedirlo, no guarda nada**.
+--   1. Copia:     mysqldump --single-transaction BASE > copia.sql
+--   2. Mirar:     mysql --table BASE < limpiar-huerfanos-y-duplicados.sql
+--   3. Aplicar:   mysql --table --init-command="SET @aplicar = 1" BASE < limpiar-huerfanos-y-duplicados.sql
+-- No usar `--force`: seguiría adelante después de un error.
 -- ═══════════════════════════════════════════════════════════════════════════════════════════
 
 -- La huella de un documento concatena todas sus páginas; con el límite por defecto (1024) se
 -- cortaría y dos documentos distintos podrían parecer iguales.
 SET SESSION group_concat_max_len = 1073741824;
+
+START TRANSACTION;
+
+-- Sin usuarios, todo parecería huérfano y se borraría la base entera. MySQL no deja lanzar un error
+-- propio fuera de un procedimiento, así que se consulta una tabla que no existe y su nombre es el
+-- mensaje.
+SET @comprobacion = IF((SELECT COUNT(*) FROM `User`) = 0,
+  'SELECT * FROM `ABORTADO: la tabla User está vacía`', 'DO 0');
+PREPARE comprobacion FROM @comprobacion;
+EXECUTE comprobacion;
+DEALLOCATE PREPARE comprobacion;
 
 -- ── A. Organizaciones sin ningún usuario ─────────────────────────────────────────────────
 -- Nadie puede iniciar sesión en ellas, así que nadie vuelve a ver esas filas. Las tablas hijas
@@ -28,12 +49,27 @@ SET SESSION group_concat_max_len = 1073741824;
 
 CREATE TEMPORARY TABLE org_viva AS SELECT DISTINCT TenantId FROM `User`;
 
+-- Antes de borrarlas, cuáles son y cuánto trabajo tienen dentro.
+SELECT TenantId AS `Organización sin usuarios, se borra entera`, SUM(Proyectos) AS Proyectos, SUM(Tareas) AS Tareas,
+       SUM(Tickets) AS Tickets, SUM(Documentos) AS Documentos
+FROM (SELECT TenantId, 1 AS Proyectos, 0 AS Tareas, 0 AS Tickets, 0 AS Documentos FROM Projects
+      UNION ALL SELECT TenantId, 0, 1, 0, 0 FROM Tasks
+      UNION ALL SELECT TenantId, 0, 0, 1, 0 FROM Tickets
+      UNION ALL SELECT TenantId, 0, 0, 0, 1 FROM Documents) x
+WHERE TenantId NOT IN (SELECT TenantId FROM org_viva)
+GROUP BY TenantId;
+
+DELETE FROM AttachedDocuments       WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM WebhookDeliveries       WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM CustomTagCategories     WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM ProvisionedBuiltInTags  WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM OrganizationSettings    WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
 DELETE FROM AutomationExecutions    WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
 DELETE FROM AutomationRules         WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
 DELETE FROM Comments                WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM ContenidosDeExportacion WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Exportaciones           WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM Programaciones          WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM ExportContents WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM Exports           WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM ReportSchedules          WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
 DELETE FROM Dashboards              WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
 DELETE FROM Reports                 WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
 DELETE FROM CustomFieldValues       WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
@@ -60,90 +96,98 @@ DELETE FROM IntakeKeys              WHERE TenantId NOT IN (SELECT TenantId FROM 
 DELETE FROM Tags                    WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
 DELETE FROM Teams                   WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
 DELETE FROM calendar_events         WHERE tenant_id NOT IN (SELECT TenantId FROM org_viva);
-DELETE FROM webhook_subscriptions   WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
+DELETE FROM WebhookSubscriptions   WHERE TenantId NOT IN (SELECT TenantId FROM org_viva);
 
 -- ── B. Copias de lo sembrado ──────────────────────────────────────────────────────────────
--- Cada pasada de la siembra repetía lo mismo. De cada grupo se queda la copia **viva**: la que
--- apunta a usuarios que existen o de la que cuelga algo. Las demás apuntan a los administradores
--- fantasma que ya se borraron. Se decide sobre una tabla temporal porque MySQL no deja borrar
--- de una tabla consultándola a la vez.
+-- Primero se apuntan y se enseñan; se borran al final de la sección. Va antes que la C porque la
+-- prueba de que un equipo es una copia son sus miembros fantasma, y la C los quita.
 
--- Equipos: se queda el que tiene miembros reales; si ninguno, el más antiguo.
-CREATE TEMPORARY TABLE equipo AS
-SELECT Id, ROW_NUMBER() OVER (PARTITION BY TenantId, Name ORDER BY vivo DESC, CreatedAtUtc, Id) AS orden
-FROM (SELECT t.Id, t.TenantId, t.Name, t.CreatedAtUtc,
-             EXISTS(SELECT 1 FROM TeamMembers m JOIN `User` u ON u.Id = m.UserId WHERE m.TeamId = t.Id) AS vivo
-      FROM Teams t) x;
-DELETE FROM Teams WHERE Id IN (SELECT Id FROM equipo WHERE orden > 1);
+CREATE TEMPORARY TABLE copia (Tipo VARCHAR(20) NOT NULL, Id CHAR(36) CHARACTER SET ascii NOT NULL, Nombre TEXT, PRIMARY KEY (Tipo, Id));
 
--- Espacios: se queda el que tiene proyectos o carpetas; si ninguno, el primero. Uno que tenga
--- algo colgando no se borra nunca.
-CREATE TEMPORARY TABLE espacio AS
-SELECT Id, ROW_NUMBER() OVER (PARTITION BY TenantId, Name ORDER BY usos DESC, Id) AS orden
-FROM (SELECT s.Id, s.TenantId, s.Name,
-             (SELECT COUNT(*) FROM Projects p WHERE p.SpaceId = s.Id)
-             + (SELECT COUNT(*) FROM Folders f WHERE f.SpaceId = s.Id) AS usos
-      FROM Spaces s) x;
-DELETE FROM Spaces WHERE Id IN (SELECT Id FROM espacio WHERE orden > 1)
-  AND Id NOT IN (SELECT SpaceId FROM Projects) AND Id NOT IN (SELECT SpaceId FROM Folders);
+-- Equipos: todos sus miembros son fantasmas (y tiene alguno: uno vacío puede ser recién creado),
+-- hay otro con el mismo nombre y gente real, y nada lo usa.
+CREATE TEMPORARY TABLE equipo_vivo AS
+SELECT DISTINCT t.TenantId, t.Name FROM Teams t
+JOIN TeamMembers m ON m.TeamId = t.Id JOIN `User` u ON u.Id = m.UserId;
+INSERT INTO copia
+SELECT 'Team', t.Id, t.Name FROM Teams t
+WHERE EXISTS (SELECT 1 FROM TeamMembers m WHERE m.TeamId = t.Id)
+  AND NOT EXISTS (SELECT 1 FROM TeamMembers m JOIN `User` u ON u.Id = m.UserId WHERE m.TeamId = t.Id)
+  AND (t.TenantId, t.Name) IN (SELECT TenantId, Name FROM equipo_vivo)
+  AND NOT EXISTS (SELECT 1 FROM Tickets x WHERE x.TeamId = t.Id)
+  AND NOT EXISTS (SELECT 1 FROM Documents x WHERE x.TeamId = t.Id)
+  AND NOT EXISTS (SELECT 1 FROM DocumentPermissions x WHERE x.TeamId = t.Id)
+  AND NOT EXISTS (SELECT 1 FROM EntityPermissions x WHERE x.TeamId = t.Id);
 
--- Mensajes de remitentes que no existen: son las copias de la siembra. Después, conversaciones
--- repetidas: se queda la que tiene mensajes; si ninguna, la más antigua.
-DELETE FROM Messages WHERE SenderId NOT IN (SELECT Id FROM `User`);
-CREATE TEMPORARY TABLE conversacion AS
-SELECT Id, ROW_NUMBER() OVER (PARTITION BY TenantId, Name ORDER BY mensajes DESC, CreatedAt, Id) AS orden
-FROM (SELECT c.Id, c.TenantId, c.Name, c.CreatedAt,
-             (SELECT COUNT(*) FROM Messages m WHERE m.ConversationId = c.Id) AS mensajes
-      FROM Conversations c) x;
-DELETE FROM Conversations WHERE Id IN (SELECT Id FROM conversacion WHERE orden > 1)
-  AND Id NOT IN (SELECT ConversationId FROM Messages);
+-- Tickets: agente fantasma, y otro con el mismo título, descripción, cliente y solicitante sin
+-- él. Los que entraron por una clave no los creó la siembra.
+CREATE TEMPORARY TABLE ticket_vivo AS
+SELECT DISTINCT TenantId, Title, Description, CustomerId, RequesterEmail FROM Tickets
+WHERE AssignedAgentId IS NULL OR AssignedAgentId IN (SELECT Id FROM `User`);
+INSERT INTO copia
+SELECT 'Ticket', t.Id, t.Title FROM Tickets t
+WHERE t.AssignedAgentId IS NOT NULL AND t.AssignedAgentId NOT IN (SELECT Id FROM `User`)
+  AND t.IntakeKeyId IS NULL
+  AND EXISTS (SELECT 1 FROM ticket_vivo v
+              WHERE v.TenantId = t.TenantId AND v.Title = t.Title AND v.Description = t.Description
+                AND v.CustomerId <=> t.CustomerId AND v.RequesterEmail <=> t.RequesterEmail)
+  AND NOT EXISTS (SELECT 1 FROM TicketAttachments x WHERE x.TicketId = t.Id)
+  AND NOT EXISTS (SELECT 1 FROM Comments x WHERE x.EntityType = 'Ticket' AND x.EntityId = t.Id)
+  AND NOT EXISTS (SELECT 1 FROM CustomFieldValues x WHERE x.EntityId = t.Id)
+  AND NOT EXISTS (SELECT 1 FROM calendar_events x WHERE x.ticket_id = t.Id);
 
--- Suscripciones de webhook iguales (mismo evento y misma dirección): la más antigua.
-CREATE TEMPORARY TABLE webhook AS
-SELECT Id, ROW_NUMBER() OVER (PARTITION BY TenantId, EventName, TargetUrl ORDER BY CreatedAt, Id) AS orden
-FROM webhook_subscriptions;
-DELETE FROM webhook_subscriptions WHERE Id IN (SELECT Id FROM webhook WHERE orden > 1);
-
--- Tickets iguales (título y descripción): se queda el que tiene un agente que existe o algo
--- colgando (adjuntos, comentarios, eventos); si ninguno, el más antiguo. Uno con algo colgando
--- no se borra nunca.
-CREATE TEMPORARY TABLE ticket AS
-SELECT Id, ROW_NUMBER() OVER (PARTITION BY TenantId, Title, Description ORDER BY vivo DESC, CreatedAt, Id) AS orden
-FROM (SELECT t.Id, t.TenantId, t.Title, t.Description, t.CreatedAt,
-             (t.AssignedAgentId IS NULL OR t.AssignedAgentId IN (SELECT Id FROM `User`))
-             + EXISTS(SELECT 1 FROM TicketAttachments a WHERE a.TicketId = t.Id)
-             + EXISTS(SELECT 1 FROM Comments c WHERE c.EntityType = 'Ticket' AND c.EntityId = t.Id)
-             + EXISTS(SELECT 1 FROM calendar_events e WHERE e.ticket_id = t.Id) AS vivo
-      FROM Tickets t) x;
-DELETE FROM Tickets WHERE Id IN (SELECT Id FROM ticket WHERE orden > 1)
-  AND Id NOT IN (SELECT TicketId FROM TicketAttachments)
-  AND Id NOT IN (SELECT EntityId FROM Comments WHERE EntityType = 'Ticket')
-  AND Id NOT IN (SELECT ticket_id FROM calendar_events WHERE ticket_id IS NOT NULL);
-
--- Eventos: cada siembra los creaba con fechas distintas, así que no son iguales, pero sí son
--- copias: mismo título y un organizador que ya no existe, habiendo otro con el mismo título y un
--- organizador vivo. Un evento sin copia viva se conserva (se reasigna en D).
+-- Eventos: cada siembra los creaba con fechas distintas, así que basta el título. Con organizador
+-- fantasma, otro igual con organizador real, y sin enlazar a nada.
 CREATE TEMPORARY TABLE evento_vivo AS
 SELECT DISTINCT tenant_id, title FROM calendar_events WHERE organizer_id IN (SELECT Id FROM `User`);
-DELETE e FROM calendar_events e
-JOIN evento_vivo v ON v.tenant_id = e.tenant_id AND v.title = e.title
-WHERE e.organizer_id NOT IN (SELECT Id FROM `User`);
+INSERT INTO copia
+SELECT 'Event', e.id, e.title FROM calendar_events e
+WHERE e.organizer_id NOT IN (SELECT Id FROM `User`)
+  AND (e.tenant_id, e.title) IN (SELECT tenant_id, title FROM evento_vivo)
+  AND e.project_id IS NULL AND e.task_id IS NULL AND e.ticket_id IS NULL;
 
--- Documentos idénticos: mismo título y mismas páginas. Se queda el que no está en la papelera y
--- es más antiguo. Las páginas y sus permisos caen en cascada.
+-- Documentos: dueño fantasma, y otro con el mismo título y las mismas páginas de un dueño real.
 CREATE TEMPORARY TABLE documento AS
-SELECT Id, ROW_NUMBER() OVER (PARTITION BY TenantId, Title, huella ORDER BY IsDeleted, CreatedAtUtc, Id) AS orden
-FROM (SELECT d.Id, d.TenantId, d.Title, d.IsDeleted, d.CreatedAtUtc,
-             SHA2(COALESCE((SELECT GROUP_CONCAT(p.Title, '
-', p.Content ORDER BY p.`Order`, p.Id SEPARATOR '
---
-')
-                            FROM Pages p WHERE p.DocumentId = d.Id), ''), 256) AS huella
-      FROM Documents d) x;
-DELETE FROM DocumentMentions    WHERE DocumentId IN (SELECT Id FROM documento WHERE orden > 1);
-DELETE FROM DocumentAnnotations WHERE DocumentId IN (SELECT Id FROM documento WHERE orden > 1);
-DELETE FROM Favorites           WHERE EntityType = 'Document' AND EntityId IN (SELECT Id FROM documento WHERE orden > 1);
-DELETE FROM Documents           WHERE Id IN (SELECT Id FROM documento WHERE orden > 1);
+SELECT d.Id, d.TenantId, d.Title, d.OwnerId IN (SELECT Id FROM `User`) AS vivo,
+       SHA2(COALESCE((SELECT GROUP_CONCAT(p.Title, '\n', p.Content ORDER BY p.`Order`, p.Id SEPARATOR '\n--\n')
+                      FROM Pages p WHERE p.DocumentId = d.Id), ''), 256) AS huella
+FROM Documents d;
+CREATE TEMPORARY TABLE documento_vivo AS SELECT DISTINCT TenantId, Title, huella FROM documento WHERE vivo;
+INSERT INTO copia
+SELECT 'Document', d.Id, d.Title FROM documento d
+JOIN documento_vivo v ON v.TenantId = d.TenantId AND v.Title = d.Title AND v.huella = d.huella
+WHERE NOT d.vivo
+  AND NOT EXISTS (SELECT 1 FROM AttachedDocuments x WHERE x.DocumentId = d.Id)
+  AND NOT EXISTS (SELECT 1 FROM DocumentAnnotations x WHERE x.DocumentId = d.Id)
+  AND NOT EXISTS (SELECT 1 FROM Comments x WHERE x.EntityType = 'Document' AND x.EntityId = d.Id);
+
+-- Mensajes de remitentes fantasma, sólo si la misma conversación tiene el mismo texto de alguien real.
+CREATE TEMPORARY TABLE mensaje_vivo AS
+SELECT DISTINCT TenantId, ConversationId, Content FROM Messages WHERE SenderId IN (SELECT Id FROM `User`);
+INSERT INTO copia
+SELECT 'Message', m.Id, LEFT(m.Content, 80) FROM Messages m
+WHERE m.SenderId NOT IN (SELECT Id FROM `User`)
+  AND EXISTS (SELECT 1 FROM mensaje_vivo v
+              WHERE v.TenantId = m.TenantId AND v.ConversationId = m.ConversationId AND v.Content = m.Content);
+
+SELECT Tipo AS `Se borra por ser copia`, Id, Nombre FROM copia ORDER BY Tipo, Nombre, Id;
+
+-- Lo repetido que no lleva dueño. **No se toca**: puede ser legítimo.
+SELECT 'Space' AS `Repetido, a revisar a mano`, TenantId, Name AS Nombre, COUNT(*) AS Veces
+FROM Spaces GROUP BY TenantId, Name HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'Conversation', TenantId, Name, COUNT(*) FROM Conversations GROUP BY TenantId, Name HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'Webhook', TenantId, TargetUrl, COUNT(*) FROM WebhookSubscriptions GROUP BY TenantId, TargetUrl HAVING COUNT(*) > 1;
+
+DELETE FROM DocumentMentions  WHERE DocumentId IN (SELECT Id FROM copia WHERE Tipo = 'Document');
+DELETE FROM Favorites         WHERE EntityId IN (SELECT Id FROM copia);
+DELETE FROM EntityPermissions WHERE EntityId IN (SELECT Id FROM copia);
+DELETE FROM Teams             WHERE Id IN (SELECT Id FROM copia WHERE Tipo = 'Team');
+DELETE FROM Tickets           WHERE Id IN (SELECT Id FROM copia WHERE Tipo = 'Ticket');
+DELETE FROM calendar_events   WHERE id IN (SELECT Id FROM copia WHERE Tipo = 'Event');
+DELETE FROM Documents         WHERE Id IN (SELECT Id FROM copia WHERE Tipo = 'Document');
+DELETE FROM Messages          WHERE Id IN (SELECT Id FROM copia WHERE Tipo = 'Message');
 
 -- ── C. Lo que apunta a algo que ya no existe ─────────────────────────────────────────────
 -- Sin aquello de lo que cuelga, nadie lo vuelve a ver.
@@ -162,14 +206,17 @@ DELETE FROM Messages                WHERE ConversationId NOT IN (SELECT Id FROM 
 DELETE FROM DocumentMentions        WHERE PageId NOT IN (SELECT Id FROM Pages);
 DELETE FROM DocumentAnnotations     WHERE PageId NOT IN (SELECT Id FROM Pages);
 DELETE FROM CustomFieldValues       WHERE DefinitionId NOT IN (SELECT Id FROM CustomFieldDefinitions);
+DELETE FROM AttachedDocuments       WHERE DocumentId NOT IN (SELECT Id FROM Documents) OR TaskId NOT IN (SELECT Id FROM Tasks);
+DELETE FROM TaskDependencies        WHERE TaskId NOT IN (SELECT Id FROM Tasks) OR DependsOnTaskId NOT IN (SELECT Id FROM Tasks);
+DELETE FROM WebhookDeliveries       WHERE SubscriptionId NOT IN (SELECT Id FROM WebhookSubscriptions);
 DELETE FROM Comments WHERE EntityType = 'Task'       AND EntityId NOT IN (SELECT Id FROM Tasks);
 DELETE FROM Comments WHERE EntityType = 'Project'    AND EntityId NOT IN (SELECT Id FROM Projects);
 DELETE FROM Comments WHERE EntityType = 'Ticket'     AND EntityId NOT IN (SELECT Id FROM Tickets);
 DELETE FROM Comments WHERE EntityType = 'Annotation' AND EntityId NOT IN (SELECT Id FROM DocumentAnnotations);
 DELETE FROM TemplateUsages WHERE `Key` REGEXP '^[0-9a-f]{8}-[0-9a-f]{4}-' AND `Key` NOT IN (SELECT Id FROM Documents);
-DELETE FROM ContenidosDeExportacion WHERE ExportacionId NOT IN (SELECT Id FROM Exportaciones);
-DELETE FROM Exportaciones           WHERE ReportId NOT IN (SELECT Id FROM Reports);
-DELETE FROM Programaciones          WHERE ReportId NOT IN (SELECT Id FROM Reports);
+DELETE FROM ExportContents WHERE ExportId NOT IN (SELECT Id FROM Exports);
+DELETE FROM Exports           WHERE ReportId NOT IN (SELECT Id FROM Reports);
+DELETE FROM ReportSchedules          WHERE ReportId NOT IN (SELECT Id FROM Reports);
 
 -- ── D. Lo que tiene contenido propio y un dueño que ya no existe: se reasigna ─────────────
 -- Borrarlo perdería el único ejemplar («Arquitectura del Sistema», un acta…). Pasa al
@@ -194,3 +241,14 @@ UPDATE Documents SET TeamId = NULL        WHERE TeamId IS NOT NULL AND TeamId NO
 UPDATE calendar_events SET project_id = NULL WHERE project_id IS NOT NULL AND project_id NOT IN (SELECT Id FROM Projects);
 UPDATE calendar_events SET task_id = NULL    WHERE task_id IS NOT NULL AND task_id NOT IN (SELECT Id FROM Tasks);
 UPDATE calendar_events SET ticket_id = NULL  WHERE ticket_id IS NOT NULL AND ticket_id NOT IN (SELECT Id FROM Tickets);
+
+-- ── Cierre ───────────────────────────────────────────────────────────────────────────────
+-- El ROLLBACK de después de un COMMIT no hace nada; sin COMMIT, deja la base como estaba.
+
+SET @cierre = IF(COALESCE(@aplicar, 0) = 1, 'COMMIT', 'DO 0');
+PREPARE cierre FROM @cierre;
+EXECUTE cierre;
+DEALLOCATE PREPARE cierre;
+ROLLBACK;
+
+SELECT IF(COALESCE(@aplicar, 0) = 1, 'Cambios guardados.', 'Sólo se ha mirado: no se ha cambiado nada.') AS Resultado;
