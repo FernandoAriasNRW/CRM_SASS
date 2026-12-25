@@ -1,5 +1,6 @@
 using Automations.Application.Abstractions;
 using Automations.Domain.ValueObjects;
+using BuildingBlocks.Application.Abstractions;
 using Microsoft.EntityFrameworkCore;
 using WorkItems.Infrastructure.Persistence;
 using TaskStatus = WorkItems.Domain.ValueObjects.TaskStatus;
@@ -71,12 +72,15 @@ public sealed class DueDateWatcher(
         }
     }
 
-    private async Task CheckAsync(CancellationToken ct)
+    /// <summary>
+    /// Una revisión completa. Es pública para que una prueba pueda pedirla: el fallo que tuvo —no
+    /// ejecutar nunca ninguna regla, sin error ni registro— sólo se ve ejecutándola.
+    /// </summary>
+    public async Task CheckAsync(CancellationToken ct = default)
     {
         using var scope = serviceProvider.CreateScope();
 
         var tasksDb = scope.ServiceProvider.GetRequiredService<WorkItemsDbContext>();
-        var motor = scope.ServiceProvider.GetRequiredService<IAutomationEngine>();
 
         var today = DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
         var from = today.AddDays(-DaysBehind);
@@ -90,10 +94,13 @@ public sealed class DueDateWatcher(
             .IgnoreQueryFilters()
             .AsNoTracking()
             // `CompletedAtUtc == null` descarta lo terminado sin tener que interpretar el
-            // estado en SQL. No hay filtro de borrado lógico porque WorkTask no lo tiene: las
-            // tareas se borran de verdad.
+            // estado en SQL. La papelera y el archivo se descartan a mano porque
+            // `IgnoreQueryFilters` apaga también esos filtros: nadie quiere avisos de una tarea
+            // que borró.
             .Where(t => t.DueDate >= from
                      && t.DueDate <= to
+                     && !t.IsDeleted
+                     && t.ArchivedAtUtc == null
                      && t.CompletedAtUtc == null)
             .Select(t => new
             {
@@ -123,14 +130,39 @@ public sealed class DueDateWatcher(
                 today, task.DueDate, task.Status, task.Priority,
                 task.ProjectId, task.AssigneeId, task.Title);
 
-            triggerEvents += await motor.RunAsync(new AutomationTriggerEvent(
-                task.TenantId, TriggerTypes.TaskDueSoon, task.Id, data), ct);
+            try
+            {
+                triggerEvents += await RunForTaskAsync(task.TenantId, task.Id, data, ct);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                // Lo que falla en una tarea no puede dejar sin revisar las demás, que además
+                // pueden ser de otra organización.
+                logger.LogError(ex, "Error revisando el vencimiento de la tarea {Tarea}", task.Id);
+            }
         }
 
         if (triggerEvents > 0)
             logger.LogInformation(
                 "Vencimientos: {Disparos} automatizaciones aplicadas sobre {Candidatas} tareas",
                 triggerEvents, candidates.Count);
+    }
+
+    /// <summary>
+    /// Pasa una tarea por el motor, en un ámbito propio que trabaja para su organización.
+    ///
+    /// Sin declarar la organización el motor no encuentra ninguna regla —el filtro global las
+    /// esconde todas— y las acciones tampoco verían la tarea. Un ámbito por tarea y no uno por
+    /// revisión: así ningún contexto ve dos organizaciones, ni arrastra lo que otra dejó a medias.
+    /// </summary>
+    private async Task<int> RunForTaskAsync(
+        Guid tenantId, Guid taskId, Dictionary<string, string?> data, CancellationToken ct)
+    {
+        using var scope = serviceProvider.CreateScope();
+        scope.ServiceProvider.GetRequiredService<BackgroundTenant>().Set(tenantId);
+
+        return await scope.ServiceProvider.GetRequiredService<IAutomationEngine>().RunAsync(
+            new AutomationTriggerEvent(tenantId, TriggerTypes.TaskDueSoon, taskId, data), ct);
     }
 
     /// <summary>

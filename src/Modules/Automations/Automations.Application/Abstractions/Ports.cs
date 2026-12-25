@@ -27,13 +27,15 @@ public interface IExecutionRepository
     Task RecordAsync(AutomationExecution execution, CancellationToken ct = default);
 
     /// <summary>
-    /// Si esa regla ya se ejecutó hoy sobre esa entidad.
+    /// En qué ha acabado hoy esa regla sobre esa entidad: ninguno, uno o varios de
+    /// <see cref="ExecutionOutcomes"/>.
     ///
-    /// Es lo que impide que el disparador por vencimiento avise todos los días sobre la misma
-    /// tarea. Se pregunta por día y no por un rango de horas para que la comparación sea una
-    /// igualdad sobre una columna de fecha, indexable y sin líos de zona horaria.
+    /// Es lo que impide que el disparador por vencimiento, que se revisa cada hora, avise cada
+    /// hora sobre la misma tarea. Se pregunta por día y no por un rango de horas para que la
+    /// comparación sea una igualdad sobre una columna de fecha, indexable y sin líos de zona
+    /// horaria.
     /// </summary>
-    Task<bool> AlreadyRanTodayAsync(
+    Task<IReadOnlyList<string>> OutcomesOnDayAsync(
         Guid tenantId, Guid ruleId, Guid entityId, DateOnly day, CancellationToken ct = default);
 
     /// <summary>Las últimas ejecuciones de una regla, de la más reciente a la más antigua.</summary>

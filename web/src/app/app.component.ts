@@ -23,6 +23,7 @@ import {
 } from '@ng-icons/lucide';
 import { HierarchySignalStore } from './core/hierarchy-signal.store';
 import { NavigationSignalStore } from './core/navigation-signal.store';
+import { SpaceCreateModalComponent } from './features/projects/space-create-modal.component';
 import { UpperCasePipe } from '@angular/common';
 import { CommandPaletteComponent } from './shared/ui/command-palette/command-palette.component';
 import { CommandPaletteService } from './shared/ui/command-palette/command-palette.service';
@@ -41,7 +42,7 @@ import { CommandPaletteService } from './shared/ui/command-palette/command-palet
     SidebarCustomizerComponent,
     SubmenuCustomizerComponent,
     UpperCasePipe,
-    CommandPaletteComponent, NavigationPanelComponent
+    CommandPaletteComponent, NavigationPanelComponent, SpaceCreateModalComponent
   ],
   viewProviders: [provideIcons({
     lucideLayoutDashboard, lucideFolderKanban, lucideCheckSquare,
@@ -220,6 +221,9 @@ export class AppComponent implements OnInit {
   // Drawer state for sidebar customizer
   isCustomizerOpen = false;
   activeSubmenuCustomizer: string | null = null;
+
+  /** Si está abierto el alta de un espacio, que se pide desde el menú del logotipo. */
+  protected readonly isSpaceFormOpen = signal(false);
 
   openCustomizer(): void {
     this.isCustomizerOpen = true;

@@ -278,6 +278,9 @@ ejecuciones** con uno de estos tres resultados:
 
 Si no aparece ninguna línea, entonces sí: el disparador no está saltando.
 
+«Tarea por vencer» se revisa cada hora y se aplica **como mucho una vez al día por tarea**: con «≤ 2»
+avisa cada día hasta que la tarea se termine. Si quieres un solo aviso, usa «= 2».
+
 ### Dos límites que conviene conocer
 
 **Una automatización no dispara otra.** Si una regla cambia el estado de una tarea, eso no

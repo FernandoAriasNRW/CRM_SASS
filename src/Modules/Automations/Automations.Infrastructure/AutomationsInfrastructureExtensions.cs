@@ -61,21 +61,16 @@ public sealed class EfExecutionRepository(AutomationsDbContext context) : IExecu
   public async Task RecordAsync(AutomationExecution execution, CancellationToken ct = default)
       => await context.Executions.AddAsync(execution, ct);
 
-  /// <summary>
-  /// Se pregunta sólo por las que llegaron a aplicarse.
-  ///
-  /// Una que no cumplió condiciones no debe bloquear el aviso de mañana: si hoy la tarea no
-  /// cumplía y mañana sí, el aviso tiene que salir. Contar cualquier ejecución como «ya hecha»
-  /// silenciaría precisamente el día en que la regla empieza a tener razón.
-  /// </summary>
-  public Task<bool> AlreadyRanTodayAsync(
+  public async Task<IReadOnlyList<string>> OutcomesOnDayAsync(
       Guid tenantId, Guid ruleId, Guid entityId, DateOnly day, CancellationToken ct = default)
-      => context.Executions.AnyAsync(
-          x => x.TenantId == tenantId
+      => await context.Executions
+          .Where(x => x.TenantId == tenantId
             && x.RuleId == ruleId
             && x.EntityId == entityId
-            && x.Day == day
-            && x.Outcome == ExecutionOutcomes.Applied, ct);
+            && x.Day == day)
+          .Select(x => x.Outcome)
+          .Distinct()
+          .ToListAsync(ct);
 
   public async Task<IReadOnlyList<AutomationExecution>> LatestForRuleAsync(
       Guid tenantId, Guid ruleId, int count, CancellationToken ct = default)

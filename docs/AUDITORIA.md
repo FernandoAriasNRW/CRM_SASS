@@ -2709,3 +2709,32 @@ temporizadores:
 
 Los guardados sin versión se siguen aceptando sin comprobar nada, por las integraciones que ya
 existían. La fusión automática de dos textos no está hecha: decide la persona.
+
+---
+
+## 47. Controles que no respondían y datos inventados
+
+De la auditoría de diciembre de 2026 (los críticos van aparte).
+
+| Qué pasaba | Causa | Qué lo vigila ahora |
+|---|---|---|
+| Entrando directo a Tareas no se podía crear ninguna: la lista de proyectos salía vacía | El formulario leía el store que sólo llena la pantalla Proyectos. Ahora recibe los proyectos que Tareas ya pide, con el del tablero elegido | `dead-controls.spec.ts` |
+| «Crear nuevo Space» no hacía nada, y sin espacio no hay proyecto ni tarea | Era un enlace sin acción. Ahora abre `SpaceCreateModalComponent` | `dead-controls.spec.ts`, `space-create-modal.component.spec.ts` |
+| Ctrl+K encontraba y no abría; el calendario, igual | Mandaban `?id=`, que ninguna pantalla lee. Usan `mentionLink`, como las menciones y los avisos | `command-palette.service.spec.ts`, `calendar-links.spec.ts`, `dead-controls.spec.ts` |
+| «Vence pronto» no se ejecutaba nunca, sin error ni registro | El vigilante no tiene petición: el filtro de inquilino escondía las reglas, y la autorización habría rechazado las acciones. Declara su organización con `BackgroundTenant` | `DueDateWatcherFlowTests`, `BackgroundTenantTests` |
+| «Mi Trabajo», en Inicio, enseñaba tres tareas y tres contadores escritos en la plantilla | Nunca se conectó. Ahora pide las de quien mira | `my-work.component.spec.ts`, `dead-controls.spec.ts` |
+
+Al ponerse en marcha el vigilante salieron otros dos fallos, corregidos aquí: miraba también las
+tareas archivadas y las de la papelera, y habría anotado cada hora la misma condición no cumplida
+(24 filas al día por tarea y regla). Ahora se anota una vez al día.
+
+**Al desplegar**, las reglas «Vence pronto» que ya estén activas empiezan a aplicarse en el primer
+arranque, sobre lo que venció hace menos de 30 días o vence en los próximos 30. Conviene repasarlas.
+Una regla se aplica **como mucho una vez al día por tarea**: «días para vencer ≤ 2» avisa cada día
+hasta que la tarea se termine; para un solo aviso, «= 2».
+
+**Lo que sigue abierto.**
+- La tarea recién creada no se ve bien hasta recargar: el alta devuelve la entidad y no el DTO.
+- «Administrar tarjetas», en Inicio, sigue sin hacer nada.
+- Desde el menú del día del calendario, «tareas», «tickets» y «proyectos» no filtran por la fecha.
+- «Completado» no cuenta lo que venció hace más de tres meses, igual que el tablero.

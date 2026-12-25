@@ -23,8 +23,9 @@ export class HierarchyService {
     return this.api.get<Space[]>('/spaces');
   }
 
+  /** Sin aviso global: el formulario explica el fallo junto a los campos. */
   createSpace(payload: { name: string; description: string; color: string }): Observable<Space> {
-    return this.api.post<Space>('/spaces', payload);
+    return this.api.post<Space>('/spaces', payload, { silent: true });
   }
 
   getFolders(spaceId: string): Observable<Folder[]> {
