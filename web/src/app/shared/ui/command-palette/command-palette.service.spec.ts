@@ -1,8 +1,25 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, Router, provideRouter } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { CommandPaletteService } from './command-palette.service';
+
+/** Espera a que la navegación, que es asíncrona, llegue a donde tiene que llegar. */
+async function waitFor(condition: () => boolean): Promise<void> {
+  for (let i = 0; i < 50 && !condition(); i++) await new Promise(resolve => setTimeout(resolve, 10));
+}
+
+/** Una pantalla cualquiera, que apunta las fichas que le piden abrir. */
+const requested: Record<string, string>[] = [];
+
+@Component({ template: '' })
+class ScreenComponent {
+  constructor() {
+    inject(ActivatedRoute).queryParams.subscribe(params => requested.push(params));
+  }
+}
 
 describe('CommandPaletteService', () => {
   let svc: CommandPaletteService;
@@ -10,7 +27,7 @@ describe('CommandPaletteService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideRouter([{ path: '**', component: ScreenComponent }]), provideHttpClient(), provideHttpClientTesting()],
     });
     svc = TestBed.inject(CommandPaletteService);
     http = TestBed.inject(HttpTestingController);
@@ -112,6 +129,38 @@ describe('CommandPaletteService', () => {
 
     expect(svc.query()).toBe('');
     expect(svc.isOpen()).toBeTrue();
+  });
+
+  function find(group: string) {
+    svc.query.set('crm');
+    svc.searchServer('crm');
+    for (const route of ['/projects', '/tasks', '/tickets'])
+      http.expectOne(r => r.url.includes(route)).flush({ items: [{ id: '7', name: 'CRM', title: 'CRM' }] });
+    return svc.results().find(c => c.group === group)!;
+  }
+
+  // Las pantallas leen `?task=`, `?ticket=` y `?project=`. La paleta mandaba `?id=`.
+  for (const [group, url] of [['Proyectos', '/projects?project=7'], ['Tareas', '/tasks?task=7'], ['Tickets', '/tickets?ticket=7']]) {
+    it(`a result of ${group} opens its record`, async () => {
+      const router = TestBed.inject(Router);
+
+      find(group).run();
+
+      await waitFor(() => router.url === url);
+      expect(router.url).toBe(url);
+    });
+  }
+
+  it('choosing the same result again opens it again', async () => {
+    const router = TestBed.inject(Router);
+    await RouterTestingHarness.create('/tasks?task=7');
+    requested.length = 0;
+
+    find('Tareas').run();
+
+    await waitFor(() => requested.some(p => p['task'] === '7'));
+    expect(requested.some(p => p['task'] === '7')).toBeTrue();
+    expect(router.url).toBe('/tasks?task=7');
   });
 
   afterEach(() => http.verify());

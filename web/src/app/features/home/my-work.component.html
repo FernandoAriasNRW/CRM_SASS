@@ -1,0 +1,50 @@
+<section aria-labelledby="my-work-title" [attr.aria-busy]="state() === 'loading'">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <h2 id="my-work-title" class="text-xl font-semibold text-foreground/90 flex items-center gap-2">
+      <ng-icon name="lucideCheckSquare" size="20" class="text-muted-foreground"></ng-icon>
+      <span i18n>Mi Trabajo</span>
+    </h2>
+    @if (state() === 'ready') {
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        @for (count of counts(); track count.key) {
+          <ui-badge [variant]="count.badge" [attr.data-testid]="'my-work-' + count.key">{{ count.total }} {{ count.label }}</ui-badge>
+        }
+      </div>
+    }
+  </div>
+
+  <ui-card>
+    <ui-card-content class="p-0">
+      @switch (state()) {
+        @case ('loading') {
+          <p class="p-4 text-sm text-muted-foreground" i18n>Cargando tus tareas…</p>
+        }
+        @case ('error') {
+          <div class="p-4 flex items-center justify-between gap-3">
+            <p class="text-sm text-destructive" i18n>No se pudieron cargar tus tareas</p>
+            <button type="button" (click)="load()" class="text-sm text-primary hover:underline font-medium" i18n>Reintentar</button>
+          </div>
+        }
+        @default {
+          <div class="divide-y divide-border">
+            @for (task of tasks(); track task.id) {
+              <a routerLink="/tasks" [queryParams]="{ task: task.id }"
+                 class="p-4 flex items-center justify-between gap-3 hover:bg-accent/50 transition-colors group">
+                <span class="min-w-0">
+                  <span class="text-sm font-medium group-hover:text-primary transition-colors block truncate">{{ task.title }}</span>
+                  @if (projectNames()[task.projectId]; as project) {
+                    <span class="text-xs text-muted-foreground block truncate" i18n>Proyecto: {{ project }}</span>
+                  }
+                </span>
+                <span class="text-xs px-2 py-1 rounded font-medium shrink-0"
+                      [class]="isOverdue(task) ? 'text-destructive-subtle-fg bg-destructive-subtle' : 'text-muted-foreground bg-accent'">{{ dueLabel(task) }}</span>
+              </a>
+            } @empty {
+              <p class="p-4 text-sm text-muted-foreground" i18n>No tienes tareas pendientes.</p>
+            }
+          </div>
+        }
+      }
+    </ui-card-content>
+  </ui-card>
+</section>

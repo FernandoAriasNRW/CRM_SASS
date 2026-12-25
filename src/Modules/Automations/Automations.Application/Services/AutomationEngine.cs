@@ -65,14 +65,17 @@ public sealed class AutomationEngine(
         foreach (var rule in rules)
         {
             // Memoria, y sólo para los disparadores por tiempo. Los de evento saltan una vez
-            // porque el evento ocurre una vez; el de vencimiento lo revisa un trabajo diario y
-            // volvería a disparar mañana y pasado sobre la misma tarea, convirtiendo «avisar dos
-            // días antes» en avisar todos los días hasta que venza.
-            if (TriggerTypes.IsTimeBased(triggerEvent.Trigger)
-                && await executions.AlreadyRanTodayAsync(triggerEvent.TenantId, rule.Id, triggerEvent.EntityId, today, ct))
-            {
-                continue;
-            }
+            // porque el evento ocurre una vez; el de vencimiento lo revisa un trabajo cada hora y
+            // avisaría cada hora sobre la misma tarea.
+            //
+            // Sólo «aplicada» da el día por hecho: si por la mañana no cumplía y por la tarde sí,
+            // tiene que saltar; y lo que falló se vuelve a intentar.
+            var outcomesToday = TriggerTypes.IsTimeBased(triggerEvent.Trigger)
+                ? await executions.OutcomesOnDayAsync(
+                    triggerEvent.TenantId, rule.Id, triggerEvent.EntityId, today, ct)
+                : [];
+
+            if (outcomesToday.Contains(ExecutionOutcomes.Applied)) continue;
 
             if (!ConditionEvaluator.Matches(rule.Conditions, triggerEvent.Data))
             {
@@ -80,6 +83,11 @@ public sealed class AutomationEngine(
                 // no sabía distinguir y el que más despista: quien la configuró ve el contador a
                 // cero y concluye que el disparador está roto, cuando lo que falla es una
                 // condición que escribió él.
+                //
+                // Una vez al día basta: repetirlo en cada revisión serían 24 filas diarias por
+                // tarea y regla, y taparían en el historial las que sí se aplicaron.
+                if (outcomesToday.Contains(ExecutionOutcomes.ConditionsNotMet)) continue;
+
                 await executions.RecordAsync(AutomationExecution.Record(
                     triggerEvent.TenantId, rule.Id, triggerEvent.EntityId,
                     ExecutionOutcomes.ConditionsNotMet, null, now), ct);
@@ -120,7 +128,10 @@ public sealed class AutomationEngine(
             // todas las acciones fallaron diría que la regla funciona justo cuando no funciona.
             //
             // Pero la ejecución fallida SÍ se anota: es lo que hay que poder mirar cuando
-            // alguien pregunta por qué su automatización no hace nada.
+            // alguien pregunta por qué su automatización no hace nada. Si ya consta hoy, no se
+            // repite: el reintento de cada hora no añade nada hasta que sale bien.
+            if (!any && outcomesToday.Contains(ExecutionOutcomes.Failed)) continue;
+
             await executions.RecordAsync(AutomationExecution.Record(
                 triggerEvent.TenantId, rule.Id, triggerEvent.EntityId,
                 any ? ExecutionOutcomes.Applied : ExecutionOutcomes.Failed,

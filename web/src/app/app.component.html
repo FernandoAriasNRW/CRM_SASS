@@ -41,10 +41,10 @@
             </div>
             
             <div class="h-px bg-border my-2"></div>
-            <a class="block px-2 py-1.5 hover:bg-accent hover:text-accent-foreground rounded text-sm cursor-pointer text-primary transition-colors flex items-center justify-between group/add">
+            <button type="button" (click)="isSpaceFormOpen.set(true)" class="w-full text-left px-2 py-1.5 hover:bg-accent hover:text-accent-foreground rounded text-sm cursor-pointer text-primary transition-colors flex items-center justify-between group/add">
               <span i18n>Crear nuevo Space</span>
               <ng-icon name="lucidePlus" size="14" class="opacity-0 group-hover/add:opacity-100 transition-opacity"></ng-icon>
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -204,6 +204,10 @@
 
 @if (isCustomizerOpen) {
   <app-sidebar-customizer (close)="closeCustomizer()"></app-sidebar-customizer>
+}
+
+@if (isSpaceFormOpen()) {
+  <app-space-create-modal (closed)="isSpaceFormOpen.set(false)" />
 }
 
 @if (activeSubmenuCustomizer) {

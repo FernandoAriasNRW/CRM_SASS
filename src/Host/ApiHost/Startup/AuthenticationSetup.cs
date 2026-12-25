@@ -66,6 +66,7 @@ public static class AuthenticationSetup
         services.AddAuthorization();
         services.AddHttpContextAccessor();
         services.AddScoped<IJwtService, JwtService>();
+        services.AddScoped<BuildingBlocks.Application.Abstractions.BackgroundTenant>();
         services.AddScoped<BuildingBlocks.Application.Abstractions.IUserContext, Services.UserContext>();
 
         return services;

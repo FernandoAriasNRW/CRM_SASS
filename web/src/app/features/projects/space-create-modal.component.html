@@ -1,0 +1,28 @@
+<app-drawer [isOpen]="true" (closed)="close()" size="md"
+            i18n-title title="Nuevo Space" i18n-subtitle subtitle="Agrupa los proyectos de un área o de un cliente">
+  <form id="space-form" class="space-y-4" (ngSubmit)="submit()">
+    <div class="space-y-1.5">
+      <label uiLabel for="space-name" i18n>Nombre *</label>
+      <input uiInput id="space-name" name="name" [(ngModel)]="name" maxlength="200" i18n-placeholder placeholder="Nombre del space" />
+    </div>
+    <div class="space-y-1.5">
+      <label uiLabel for="space-desc" i18n>Descripción</label>
+      <input uiInput id="space-desc" name="description" [(ngModel)]="description" i18n-placeholder placeholder="Descripción opcional" />
+    </div>
+    <div class="space-y-1.5">
+      <label uiLabel for="space-color" i18n>Color</label>
+      <input id="space-color" name="color" type="color" [(ngModel)]="color"
+             class="block h-9 w-16 rounded-md border border-input bg-transparent p-1 cursor-pointer" />
+    </div>
+    @if (error()) {
+      <p role="alert" class="text-sm text-destructive font-medium">{{ error() }}</p>
+    }
+  </form>
+
+  <div drawer-footer class="flex justify-end gap-2 w-full">
+    <button uiButton type="button" variant="outline" (click)="close()" i18n>Cancelar</button>
+    <button uiButton type="submit" form="space-form" [disabled]="loading()">
+      @if (loading()) { <span i18n>Creando...</span> } @else { <span i18n>Crear Space</span> }
+    </button>
+  </div>
+</app-drawer>

@@ -13,7 +13,7 @@
       <select id="task-project" [(ngModel)]="projectId"
               class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
         <option value="" i18n>Seleccionar proyecto</option>
-        @for (p of projects$ | async; track p.id) {
+        @for (p of projects(); track p.id) {
           <option [value]="p.id">{{ p.name }}</option>
         }
       </select>

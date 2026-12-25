@@ -8,7 +8,9 @@ namespace ApiHost.Services;
 /// El usuario de la petición en curso. Las reglas de lectura de cada claim están en
 /// <see cref="UserClaims"/>, que comparten los hubs de SignalR.
 /// </summary>
-public sealed class UserContext(IHttpContextAccessor httpContextAccessor) : IUserContext
+public sealed class UserContext(
+    IHttpContextAccessor httpContextAccessor,
+    BackgroundTenant backgroundTenant) : IUserContext
 {
     /// <summary>
     /// Nombre del claim del tenant, tal como lo emite <c>JwtService</c>.
@@ -19,8 +21,11 @@ public sealed class UserContext(IHttpContextAccessor httpContextAccessor) : IUse
 
     public Guid UserId => UserClaims.UserId(User);
 
-    /// <inheritdoc cref="UserClaims.TenantId"/>
-    public Guid TenantId => UserClaims.TenantId(User);
+    /// <summary>
+    /// El del token o, en un trabajo de segundo plano —que no tiene—, el que ese trabajo declaró
+    /// en <see cref="BackgroundTenant"/>.
+    /// </summary>
+    public Guid TenantId => backgroundTenant.TenantId ?? UserClaims.TenantId(User);
 
     public string Role => UserClaims.Role(User);
 }

@@ -233,7 +233,8 @@
 </div>
 
 @if (showModal()) {
-  <app-task-create-modal (created)="onTaskCreated($event)" (closed)="showModal.set(false)" />
+  <app-task-create-modal [projects]="projects()" [initialProjectId]="tableState().filters?.['projectId'] ?? ''"
+    (created)="onTaskCreated($event)" (closed)="showModal.set(false)" />
 }
 
 @if (selectedTask()) {
