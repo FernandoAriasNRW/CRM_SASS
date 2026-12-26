@@ -2705,6 +2705,7 @@ temporizadores:
 | Dos personas en la misma página: ganaba la última en guardar y borraba lo de la otra | `Pages.Version`: el guardado que llega tarde se rechaza y la pantalla ofrece guardarlo aparte o sustituir | `PageVersionFlowTests`, `document-save.service.spec.ts` y `docs.spec.ts` |
 | El compose de producción buscaba las imágenes en `crm-saas-suite` y el CI las publica en `crm_sass` | Corregido el valor por defecto | — |
 | La API se caía una vez al crear la base: MySQL se daba por sano con el servidor provisional | La comprobación va por red y no por el socket | — |
+| La imagen web tardaba más de 25 minutos en publicarse desde `main`: Angular se compilaba otra vez emulando arm64 | Se compila una sola vez, en la arquitectura de quien construye (`--platform=$BUILDPLATFORM`) | — |
 | El script de limpieza borraba enteras las organizaciones sin usuarios | Se conservan salvo con `@borrar_organizaciones = 1` | `CleanupScriptTests` |
 
 Los guardados sin versión se siguen aceptando sin comprobar nada, por las integraciones que ya
